@@ -360,7 +360,7 @@ final class ESG_Auth_Portal {
 					$back_url,
 					[],
 					[],
-					'Đăng nhập nhanh bằng Google sẵn sàng kích hoạt: Quản trị viên cần điền Google Client ID & Secret tại WordPress Admin → Cài đặt → Đăng nhập Mạng Xã Hội.',
+					'Đăng nhập nhanh bằng Google sẵn sàng kích hoạt: Quản trị viên cần điền Google Client ID & Secret tại WordPress Admin → Cài đặt → Đăng nhập Google & FB.',
 					'info'
 				);
 			}
@@ -391,7 +391,7 @@ final class ESG_Auth_Portal {
 				$back_url,
 				[],
 				[],
-				'Đăng nhập nhanh bằng Facebook sẵn sàng kích hoạt: Quản trị viên cần điền Facebook App ID & App Secret tại WordPress Admin → Cài đặt → Đăng nhập Mạng Xã Hội.',
+				'Đăng nhập nhanh bằng Facebook sẵn sàng kích hoạt: Quản trị viên cần điền Facebook App ID & App Secret tại WordPress Admin → Cài đặt → Đăng nhập Google & FB.',
 				'info'
 			);
 		}
@@ -567,12 +567,15 @@ final class ESG_Auth_Portal {
 	public static function register_social_settings(): void {
 		register_setting( 'esg_social_auth_group', self::OPT_SOCIAL, [
 			'sanitize_callback' => static function ( $raw ): array {
-				$in = is_array( $raw ) ? $raw : [];
+				$in   = is_array( $raw ) ? $raw : [];
+				$prev = (array) get_option( self::OPT_SOCIAL, [] );
+				$g_sec  = trim( sanitize_text_field( $in['google_client_secret'] ?? '' ) );
+				$fb_sec = trim( sanitize_text_field( $in['facebook_app_secret'] ?? '' ) );
 				return [
 					'google_client_id'     => sanitize_text_field( $in['google_client_id'] ?? '' ),
-					'google_client_secret' => sanitize_text_field( $in['google_client_secret'] ?? '' ),
+					'google_client_secret' => '' !== $g_sec ? $g_sec : (string) ( $prev['google_client_secret'] ?? '' ),
 					'facebook_app_id'      => sanitize_text_field( $in['facebook_app_id'] ?? '' ),
-					'facebook_app_secret'  => sanitize_text_field( $in['facebook_app_secret'] ?? '' ),
+					'facebook_app_secret'  => '' !== $fb_sec ? $fb_sec : (string) ( $prev['facebook_app_secret'] ?? '' ),
 				];
 			},
 		] );
@@ -602,7 +605,7 @@ final class ESG_Auth_Portal {
 					</tr>
 					<tr>
 						<th scope="row"><label for="esg_g_sec">Google Client Secret</label></th>
-						<td><input id="esg_g_sec" type="password" class="regular-text" name="<?php echo esc_attr( self::OPT_SOCIAL ); ?>[google_client_secret]" value="<?php echo esc_attr( $opts['google_client_secret'] ?? '' ); ?>"></td>
+						<td><input id="esg_g_sec" type="password" autocomplete="new-password" class="regular-text" name="<?php echo esc_attr( self::OPT_SOCIAL ); ?>[google_client_secret]" value="" placeholder="<?php echo ! empty( $opts['google_client_secret'] ) ? 'Đã lưu secret (nhập mới để đổi)' : ''; ?>"></td>
 					</tr>
 					<tr>
 						<th scope="row">Facebook Redirect URI</th>
@@ -614,7 +617,7 @@ final class ESG_Auth_Portal {
 					</tr>
 					<tr>
 						<th scope="row"><label for="esg_fb_sec">Facebook App Secret</label></th>
-						<td><input id="esg_fb_sec" type="password" class="regular-text" name="<?php echo esc_attr( self::OPT_SOCIAL ); ?>[facebook_app_secret]" value="<?php echo esc_attr( $opts['facebook_app_secret'] ?? '' ); ?>"></td>
+						<td><input id="esg_fb_sec" type="password" autocomplete="new-password" class="regular-text" name="<?php echo esc_attr( self::OPT_SOCIAL ); ?>[facebook_app_secret]" value="" placeholder="<?php echo ! empty( $opts['facebook_app_secret'] ) ? 'Đã lưu secret (nhập mới để đổi)' : ''; ?>"></td>
 					</tr>
 				</table>
 				<?php submit_button( 'Lưu cấu hình OAuth' ); ?>
@@ -662,9 +665,9 @@ final class ESG_Auth_Portal {
 		ob_start();
 		?>
 		<div class="stitch-wp-wrap">
-			<section class="esg-auth-shell grid grid-cols-1 lg:grid-cols-2 min-h-[760px]">
+			<section class="esg-auth-shell">
 				<!-- Left Column: Atmospheric Violet Branding Panel -->
-				<div class="esg-auth-brand relative overflow-hidden flex flex-col justify-center px-8 py-14 md:px-14 lg:px-16 text-on-forest-primary">
+				<div class="esg-auth-brand relative overflow-hidden flex flex-col justify-center text-on-forest-primary">
 					<div class="esg-auth-grid-bg" aria-hidden="true"></div>
 					<div class="esg-auth-orbit esg-auth-orbit--lg" aria-hidden="true"></div>
 					<div class="esg-auth-orbit esg-auth-orbit--sm" aria-hidden="true"></div>
@@ -676,19 +679,19 @@ final class ESG_Auth_Portal {
 						<p class="mt-6 font-label text-label-md uppercase tracking-wider text-forest-muted-text">
 							CHUYÊN MÔN QUỐC TẾ – HIỂU BIẾT ĐỊA PHƯƠNG
 						</p>
-						<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-body-sm text-forest-muted-text tabular-nums">
+						<div class="esg-auth-stats mt-6 text-body-sm text-forest-muted-text tabular-nums">
 							<span><strong class="text-on-forest-primary font-bold">19.000+</strong> người trẻ</span>
-							<span aria-hidden="true">&bull;</span>
+							<span class="esg-dot" aria-hidden="true">&bull;</span>
 							<span><strong class="text-on-forest-primary font-bold">150</strong> công ty &amp; tổ chức</span>
-							<span aria-hidden="true">&bull;</span>
+							<span class="esg-dot" aria-hidden="true">&bull;</span>
 							<span><strong class="text-on-forest-primary font-bold">100+</strong> chuyên gia</span>
 						</div>
 					</div>
 				</div>
 
 				<!-- Right Column: Crisp White Form Area -->
-				<div class="bg-surface-card flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16">
-					<div class="mx-auto w-full max-w-[440px]">
+				<div class="esg-auth-form-col">
+					<div class="esg-auth-form-inner">
 						<div class="flex items-center justify-between gap-4">
 							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-flex items-center gap-2.5">
 								<img src="<?php echo esc_url( $logo_url ); ?>" alt="ESG Community" class="h-12 w-auto rounded-sm">
@@ -700,7 +703,7 @@ final class ESG_Auth_Portal {
 						</div>
 
 						<!-- Mode Switcher Pills -->
-						<div class="mt-6 inline-flex rounded-full bg-mint-canvas p-1 border border-border-subtle">
+						<div class="esg-auth-tabs inline-flex rounded-full bg-mint-canvas p-1 border border-border-subtle">
 							<a href="<?php echo esc_url( $login_url ); ?>" class="rounded-full px-5 py-2 font-label text-label-sm transition-colors <?php echo ( 'register' !== $mode ) ? 'bg-violet-cta text-on-violet-cta shadow-sm' : 'text-slate-green hover:text-violet-cta'; ?>">
 								Đăng nhập
 							</a>
@@ -710,14 +713,14 @@ final class ESG_Auth_Portal {
 						</div>
 
 						<?php if ( 'register' === $mode ) : ?>
-							<h1 class="mt-6 font-headline text-headline-lg-mobile md:text-headline-md text-pine-charcoal">Tạo tài khoản</h1>
-							<p class="mt-1 font-body text-body-md text-slate-green">Tham gia cộng đồng ESG Community &amp; quản lý đơn hàng trực tuyến</p>
+							<h1 class="esg-auth-title font-headline text-headline-lg-mobile md:text-headline-md text-pine-charcoal">Tạo tài khoản</h1>
+							<p class="esg-auth-subtitle font-body text-body-md text-slate-green">Tham gia cộng đồng ESG Community &amp; quản lý đơn hàng trực tuyến</p>
 						<?php elseif ( 'forgot' === $mode ) : ?>
-							<h1 class="mt-6 font-headline text-headline-lg-mobile md:text-headline-md text-pine-charcoal">Quên mật khẩu?</h1>
-							<p class="mt-1 font-body text-body-md text-slate-green">Nhập email tài khoản để nhận hướng dẫn đặt lại mật khẩu an toàn</p>
+							<h1 class="esg-auth-title font-headline text-headline-lg-mobile md:text-headline-md text-pine-charcoal">Quên mật khẩu?</h1>
+							<p class="esg-auth-subtitle font-body text-body-md text-slate-green">Nhập email tài khoản để nhận hướng dẫn đặt lại mật khẩu an toàn</p>
 						<?php else : ?>
-							<h1 class="mt-6 font-headline text-headline-lg-mobile md:text-headline-md text-pine-charcoal">Chào mừng trở lại</h1>
-							<p class="mt-1 font-body text-body-md text-slate-green">Đăng nhập để tiếp tục học tập và quản lý đơn hàng</p>
+							<h1 class="esg-auth-title font-headline text-headline-lg-mobile md:text-headline-md text-pine-charcoal">Chào mừng trở lại</h1>
+							<p class="esg-auth-subtitle font-body text-body-md text-slate-green">Đăng nhập để tiếp tục học tập và quản lý đơn hàng</p>
 						<?php endif; ?>
 
 						<?php if ( ! empty( $notice ) ) : ?>
@@ -745,7 +748,7 @@ final class ESG_Auth_Portal {
 
 						<?php if ( 'register' === $mode ) : ?>
 							<!-- REGISTER FORM -->
-							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="mt-6 flex flex-col gap-4" novalidate>
+							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="esg-auth-form flex flex-col gap-4" novalidate>
 								<input type="hidden" name="action" value="<?php echo esc_attr( self::REG_ACT ); ?>">
 								<input type="hidden" name="redirect_to" value="<?php echo esc_attr( $redirect_to ); ?>">
 								<?php wp_nonce_field( 'esg_auth_action', 'esg_auth_nonce' ); ?>
@@ -823,7 +826,7 @@ final class ESG_Auth_Portal {
 								<button type="submit" class="esg-auth-submit mt-1">Tạo tài khoản</button>
 							</form>
 
-							<div class="my-5 flex items-center gap-3 text-body-sm text-slate-green/70">
+							<div class="esg-auth-divider flex items-center gap-3 text-body-sm text-slate-green/70">
 								<span class="h-px flex-1 bg-border-subtle"></span>
 								<span>hoặc tiếp tục với</span>
 								<span class="h-px flex-1 bg-border-subtle"></span>
@@ -831,13 +834,13 @@ final class ESG_Auth_Portal {
 
 							<?php echo self::render_social_buttons( $google_url, $fb_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-							<p class="mt-6 text-center text-body-sm text-slate-green">
+							<p class="esg-auth-switch text-center text-body-sm text-slate-green">
 								Đã có tài khoản?
 								<a href="<?php echo esc_url( $login_url ); ?>" class="font-semibold text-violet-cta hover:underline">Đăng nhập</a>
 							</p>
 
 						<?php elseif ( 'forgot' === $mode ) : ?>
-							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="mt-6 flex flex-col gap-4" novalidate>
+							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="esg-auth-form flex flex-col gap-4" novalidate>
 								<input type="hidden" name="action" value="<?php echo esc_attr( self::FORGOT_ACT ); ?>">
 								<?php wp_nonce_field( 'esg_auth_action', 'esg_auth_nonce' ); ?>
 								<div>
@@ -850,13 +853,13 @@ final class ESG_Auth_Portal {
 								<?php ESG_Community_Core::render_math_captcha_field( 'portal_forgot', 'portal' ); ?>
 								<button type="submit" class="esg-auth-submit mt-2">Gửi liên kết khôi phục</button>
 							</form>
-							<p class="mt-6 text-center text-body-sm text-slate-green">
+							<p class="esg-auth-switch text-center text-body-sm text-slate-green">
 								Nhớ lại mật khẩu? <a href="<?php echo esc_url( $login_url ); ?>" class="font-semibold text-violet-cta hover:underline">Quay lại Đăng nhập</a>
 							</p>
 
 						<?php else : ?>
 							<!-- LOGIN FORM -->
-							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="mt-6 flex flex-col gap-4" novalidate>
+							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="esg-auth-form flex flex-col gap-4" novalidate>
 								<input type="hidden" name="action" value="<?php echo esc_attr( self::LOGIN_ACT ); ?>">
 								<input type="hidden" name="redirect_to" value="<?php echo esc_attr( $redirect_to ); ?>">
 								<?php wp_nonce_field( 'esg_auth_action', 'esg_auth_nonce' ); ?>
@@ -893,7 +896,7 @@ final class ESG_Auth_Portal {
 								<button type="submit" class="esg-auth-submit mt-1">Đăng nhập</button>
 							</form>
 
-							<div class="my-6 flex items-center gap-3 text-body-sm text-slate-green/70">
+							<div class="esg-auth-divider flex items-center gap-3 text-body-sm text-slate-green/70">
 								<span class="h-px flex-1 bg-border-subtle"></span>
 								<span>hoặc tiếp tục với</span>
 								<span class="h-px flex-1 bg-border-subtle"></span>
@@ -901,7 +904,7 @@ final class ESG_Auth_Portal {
 
 							<?php echo self::render_social_buttons( $google_url, $fb_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-							<p class="mt-6 text-center text-body-sm text-slate-green">
+							<p class="esg-auth-switch text-center text-body-sm text-slate-green">
 								Chưa có tài khoản?
 								<a href="<?php echo esc_url( $reg_url ); ?>" class="font-semibold text-violet-cta hover:underline">Đăng ký</a>
 							</p>
@@ -918,7 +921,7 @@ final class ESG_Auth_Portal {
 		$g_svg = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>';
 		$fb_svg = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#FFFFFF" d="M13.5 19v-6.5h2.2l.35-2.6H13.5V8.3c0-.75.22-1.26 1.3-1.26h1.38V4.7c-.24-.03-1.06-.1-2.02-.1-2 0-3.36 1.22-3.36 3.45v1.85H8.5v2.6h2.3V19h2.7Z"/></svg>';
 		return sprintf(
-			'<div class="grid grid-cols-2 gap-3.5">
+			'<div class="esg-auth-social-grid">
 				<a href="%s" class="esg-social-btn">%s<span>Google</span></a>
 				<a href="%s" class="esg-social-btn">%s<span>Facebook</span></a>
 			</div>',

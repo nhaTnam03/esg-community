@@ -987,8 +987,22 @@ details.esg-faq-item[open] summary .esg-faq-icon{transform:rotate(45deg)}
 .esg-footer-link:hover{text-decoration:underline;text-underline-offset:4px;transform:translateX(2px)}
 footer.ct-footer{background-color:#3B157A!important;color:#E9D5FF!important}
 footer.ct-footer [data-id="copyright"]{color:#E9D5FF!important}
-.esg-auth-shell{width:100%;margin-inline:auto}
-.esg-auth-brand{background:linear-gradient(145deg,#3B157A 0%,#5B21B6 48%,#4C1D95 100%)}
+.esg-auth-shell{width:100%;margin-inline:auto;display:grid;grid-template-columns:1fr;min-height:680px}
+@media (min-width:1024px){.esg-auth-shell{grid-template-columns:1fr 1fr;min-height:calc(100vh - 88px)}}
+.esg-auth-brand{background:linear-gradient(145deg,#3B157A 0%,#5B21B6 48%,#4C1D95 100%);padding:44px 24px}
+@media (min-width:768px){.esg-auth-brand{padding:56px clamp(32px,4.5vw,68px)}}
+.esg-auth-form-col{background:#FFFFFF;padding:36px 20px 64px;display:flex;flex-direction:column;justify-content:center}
+@media (min-width:640px){.esg-auth-form-col{padding:48px clamp(28px,4.5vw,64px) 76px}}
+.esg-auth-form-inner{width:100%;max-width:440px;margin-inline:auto}
+.esg-auth-tabs{margin-top:24px!important}
+.esg-auth-title{margin:24px 0 6px!important;line-height:1.25!important}
+.esg-auth-subtitle{margin:0!important}
+.esg-auth-form{margin-top:24px!important}
+.esg-auth-divider{margin:22px 0!important}
+.esg-auth-social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0!important}
+.esg-auth-switch{margin:22px 0 0!important}
+.esg-auth-stats{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+@media (max-width:480px){.esg-auth-stats .esg-dot{display:none}}
 .esg-auth-grid-bg{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
 .esg-auth-orbit{position:absolute;border-radius:9999px;border:1px solid rgba(255,255,255,.12);pointer-events:none}
 .esg-auth-orbit--lg{width:540px;height:540px;top:-180px;right:-140px}

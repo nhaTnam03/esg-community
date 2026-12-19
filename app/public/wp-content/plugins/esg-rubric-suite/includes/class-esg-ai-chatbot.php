@@ -25,9 +25,10 @@ final class ESG_AI_Chatbot {
 		add_action( 'wp_footer', [ self::class, 'render_widget' ], 30 );
 	}
 
-	/** Ẩn widget trên trang quản trị và trang Thanh toán (Checkout) để không làm gián đoạn đặt đơn Online. */
+	/** Ẩn widget trên trang quản trị, Thanh toán và Đăng nhập/Đăng ký/Tài khoản để không che nút thao tác. */
 	private static function should_render_widget(): bool {
-		return ! is_admin() && ! is_feed() && ! ( ( function_exists( 'is_checkout' ) && is_checkout() ) || is_page( 'thanh-toan' ) );
+		return ! is_admin() && ! is_feed()
+			&& ! ( ( function_exists( 'is_checkout' ) && is_checkout() ) || is_page( [ 'thanh-toan', 'dang-nhap', 'dang-ky', 'tai-khoan' ] ) || ( function_exists( 'is_account_page' ) && is_account_page() ) );
 	}
 
 	/** Nạp CSS/JS bằng filemtime() và truyền duy nhất REST URL + Nonce (không có API key). */
@@ -227,11 +228,11 @@ final class ESG_AI_Chatbot {
 			</button>
 			<section id="esg-ai-panel" class="esg-ai-panel" role="dialog" aria-modal="false" aria-labelledby="esg-ai-title" hidden>
 				<header class="esg-ai-header">
-					<div><h2 id="esg-ai-title" class="esg-ai-title">Trợ lý ESG + MCP</h2><p class="esg-ai-subtitle">Truy vấn dữ liệu sống gói, mã ưu đãi &amp; bài viết</p></div>
+					<div><h2 id="esg-ai-title" class="esg-ai-title">Trợ lý AI ESG</h2><p class="esg-ai-subtitle">Tra cứu gói, mã ưu đãi &amp; kiến thức ESG</p></div>
 					<button type="button" id="esg-ai-close" class="esg-ai-close" aria-label="Đóng trợ lý AI">&times;</button>
 				</header>
 				<div id="esg-ai-messages" class="esg-ai-messages" role="log" aria-live="polite" aria-atomic="false">
-					<div class="esg-ai-msg esg-ai-msg--bot">Xin chào! Tôi kết nối trực tiếp ESG MCP Server để hỗ trợ bạn xem gói, mã ưu đãi và kiến thức ESG.</div>
+					<div class="esg-ai-msg esg-ai-msg--bot">Xin chào! Tôi có thể hỗ trợ bạn xem gói ESG, mã ưu đãi, hướng dẫn Đơn Online và bài viết kiến thức.</div>
 				</div>
 				<div class="esg-ai-chips" aria-label="Gợi ý câu hỏi nhanh">
 					<button type="button" class="esg-ai-chip" data-esg-prompt="Các gói giải pháp ESG có gì?">Gói ESG?</button>
@@ -240,7 +241,7 @@ final class ESG_AI_Chatbot {
 				</div>
 				<form id="esg-ai-form" class="esg-ai-form">
 					<label for="esg-ai-input" class="screen-reader-text">Nhập câu hỏi về ESG</label>
-					<input id="esg-ai-input" type="text" maxlength="500" autocomplete="off" placeholder="Nhập câu hỏi ESG (tối đa 500 ký tự)..." required>
+					<input id="esg-ai-input" type="text" maxlength="500" autocomplete="off" placeholder="Hỏi về ESG..." required>
 					<button type="submit" id="esg-ai-send" class="esg-ai-send">Gửi</button>
 				</form>
 			</section>

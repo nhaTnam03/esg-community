@@ -441,7 +441,7 @@ JS;
 				</span>
 				<div>
 					<strong class="block font-title text-title-md text-pine-charcoal">Gợi ý kèm theo: <?php echo esc_html( $toolkit->get_name() ); ?></strong>
-					<span class="block font-body text-body-sm text-slate-green">Tải ngay Sổ tay PDF + Bộ 40 tiêu chí tự đánh giá &amp; Bảng tính theo dõi phát thải CSV/Excel chỉ <strong>490.000 ₫</strong>.</span>
+					<span class="block font-body text-body-sm text-slate-green">Tải ngay Sổ tay PDF + Bộ 40 tiêu chí tự đánh giá &amp; Bảng tính theo dõi phát thải CSV/Excel chỉ <strong>490.000&nbsp;₫</strong>.</span>
 				</div>
 			</div>
 			<a href="<?php echo esc_url( $add_url ); ?>" class="esg-btn-primary-sm shrink-0">+ Thêm Toolkit vào giỏ</a>
@@ -706,16 +706,16 @@ JS;
 			$fields['billing']['billing_email']['label']       = 'Email nhận tài liệu &amp; kích hoạt khóa học';
 			$fields['billing']['billing_email']['placeholder'] = 'ban@congty.vn';
 			$fields['billing']['billing_email']['priority']    = 30;
-			$fields['billing']['billing_email']['class']       = [ 'form-row-first' ];
+			$fields['billing']['billing_email']['class']       = [ 'form-row-wide' ];
 		}
 		if ( isset( $fields['billing']['billing_phone'] ) ) {
 			$fields['billing']['billing_phone']['label']       = 'Số điện thoại liên hệ (Zalo/Call)';
 			$fields['billing']['billing_phone']['placeholder'] = '0912 345 678';
 			$fields['billing']['billing_phone']['priority']    = 40;
-			$fields['billing']['billing_phone']['class']       = [ 'form-row-last' ];
+			$fields['billing']['billing_phone']['class']       = [ 'form-row-wide' ];
 		}
 		if ( isset( $fields['billing']['billing_company'] ) ) {
-			$fields['billing']['billing_company']['label']       = 'Doanh nghiệp / Tổ chức (không bắt buộc)';
+			$fields['billing']['billing_company']['label']       = 'Doanh nghiệp / Tổ chức';
 			$fields['billing']['billing_company']['placeholder'] = 'VD: Công ty TNHH Xanh Việt Nam';
 			$fields['billing']['billing_company']['priority']    = 50;
 			$fields['billing']['billing_company']['class']       = [ 'form-row-wide' ];
@@ -752,7 +752,7 @@ JS;
 		}
 
 		if ( isset( $fields['order']['order_comments'] ) ) {
-			$fields['order']['order_comments']['label']       = 'Ghi chú đơn hàng / Lĩnh vực quan tâm (tùy chọn)';
+			$fields['order']['order_comments']['label']       = 'Ghi chú đơn hàng / Lĩnh vực quan tâm';
 			$fields['order']['order_comments']['placeholder'] = 'VD: Cần kích hoạt cho nhóm 2 nhân sự, ưu tiên tư vấn ngành Sản xuất / F&B...';
 		}
 

@@ -13,7 +13,23 @@ final class ESG_Packages {
 
 		add_action( 'woocommerce_before_single_product', [ self::class, 'maybe_override_single_product' ], 5 );
 		add_filter( 'woocommerce_add_to_cart_redirect', [ self::class, 'maybe_redirect_checkout' ], 20, 2 );
+		add_filter( 'woocommerce_get_price_html', [ self::class, 'filter_contact_price_html' ], 20, 2 );
+		add_filter( 'woocommerce_loop_add_to_cart_link', [ self::class, 'filter_contact_loop_cta' ], 20, 2 );
 		add_filter( 'body_class', [ self::class, 'add_doc_product_body_class' ] );
+	}
+
+	public static function filter_contact_price_html( string $price, $product ): string {
+		if ( $product instanceof WC_Product && '1' === (string) get_post_meta( $product->get_id(), '_esg_pkg_is_contact', true ) ) {
+			return '<span class="amount">Liên hệ tư vấn</span>';
+		}
+		return $price;
+	}
+
+	public static function filter_contact_loop_cta( string $html, $product ): string {
+		if ( $product instanceof WC_Product && '1' === (string) get_post_meta( $product->get_id(), '_esg_pkg_is_contact', true ) ) {
+			return '<a href="' . esc_url( esg_content_url( 'lien-he' ) ) . '" class="button product_type_contact">Liên hệ tư vấn</a>';
+		}
+		return $html;
 	}
 
 	/**
