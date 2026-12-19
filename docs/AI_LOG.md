@@ -98,12 +98,9 @@
 
 ---
 
-## 3. Mẫu nhật ký cho các lần kiểm chứng bổ sung của thành viên (Buổi 11–12)
-
-> Mỗi thành viên khi dùng AI để viết bài blog ESG, tối ưu ảnh WebP, hoặc luyện sửa code cho phần Thao tác tại chỗ (C12), điền thêm vào bảng dưới đây:
+## 3. Nhật ký kiểm chứng bổ sung (Buổi 11–12)
 
 | Lần | Thành viên | Nhiệm vụ & Prompt tóm tắt | AI sai / thiếu gì? | Cách tự kiểm tra thực tế | Kết quả đã sửa (File / Post ID / Commit) |
 |---|---|---|---|---|---|
 | #06 | Hoàng Nhật Nam | Kiểm thử Pre-Launch QA (`woocommerce_get_country_locale` & nút nổi mobile) | AI chỉ set `required = false` trong `woocommerce_checkout_fields`, bỏ sót lớp `woocommerce_get_country_locale` khiến `billing_address_1` và `billing_city` vẫn hiện dấu `*` bắt buộc cho sản phẩm số; nút nổi Zalo/FB đè lên tab "Đăng nhập" trên mobile `375×667`. | Kiểm tra DOM & ảnh chụp màn hình trên trình duyệt (`375×667`), đối chiếu trực tiếp `class-esg-checkout-flow.php` và `esg-community-core.php`. | Thêm filter `woocommerce_default_address_fields` + `woocommerce_get_country_locale`, ẩn/hiện khối VAT theo checkbox `#esg_need_vat`, ẩn `.esg-floating-dock` ở các trang `/dang-nhap/`, `/dang-ky/`, `/tai-khoan/` và thêm dòng hướng dẫn mật khẩu mạnh. |
 | #07 | Hoàng Nhật Nam | Đối chiếu file giao khách `uploads/esg-downloads/` & phân quyền bảo mật (Rubric A3, B8) | 7 file PDF cũ chỉ là bản tóm tắt 1–2 trang không dấu (còn ký tự lỗi `CoP\`, `later\`), CSV chỉ có 13/40 tiêu chí trong khi mô tả sản phẩm ghi "PDF 85 trang"; còn user `Admin` mặc định lộ qua `/wp-sitemap-users-1.xml` và file `local-by-flywheel-live-link-helper.php` chưa bị chặn trong `.gitignore`. | Giải nén kiểm tra stream PDF, đếm dòng CSV, gọi HTTP `/wp-sitemap-users-1.xml` và chạy `SELECT` chỉ đọc trên DB. | Sinh mới 7 PDF tiếng Việt có dấu + CSV đủ 40 tiêu chí (UTF-8 BOM), đồng bộ đúng số trang thực tế trên mô tả `Gói B`/`Toolkit`, xóa user `Admin` sang `esg_nam_admin`, tạo 3 role demo (`editor`, `shop_manager`, `customer`), tắt `users` sitemap và bổ sung `.gitignore` + bộ lọc ZIP backup. |
-| #08 | `[Tên SV]` | Tùy chỉnh CSS / Child Theme trong 10 phút thử nghiệm | `[VD: AI dùng !important làm vỡ responsive mobile]` | `[Kiểm tra DevTools 375px & 1440px]` | `[Commit ... trên GitHub]` |

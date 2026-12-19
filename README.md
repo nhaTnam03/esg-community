@@ -32,7 +32,7 @@ esg-community/
 ├── LICENSE                                   # GNU General Public License v2.0 (GPL-2.0-or-later)
 ├── README.md                                 # Tài liệu kiến trúc, bảo mật, bản quyền & tự kiểm tra
 ├── CREDITS.md                                # Danh mục kiểm kê 100% theme, plugin, mu-plugins, font & ảnh
-├── docs/                                     # AI_LOG.md, BA_WEBSITE_BLUEPRINT.md
+├── docs/                                     # AI_LOG.md (nhật ký sử dụng AI có trách nhiệm)
 ├── conf/                                     # Mẫu cấu hình Nginx/PHP/MySQL
 └── app/public/
     ├── wp-config-sample.php                  # Mẫu cấu hình WordPress (không chứa mật khẩu/API key thật)
@@ -70,4 +70,4 @@ Chi tiết đầy đủ 100% thành phần và bảng đối chiếu ảnh xem t
 ## 5. Tài liệu & Giấy phép
 
 - **Giấy phép mã nguồn tùy biến:** **GNU General Public License v2.0 or later (`GPL-2.0-or-later`)** — xem [LICENSE](LICENSE).
-- **Nhật ký dùng AI & Phân tích BA:** [docs/AI_LOG.md](docs/AI_LOG.md) và [docs/BA_WEBSITE_BLUEPRINT.md](docs/BA_WEBSITE_BLUEPRINT.md).
+- **Nhật ký dùng AI có trách nhiệm:** [docs/AI_LOG.md](docs/AI_LOG.md).
