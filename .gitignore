@@ -1,0 +1,102 @@
+# ==============================================================================
+# ESG Community Platform — Git Ignore Rules (WordPress + LocalWP)
+# ==============================================================================
+# Muc tieu: Chi track ma nguon tuy bien (blocksy-child, esg-rubric-suite,
+# mu-plugins, conf/, docs/, README.md, LICENSE, CREDITS.md). Tuyet doi KHONG
+# commit wp-config.php, database SQL, API keys, mat khau, uploads, hay WP core.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. CRITICAL SECRETS & LOCAL ENVIRONMENT FILES (NEVER COMMIT!)
+# ------------------------------------------------------------------------------
+wp-config.php
+app/public/wp-config.php
+**/wp-config.php
+.env
+.env.*
+.envrc
+app/.envrc
+*.pem
+*.key
+*.crt
+*.p12
+*.secret
+auth.json
+
+# ------------------------------------------------------------------------------
+# 2. DATABASE DUMPS, BACKUPS & LOGS
+# ------------------------------------------------------------------------------
+app/sql/
+*.sql
+*.sql.gz
+*.sql.zip
+*.sql.zst
+*.meta.json
+*.bak
+*.old
+*.orig
+*.save
+backups/
+app/public/wp-content/esg-backups/
+logs/
+*.log
+error_log
+debug.log
+*secret*
+*credentials*
+api_key*
+
+# ------------------------------------------------------------------------------
+# 3. LOCALWP DEBUG ARTIFACTS, OS & TOOLING NOISE
+# ------------------------------------------------------------------------------
+app/public/local-xdebuginfo.php
+app/public/wp-content/mu-plugins/local-by-flywheel-live-link-helper.php
+**/local-by-flywheel-*.php
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+node_modules/
+vendor/
+
+# ------------------------------------------------------------------------------
+# 4. WORDPRESS CORE FILES (INSTALLED VIA WP / HOST, NOT TRACKED IN REPO)
+# ------------------------------------------------------------------------------
+app/public/wp-admin/
+app/public/wp-includes/
+app/public/wp-*.php
+!app/public/wp-config-sample.php
+app/public/index.php
+app/public/xmlrpc.php
+app/public/license.txt
+app/public/readme.html
+app/public/.htaccess
+
+# ------------------------------------------------------------------------------
+# 5. WORDPRESS UPLOADS, UPGRADES, CACHE & THIRD-PARTY THEMES/PLUGINS
+# ------------------------------------------------------------------------------
+app/public/wp-content/uploads/
+app/public/wp-content/upgrade/
+app/public/wp-content/languages/
+app/public/wp-content/cache/
+app/public/wp-content/wflogs/
+app/public/wp-content/ai1wm-backups/
+app/public/wp-content/updraft/
+app/public/wp-content/wpvividbackups/
+app/public/wp-content/index.php
+app/public/wp-content/.htaccess
+
+# Ignore all third-party/default themes; track ONLY custom blocksy-child theme
+app/public/wp-content/themes/*
+!app/public/wp-content/themes/blocksy-child/
+
+# Ignore all third-party plugins; track ONLY custom esg-rubric-suite plugin
+app/public/wp-content/plugins/*
+!app/public/wp-content/plugins/esg-rubric-suite/
+
+# Custom MU-Plugins (app/public/wp-content/mu-plugins/), conf/, docs/,
+# README.md, LICENSE, and CREDITS.md remain tracked by default.

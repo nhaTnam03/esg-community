@@ -1,0 +1,23 @@
+/*!
+Theme Name:   ESG Community Child
+Theme URI:    https://esgcommunity.vn/
+Description:  Child theme Blocksy cho nen tang giao duc & giai phap phat trien ben vung ESG Community (3-layer design tokens, WCAG AA contrast, touch-friendly UI, defer JS).
+Author:       ESG Community Team
+Author URI:   https://esgcommunity.vn/
+Template:     blocksy
+Version:      1.0.0
+Requires at least: 6.7
+Tested up to: 7.1
+Requires PHP: 8.0
+License:      GNU General Public License v2 or later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  esg-community-child
+*/
+
+/*
+ * Ghi chu kien truc (C11 / C12):
+ * - Child theme ke thua toan bo core & WooCommerce layout tu theme cha "blocksy".
+ * - Layer token mau, khoang cach 4/8px va typography nam tai: assets/css/design-tokens.css
+ * - Sua loi giao dien (44px touch target, contrast >= 4.5:1, dock, related posts) nam tai: assets/css/esg-ui.css
+ * - Sinh vien co the them quy tac override nhanh cho bo cuc ngay ben duoi file nay khi can demo < 10 phut.
+ */

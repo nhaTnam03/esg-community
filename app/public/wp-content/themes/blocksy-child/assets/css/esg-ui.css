@@ -1,0 +1,659 @@
+/**
+ * ESG Community Child Theme - Modular UI & Accessibility Enhancements
+ * Khac phuc cac diem UX/A11y/Responsive: touch target >= 44px, contrast >= 4.5:1,
+ * scroll-padding-top, focus-visible, utility con thieu, related posts, social dock, WooCommerce.
+ */
+
+/* ==========================================================================
+ * 1. Global Scroll Offset, Skip Link & Focus-Visible Rings (WCAG 2.2)
+ * ========================================================================== */
+html {
+	scroll-padding-top: var(--esg-scroll-offset, 88px);
+}
+
+.skip-link.screen-reader-text:focus,
+.skip-link.screen-reader-text:focus-visible {
+	position: fixed !important;
+	top: 12px;
+	left: 12px;
+	z-index: 10000;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--esg-touch-min, 44px);
+	padding: 10px 18px;
+	border-radius: var(--radius-full, 9999px);
+	background-color: var(--color-primary-deep, #4C1D95);
+	color: var(--color-on-primary, #FFFFFF);
+	font-family: var(--font-family-body);
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+	box-shadow: 0 10px 24px -6px rgba(20, 36, 30, 0.35), var(--esg-focus-ring);
+	outline: 3px solid var(--color-on-primary, #FFFFFF);
+	outline-offset: 2px;
+}
+
+.esg-doc-header a:focus-visible,
+.esg-doc-header button:focus-visible,
+.esg-doc-header-mobile a:focus-visible,
+.esg-doc-header-mobile button:focus-visible,
+.stitch-wp-wrap a:focus-visible,
+.stitch-wp-wrap button:focus-visible,
+.stitch-wp-wrap [role="tab"]:focus-visible,
+.stitch-wp-wrap summary:focus-visible,
+.esg-floating-dock a:focus-visible {
+	outline: 3px solid var(--color-ring, #7C3AED);
+	outline-offset: 2px;
+	box-shadow: var(--esg-focus-ring);
+}
+
+.stitch-wp-wrap input:focus-visible,
+.stitch-wp-wrap select:focus-visible,
+.stitch-wp-wrap textarea:focus-visible {
+	outline: 2px solid var(--color-ring, #7C3AED);
+	outline-offset: 1px;
+	border-color: var(--color-primary, #7C3AED);
+}
+
+/* ==========================================================================
+ * 2. Minimum 44x44px Touch Targets, Responsive Header & >= 8px Touch Gap
+ * ========================================================================== */
+.esg-hdr-inner {
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.esg-hdr-left {
+	gap: clamp(10px, 1.5vw, 22px);
+}
+
+.esg-hdr-right,
+.esg-hdr-mobile-bar > div {
+	gap: max(var(--esg-touch-gap, 8px), 10px);
+}
+
+.esg-hdr-link {
+	min-height: var(--esg-touch-min, 44px);
+	padding-inline: 4px;
+}
+
+.esg-hdr-logo-wrap {
+	width: clamp(64px, 5.5vw, 76px);
+	height: clamp(64px, 5.5vw, 76px);
+	margin-bottom: -16px;
+}
+
+.esg-hdr-logo-img {
+	max-height: 58px !important;
+	height: 58px !important;
+	width: auto !important;
+}
+
+.esg-hdr-mobile-logo {
+	max-height: 44px !important;
+	height: 44px !important;
+	width: auto !important;
+}
+
+@media (max-width: 1180px) and (min-width: 1000px) {
+	.esg-hdr-inner {
+		padding-inline: 16px;
+		gap: 10px;
+	}
+	.esg-hdr-left {
+		gap: 12px;
+	}
+	.esg-hdr-right {
+		gap: 8px;
+	}
+	.esg-hdr-link {
+		font-size: 12.5px;
+	}
+	.esg-hdr-search {
+		width: 108px;
+	}
+	.esg-hdr-search:focus-within {
+		width: 148px;
+	}
+}
+
+.esg-hdr-cart,
+.esg-hdr-burger {
+	min-width: var(--esg-touch-min, 44px);
+	min-height: var(--esg-touch-min, 44px);
+	width: 44px;
+	height: 44px;
+}
+
+.esg-hdr-drawer-link {
+	min-height: var(--esg-touch-min, 44px);
+}
+
+.stitch-wp-wrap button[data-esg-cat],
+.stitch-wp-wrap button[data-esg-toggle-more],
+.stitch-wp-wrap .esg-topic-pill,
+.stitch-wp-wrap .esg-testimonials-toggle {
+	min-width: var(--esg-touch-min, 44px);
+	min-height: var(--esg-touch-min, 44px);
+}
+
+.stitch-wp-wrap [data-esg-blog] .flex.flex-wrap {
+	gap: var(--esg-touch-gap, 8px);
+}
+
+.stitch-wp-wrap button.esg-modal-close,
+.stitch-wp-wrap button.esg-pw-btn,
+.stitch-wp-wrap a.esg-social-circle {
+	min-width: var(--esg-touch-min, 44px);
+	min-height: var(--esg-touch-min, 44px);
+}
+
+.stitch-wp-wrap .esg-btn-primary-sm,
+.stitch-wp-wrap .esg-btn-outline-sm,
+.stitch-wp-wrap .esg-btn-danger-sm {
+	min-height: var(--esg-touch-min, 44px);
+}
+
+@media (max-width: 767.98px) {
+	.stitch-wp-wrap .esg-copy-btn {
+		min-height: var(--esg-touch-min, 44px);
+		padding-inline: 14px;
+	}
+}
+
+/* ==========================================================================
+ * 3. Accessible Muted Foreground (#475569, >= 4.5:1 Contrast WCAG AA)
+ * ========================================================================== */
+.stitch-wp-wrap .text-muted-foreground,
+.stitch-wp-wrap .text-slate-green\/40,
+.stitch-wp-wrap .text-slate-green\/60,
+.stitch-wp-wrap .text-slate-green\/70,
+.stitch-wp-wrap .text-slate-green\/80,
+.esg-cf-step-sub {
+	color: var(--color-muted-foreground, #475569);
+}
+
+.stitch-wp-wrap input::placeholder,
+.stitch-wp-wrap textarea::placeholder,
+.stitch-wp-wrap .placeholder\:text-slate-green\/60::placeholder {
+	color: var(--color-muted-foreground, #475569);
+	opacity: 1;
+}
+
+/* ==========================================================================
+ * 4. Missing Tailwind / WindPress Utility Polyfills (Safe Scoped Fallback)
+ * ========================================================================== */
+.stitch-wp-wrap .text-title-sm {
+	font-family: var(--font-family-heading);
+	font-size: var(--text-title-sm, 0.875rem);
+	line-height: var(--text-title-sm--line-height, 1.25rem);
+	font-weight: 700;
+}
+
+.stitch-wp-wrap .border-white\/20 {
+	border-color: rgba(255, 255, 255, 0.2);
+}
+
+.stitch-wp-wrap .w-\[238px\] {
+	width: 238px;
+}
+
+.stitch-wp-wrap .h-auto {
+	height: auto;
+}
+
+.stitch-wp-wrap .max-w-full {
+	max-width: 100%;
+}
+
+.stitch-wp-wrap .py-6 {
+	padding-block: var(--space-6, 1.5rem);
+}
+
+.stitch-wp-wrap .mb-12 {
+	margin-bottom: 3rem;
+}
+
+@media (min-width: 48rem) {
+	.stitch-wp-wrap .md\:grid-cols-\[1fr_auto\] {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+}
+
+/* ==========================================================================
+ * 4B. DOC-Aligned Homepage Sections (#home-hero -> #contact) & Responsive Rhythm
+ * ========================================================================== */
+.stitch-wp-wrap .py-section-lg,
+#what-we-offer,
+#why-choose-us,
+#mo-hinh-esg,
+#why-sustainability,
+#stats,
+#testimonials,
+#monthly-qa,
+#contact {
+	padding-block: var(--esg-section-pad-mobile, 3.5rem);
+}
+
+@media (min-width: 768px) {
+	.stitch-wp-wrap .py-section-lg,
+	#what-we-offer,
+	#why-choose-us,
+	#mo-hinh-esg,
+	#why-sustainability,
+	#stats,
+	#testimonials,
+	#monthly-qa,
+	#contact {
+		padding-block: var(--esg-section-pad-tablet, 5rem);
+	}
+}
+
+@media (min-width: 1024px) {
+	.stitch-wp-wrap .py-section-lg,
+	#what-we-offer,
+	#why-choose-us,
+	#mo-hinh-esg,
+	#why-sustainability,
+	#testimonials,
+	#contact {
+		padding-block: var(--esg-section-pad-desktop, 6rem);
+	}
+
+	#stats,
+	#monthly-qa {
+		padding-block: 5rem; /* 80px chuan section kem DOC */
+	}
+
+	#home-hero > .relative.z-10 {
+		padding-block: 6.5rem;
+	}
+}
+
+@media (max-width: 639.98px) {
+	.stitch-wp-wrap .px-container-pad {
+		padding-inline: var(--space-4, 1rem);
+	}
+}
+
+#home-hero h1 {
+	text-shadow: 0 2px 14px rgba(20, 36, 30, 0.28);
+}
+
+#why-choose-us .esg-why-circle {
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+#why-sustainability .esg-stat-violet-card a {
+	color: #F3E8FF;
+	text-underline-offset: 3px;
+}
+
+#why-sustainability .esg-stat-violet-card a:hover {
+	color: var(--color-on-primary, #FFFFFF);
+}
+
+/* DOC Warm Cream #F9F2DE + Dark Ink #1C1C1C cho #stats va #monthly-qa */
+#stats,
+#monthly-qa {
+	background-color: var(--esg-qa-bg, #F9F2DE) !important;
+}
+
+#what-we-offer h2,
+#why-choose-us h2,
+#mo-hinh-esg h2,
+#why-sustainability h2,
+#monthly-qa h2,
+#contact h2,
+#stats h3,
+#monthly-qa h3 {
+	color: var(--palette-ink-doc, #1C1C1C);
+}
+
+#monthly-qa [role="tablist"] {
+	background-color: var(--color-surface, #FFFFFF);
+}
+
+/* DOC Primary Purple #8F50E2 -> #7C3AED cho khoi #testimonials */
+#testimonials.esg-feedback-motif {
+	background: linear-gradient(160deg, var(--esg-violet-motif, #8F50E2) 0%, var(--color-primary, #7C3AED) 65%, var(--color-primary-hover, #6D28D9) 100%);
+}
+
+#testimonials .esg-testimonials-fade {
+	background: linear-gradient(to top, var(--color-primary, #7C3AED) 18%, rgba(124, 58, 237, 0) 100%);
+}
+
+/* ==========================================================================
+ * 4C. Full-Bleed Container, Centered Shell & Hero Cover Overrides
+ *     Ghi de quy tac .is-layout-constrained (1280px) & loi cu phap #wp-custom-css
+ *     dam bao tran vien 100% o 1440px-2560px va giu .esg-wc-flow-shell can giua.
+ * ========================================================================== */
+html,
+body {
+	overflow-x: clip;
+}
+
+body #main.site-main:has(.stitch-wp-wrap),
+body .ct-container-full:has(.stitch-wp-wrap),
+body article.page:has(.stitch-wp-wrap),
+body .entry-content:has(.stitch-wp-wrap),
+body .is-layout-constrained:has(.stitch-wp-wrap),
+body .is-layout-flow:has(.stitch-wp-wrap) {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding-inline: 0 !important;
+}
+
+body .entry-content > .stitch-wp-wrap:not(.esg-wc-flow-shell),
+body .is-layout-constrained > .stitch-wp-wrap:not(.esg-wc-flow-shell),
+body .is-layout-flow > .stitch-wp-wrap:not(.esg-wc-flow-shell),
+body .stitch-wp-wrap.alignfull:not(.esg-wc-flow-shell),
+body section.stitch-wp-wrap {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding-inline: 0 !important;
+	overflow-x: clip;
+}
+
+/* Giu khung gio hang / thanh toan can giua (khong bi lech trai o desktop rong) */
+body .entry-content > .stitch-wp-wrap.esg-wc-flow-shell,
+body .is-layout-constrained > .stitch-wp-wrap.esg-wc-flow-shell {
+	width: 100% !important;
+	max-width: 1280px !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	padding-inline: 0 !important;
+}
+
+/* Full-bleed cho main#top va cac <section> nen tran vien (tru section .mx-auto/.max-w-*) */
+body .stitch-wp-wrap:not(.esg-wc-flow-shell) > main#top,
+body .stitch-wp-wrap:not(.esg-wc-flow-shell) > main > section:not(.mx-auto):not([class*="max-w-"]),
+body .stitch-wp-wrap:not(.esg-wc-flow-shell) > section:not(.mx-auto):not([class*="max-w-"]) {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding-inline: 0 !important;
+}
+
+body .stitch-wp-wrap .mx-auto:not([class*=":mx-0"]) {
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+/* Ep anh nen Hero (#home-hero) va img.inset-0 phu kin 100%, vuot qua width="1376" */
+body #home-hero > img.inset-0,
+body .stitch-wp-wrap img.inset-0 {
+	position: absolute !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	object-fit: cover !important;
+	object-position: center !important;
+}
+
+/* ==========================================================================
+ * 5. Related Posts Grid Styling (Blocksy .ct-related-posts & .esg-related-posts)
+ * ========================================================================== */
+.ct-related-posts-container {
+	padding-block: var(--space-12, 3rem);
+	border-top: 1px solid var(--color-border, #E9E3F5);
+	background-color: var(--color-background, #FAF8FF);
+}
+
+.ct-related-posts .ct-module-title,
+.esg-related-posts-title {
+	margin: 0 0 var(--space-6, 1.5rem);
+	font-family: var(--font-family-heading);
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--color-foreground, #14241E);
+}
+
+.esg-related-posts {
+	margin-top: var(--space-8, 2rem);
+	padding-top: var(--space-8, 2rem);
+	border-top: 1px solid var(--color-border, #E9E3F5);
+}
+
+.esg-related-posts-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-6, 1.5rem);
+}
+
+.ct-related-posts .ct-related-posts-items article,
+.esg-related-post-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--color-border, #E9E3F5);
+	border-radius: var(--radius-md, 1rem);
+	background-color: var(--color-surface, #FFFFFF);
+	box-shadow: var(--esg-card-shadow);
+	transition: transform 240ms var(--esg-ease-out), box-shadow 240ms var(--esg-ease-out), border-color 200ms ease;
+}
+
+.ct-related-posts .ct-related-posts-items article:hover,
+.esg-related-post-card:hover {
+	transform: translateY(-4px);
+	border-color: var(--color-border-strong, #D4C5F0);
+	box-shadow: 0 18px 36px -14px rgba(109, 40, 217, 0.22);
+}
+
+.ct-related-posts .ct-media-container img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.esg-related-post-thumb {
+	display: block;
+	overflow: hidden;
+	background-color: var(--palette-lavender-100, #F3E8FF);
+	aspect-ratio: 16 / 10;
+}
+
+.esg-related-post-thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.esg-related-post-body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--space-2, 0.5rem);
+	padding: var(--space-4, 1rem);
+}
+
+.ct-related-posts .related-entry-title,
+.esg-related-post-title {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	margin: 0;
+	font-family: var(--font-family-heading);
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.4;
+	color: var(--color-foreground, #14241E);
+}
+
+.ct-related-posts .related-entry-title a:hover,
+.esg-related-post-card:hover .esg-related-post-title {
+	color: var(--color-primary, #7C3AED);
+}
+
+@media (max-width: 999.98px) {
+	.esg-related-posts-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 639.98px) {
+	.esg-related-posts-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ==========================================================================
+ * 6. Floating Quick-Contact Social Dock (Zalo OA & Facebook)
+ *    Dat ben trai duoi de tranh de len Chatbot widget goc phai duoi.
+ * ========================================================================== */
+.esg-floating-dock {
+	position: fixed;
+	left: 18px;
+	bottom: 20px;
+	z-index: var(--esg-dock-z, 9950);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.esg-dock-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	min-width: var(--esg-touch-min, 44px);
+	min-height: var(--esg-touch-min, 44px);
+	border-radius: var(--radius-full, 9999px);
+	color: var(--color-on-primary, #FFFFFF);
+	text-decoration: none;
+	box-shadow: 0 10px 24px -6px rgba(20, 36, 30, 0.28);
+	transition: transform 200ms var(--esg-ease-spring), box-shadow 200ms ease;
+}
+
+.esg-dock-btn:hover {
+	transform: translateY(-2px) scale(1.06);
+	box-shadow: 0 14px 28px -6px rgba(76, 29, 149, 0.36);
+}
+
+.esg-dock-btn--zalo {
+	background-color: #0068FF;
+}
+
+.esg-dock-btn--facebook,
+.esg-dock-btn--fb {
+	background-color: #1877F2;
+}
+
+body.woocommerce-cart .esg-floating-dock,
+body.woocommerce-checkout .esg-floating-dock,
+body.woocommerce-account .esg-floating-dock {
+	display: none !important;
+}
+
+@media print {
+	.esg-floating-dock {
+		display: none !important;
+	}
+}
+
+/* ==========================================================================
+ * 7. WooCommerce Shop, Cart, Checkout & Voucher Polish
+ * ========================================================================== */
+.woocommerce ul.products li.product .ct-media-container img,
+.woocommerce ul.products li.product a img {
+	aspect-ratio: var(--esg-wc-card-aspect, 4 / 3);
+	width: 100%;
+	object-fit: cover;
+	border-radius: var(--radius-sm, 0.5rem);
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	min-height: 2.75em;
+}
+
+.esg-wc-flow-shell .woocommerce-cart-form .coupon {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2, 0.5rem);
+}
+
+.esg-wc-flow-shell .woocommerce-cart-form .coupon input.input-text {
+	min-width: 180px;
+	min-height: var(--esg-touch-min, 44px);
+	border-radius: var(--radius-sm, 0.5rem);
+	border: 1px solid var(--color-border-strong, #D4C5F0);
+	padding: 8px 12px;
+}
+
+.esg-wc-flow-shell .woocommerce-cart-form button[name="apply_coupon"],
+.esg-wc-flow-shell .woocommerce-cart-form button[name="update_cart"],
+.woocommerce-form-coupon button[name="apply_coupon"] {
+	min-height: var(--esg-touch-min, 44px);
+	padding: 10px 18px;
+	border-radius: var(--radius-full, 9999px);
+	border: 1px solid var(--color-primary, #7C3AED);
+	background-color: var(--color-surface, #FFFFFF);
+	color: var(--color-primary-hover, #6D28D9);
+	font-family: var(--font-family-body);
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color 180ms ease, color 180ms ease;
+}
+
+.esg-wc-flow-shell .woocommerce-cart-form button[name="apply_coupon"]:hover,
+.woocommerce-form-coupon button[name="apply_coupon"]:hover {
+	background-color: var(--color-primary, #7C3AED);
+	color: var(--color-on-primary, #FFFFFF);
+}
+
+.esg-voucher-card {
+	border: 1px dashed var(--color-primary, #7C3AED);
+	border-radius: var(--radius-md, 1rem);
+	background-color: var(--color-background, #FAF8FF);
+	padding: var(--space-4, 1rem);
+}
+
+@media (max-width: 767.98px) {
+	.esg-wc-flow-shell .woocommerce-cart-form table.shop_table_responsive td {
+		padding-block: 10px;
+	}
+}
+
+/* ==========================================================================
+ * 8. Reduced Motion Support (prefers-reduced-motion)
+ * ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto !important;
+	}
+
+	.ct-related-posts .ct-related-posts-items article,
+	.esg-related-post-card,
+	.esg-dock-btn,
+	.esg-hdr-logo-wrap,
+	.esg-pkg-card,
+	.esg-card-lift {
+		transition: none !important;
+	}
+
+	.ct-related-posts .ct-related-posts-items article:hover,
+	.esg-related-post-card:hover,
+	.esg-dock-btn:hover {
+		transform: none !important;
+	}
+}

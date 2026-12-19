@@ -1,0 +1,134 @@
+/**
+ * ESG Community Child Theme - 3-Layer Design Tokens
+ * Kien truc 3 tang giup dong bo WindPress, Blocksy Customizer va CSS thanh phan.
+ * De sua nhanh giao dien (<10 phut - C12), chi can chinh gia tri tai tang Primitive hoac Semantic.
+ */
+
+:root {
+	/* ======================================================================
+	 * LAYER 1: PRIMITIVE TOKENS (Bang mau goc, Khoang cach 4/8px, Bo goc)
+	 * ====================================================================== */
+	--palette-violet-doc: #8F50E2; /* Tim sang chu dao tham chieu DOC (#testimonials) */
+	--palette-violet-500: #8C50DF;
+	--palette-violet-600: #7C3AED;
+	--palette-violet-700: #6D28D9;
+	--palette-violet-800: #5B21B6;
+	--palette-violet-900: #4C1D95;
+
+	--palette-lavender-50: #FAF8FF;
+	--palette-lavender-100: #F3E8FF;
+	--palette-lavender-200: #E9E3F5;
+	--palette-lavender-300: #D4C5F0;
+
+	--palette-emerald-100: #D1FAE5;
+	--palette-emerald-500: #10B981;
+	--palette-emerald-600: #059669;
+	--palette-emerald-700: #047857;
+	--palette-emerald-800: #065F46;
+
+	--palette-trust-700: #0369A1;
+	--palette-cream-50: #FDF6E9;
+	--palette-cream-doc: #F9F2DE; /* Nen kem am DOC (#monthly-qa & #stats) */
+	--palette-ink-doc: #1C1C1C;   /* Chu dam DOC tren nen sang/kem */
+	--palette-ink-950: #14241E;
+	--palette-ink-800: #252D28;
+	--palette-slate-600: #475569; /* Tuong phan >= 4.5:1 tren nen trang & tim nhat */
+	--palette-red-700: #BA1A1A;
+	--palette-white: #FFFFFF;
+
+	/* Thang khoang cach chuan 4px / 8px (4/8px Rhythm) */
+	--space-1: 0.25rem;  /* 4px */
+	--space-2: 0.5rem;   /* 8px */
+	--space-3: 0.75rem;  /* 12px */
+	--space-4: 1rem;     /* 16px */
+	--space-5: 1.25rem;  /* 20px */
+	--space-6: 1.5rem;   /* 24px */
+	--space-8: 2rem;     /* 32px */
+	--space-12: 3rem;    /* 48px */
+	--space-18: 4.5rem;  /* 72px */
+
+	/* Bo goc va do cao chu chuan dau tieng Viet */
+	--radius-sm: 0.5rem;    /* 8px */
+	--radius-md: 1rem;      /* 16px */
+	--radius-lg: 1.25rem;   /* 20px */
+	--radius-xl: 1.5rem;    /* 24px */
+	--radius-full: 9999px;
+
+	--font-family-heading: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+	--font-family-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+
+	--text-title-sm: 0.875rem;
+	--text-title-sm--line-height: 1.25rem;
+
+	--esg-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--esg-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+	/* ======================================================================
+	 * LAYER 2: SEMANTIC TOKENS & BLOCKSY PALETTE MAPPING
+	 * ====================================================================== */
+	--color-background: var(--palette-lavender-50);
+	--color-surface: var(--palette-white);
+	--color-surface-warm: var(--palette-cream-50);
+	--color-foreground: var(--palette-ink-950);
+	--color-foreground-body: var(--palette-ink-800);
+	--color-muted-foreground: var(--palette-slate-600);
+
+	--color-primary: var(--palette-violet-600);
+	--color-primary-hover: var(--palette-violet-700);
+	--color-primary-deep: var(--palette-violet-900);
+	--color-on-primary: var(--palette-white);
+
+	--color-eco: var(--palette-emerald-600);
+	--color-eco-tint: var(--palette-emerald-100);
+	--color-on-eco-tint: var(--palette-emerald-800);
+	--color-trust: var(--palette-trust-700);
+
+	--color-border: var(--palette-lavender-200);
+	--color-border-strong: var(--palette-lavender-300);
+	--color-ring: var(--palette-violet-600);
+	--color-destructive: var(--palette-red-700);
+
+	/* Anh xa truc tiep vao Blocksy Global Color Palette (--theme-palette-color-1..4) */
+	--theme-palette-color-1: var(--color-primary);
+	--theme-palette-color-2: var(--color-primary-hover);
+	--theme-palette-color-3: var(--color-foreground);
+	--theme-palette-color-4: var(--color-foreground-body); /* Blocksy gan --theme-headings-color vao color-4 */
+	--theme-palette-color-5: var(--color-border-strong);
+	--theme-palette-color-6: var(--color-border);
+	--theme-palette-color-7: var(--color-background);
+	--theme-palette-color-8: var(--color-surface);
+
+	/* ======================================================================
+	 * LAYER 3: COMPONENT TOKENS (--esg-*)
+	 * ====================================================================== */
+	--esg-hdr-height: 4.625rem; /* 74px */
+	--esg-hdr-bg: var(--color-surface);
+	--esg-hdr-link-fg: var(--color-foreground);
+	--esg-hdr-link-active: var(--color-primary);
+	--esg-scroll-offset: 88px; /* Tru hao cho sticky header khi nhay anchor # */
+
+	--esg-section-pad-mobile: 3.5rem;              /* 56px tren mobile */
+	--esg-section-pad-tablet: 5rem;                /* 80px tren tablet */
+	--esg-section-pad-desktop: clamp(5rem, 6vw, 6.5rem); /* 80px-104px thoang chuan DOC */
+	--esg-qa-bg: var(--palette-cream-doc);         /* #F9F2DE cho #monthly-qa */
+	--esg-violet-motif: var(--palette-violet-doc); /* #8F50E2 cho khoi #testimonials */
+
+	--esg-touch-min: 2.75rem; /* 44px toi thieu tren mobile */
+	--esg-touch-gap: var(--space-2); /* >= 8px khoang cach giua cac nut cham */
+	--esg-btn-primary-bg: var(--color-primary);
+	--esg-btn-primary-hover: var(--color-primary-hover);
+	--esg-btn-primary-fg: var(--color-on-primary);
+	--esg-focus-ring: 0 0 0 3px rgba(124, 58, 237, 0.32);
+
+	--esg-card-bg: var(--color-surface);
+	--esg-card-border: var(--color-border);
+	--esg-card-radius: var(--radius-lg);
+	--esg-card-shadow: 0 10px 28px -14px rgba(76, 29, 149, 0.14);
+
+	--esg-input-bg: #F8FAFC;
+	--esg-input-border: var(--color-border-strong);
+	--esg-input-min-height: 2.875rem; /* 46px */
+	--esg-wc-card-aspect: 4 / 3;
+
+	--esg-dock-z: 9950;
+}
