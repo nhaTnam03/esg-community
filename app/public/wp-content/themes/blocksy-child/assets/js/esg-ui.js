@@ -268,4 +268,47 @@
 		localizeBlocksySearchPlaceholder();
 	}
 	document.addEventListener('focusin', localizeBlocksySearchPlaceholder);
+
+	/* Header search */
+	var headerSearches = Array.prototype.slice.call(document.querySelectorAll('[data-esg-header-search]'));
+	function closeHeaderSearch(control, returnFocus) {
+		var trigger = control.querySelector('[data-esg-search-toggle]');
+		var panel = trigger && document.getElementById(trigger.getAttribute('aria-controls'));
+		if (!panel) return;
+		panel.hidden = true;
+		trigger.setAttribute('aria-expanded', 'false');
+		if (returnFocus) trigger.focus();
+	}
+	headerSearches.forEach(function (control) {
+		var trigger = control.querySelector('[data-esg-search-toggle]');
+		var panel = trigger && document.getElementById(trigger.getAttribute('aria-controls'));
+		if (!panel) return;
+		trigger.addEventListener('click', function () {
+			var wasOpen = !panel.hidden;
+			headerSearches.forEach(function (other) { closeHeaderSearch(other, false); });
+			if (!wasOpen) {
+				panel.hidden = false;
+				trigger.setAttribute('aria-expanded', 'true');
+				panel.querySelector('input[type="search"]').focus();
+			}
+		});
+		panel.querySelector('[data-esg-search-close]').addEventListener('click', function () {
+			closeHeaderSearch(control, true);
+		});
+		control.addEventListener('focusout', function (event) {
+			if (event.relatedTarget && !control.contains(event.relatedTarget)) closeHeaderSearch(control, false);
+		});
+	});
+	document.addEventListener('click', function (event) {
+		headerSearches.forEach(function (control) {
+			if (!control.contains(event.target)) closeHeaderSearch(control, false);
+		});
+	});
+	document.addEventListener('keydown', function (event) {
+		if (event.key !== 'Escape') return;
+		headerSearches.forEach(function (control) {
+			var trigger = control.querySelector('[data-esg-search-toggle]');
+			if (trigger && trigger.getAttribute('aria-expanded') === 'true') closeHeaderSearch(control, true);
+		});
+	});
 })();
