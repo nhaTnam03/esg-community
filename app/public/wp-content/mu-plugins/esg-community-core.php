@@ -136,6 +136,31 @@ final class ESG_Community_Core {
 			. '</svg></div>';
 	}
 
+	/** Render the header search button and its expandable form. */
+	private static function render_header_search( string $device, string $home_url, string $search_val ): void {
+		$panel_id = 'esg-header-search-panel-' . $device;
+		$input_id = 'esg-header-search-input-' . $device;
+		?>
+		<div class="esg-header-search" data-esg-header-search>
+			<button type="button" class="esg-header-search-trigger" data-esg-search-toggle aria-label="Mở tìm kiếm" aria-expanded="false" aria-controls="<?php echo esc_attr( $panel_id ); ?>">
+				<?php echo self::get_ui_svg( 'search', 26 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</button>
+			<div id="<?php echo esc_attr( $panel_id ); ?>" class="esg-header-search-panel" hidden>
+				<form role="search" method="get" action="<?php echo esc_url( $home_url ); ?>" class="esg-header-search-form">
+					<div class="esg-header-search-heading">
+						<label for="<?php echo esc_attr( $input_id ); ?>">Tìm kiếm</label>
+						<button type="button" class="esg-header-search-close" data-esg-search-close aria-label="Đóng tìm kiếm">&times;</button>
+					</div>
+					<div class="esg-header-search-fields">
+						<input id="<?php echo esc_attr( $input_id ); ?>" type="search" name="s" value="<?php echo esc_attr( $search_val ); ?>" placeholder="Tìm bài viết, gói ESG...">
+						<button type="submit" class="esg-header-search-submit">Tìm</button>
+					</div>
+				</form>
+			</div>
+		</div>
+		<?php
+	}
+
 	/**
 	 * Render the account control for the desktop or mobile header.
 	 */
@@ -202,24 +227,30 @@ final class ESG_Community_Core {
 			return $custom_content;
 		}
 
-		$home_url    = trailingslashit( home_url( '/' ) );
-		$pricing_url = esg_content_url( 'bang-gia' );
-		$about_url   = esg_content_url( 'gioi-thieu' );
-		$blog_url    = esg_content_url( 'blog-kien-thuc' );
-		$contact_url = esg_content_url( 'lien-he' );
-		$toolkit_url = esg_content_url( 'esg-quick-start-toolkit-bo-checklist-bieu-mau-pdf', 'product' );
-		$cart_url    = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/gio-hang/' );
-		$acct_url    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/tai-khoan/' );
-		$login_url   = class_exists( 'ESG_Auth_Portal' ) ? ESG_Auth_Portal::get_auth_url( 'login' ) : $acct_url;
-		$logo_url    = class_exists( 'ESG_Channels' )
+		$home_url     = trailingslashit( home_url( '/' ) );
+		$pricing_url  = esg_content_url( 'bang-gia' );
+		$elearn_url   = esg_content_url( 'e-learning' );
+		$about_url    = esg_content_url( 'gioi-thieu' );
+		$blog_url     = esg_content_url( 'blog-kien-thuc' );
+		$toolkit_hub  = esg_content_url( 'toolkit' );
+		$mentors_url  = esg_content_url( 'nguoi-huong-dan' );
+		$media_url    = esg_content_url( 'media' );
+		$guide_url    = esg_content_url( 'huong-dan-su-dung' );
+		$contact_url  = esg_content_url( 'lien-he' );
+		$toolkit_url  = esg_content_url( 'esg-quick-start-toolkit-bo-checklist-bieu-mau-pdf', 'product' );
+		$cart_url     = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/gio-hang/' );
+		$acct_url     = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/tai-khoan/' );
+		$login_url    = class_exists( 'ESG_Auth_Portal' ) ? ESG_Auth_Portal::get_auth_url( 'login' ) : $acct_url;
+		$logo_url     = class_exists( 'ESG_Channels' )
 			? ESG_Channels::get_logo_url( 'medium_large' )
 			: content_url( '/uploads/2026/12/esg-stamp-logo-hires.webp' );
-		$cart_count  = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
+		$cart_count   = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
 
 		$is_home    = is_front_page();
-		$is_offer   = is_page( 'bang-gia' ) || ( function_exists( 'is_woocommerce' ) && ( is_shop() || is_product() || is_product_category() ) );
+		$is_offer   = is_page( [ 'bang-gia', 'e-learning' ] ) || ( function_exists( 'is_woocommerce' ) && ( is_shop() || is_product() || is_product_category() ) );
 		$is_about   = is_page( 'gioi-thieu' );
-		$is_comm    = is_page( 'blog-kien-thuc' ) || is_singular( 'post' ) || is_category();
+		$is_comm    = is_page( [ 'blog-kien-thuc', 'toolkit', 'media', 'huong-dan-su-dung' ] ) || is_singular( 'post' ) || is_category();
+		$is_mentors = is_page( 'nguoi-huong-dan' );
 		$is_contact = is_page( 'lien-he' );
 		$is_acct    = ( function_exists( 'is_account_page' ) && is_account_page() ) || is_page( 'dang-nhap' ) || is_page( 'dang-ky' );
 
@@ -245,6 +276,7 @@ final class ESG_Community_Core {
 							<div id="esg-nav-offers" class="esg-hdr-dropdown" hidden>
 								<a href="<?php echo esc_url( $pricing_url . '#bang-gia' ); ?>" class="esg-hdr-drop-link">Dành cho doanh nghiệp</a>
 								<a href="<?php echo esc_url( add_query_arg( 'tab', 'individual', $pricing_url ) . '#bang-gia' ); ?>" class="esg-hdr-drop-link">Dành cho cá nhân</a>
+								<a href="<?php echo esc_url( $elearn_url ); ?>" class="esg-hdr-drop-link">Khóa học E-Learning</a>
 							</div>
 						</div>
 						<div class="esg-hdr-item">
@@ -265,9 +297,15 @@ final class ESG_Community_Core {
 								<?php echo self::get_ui_svg( 'chevron_down', 16, 'esg-hdr-chev' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</button>
 							<div id="esg-nav-knowledge" class="esg-hdr-dropdown" hidden>
-								<a href="<?php echo esc_url( $toolkit_url ); ?>" class="esg-hdr-drop-link">Bộ Toolkit PDF</a>
-								<a href="<?php echo esc_url( $blog_url ); ?>" class="esg-hdr-drop-link">Blog</a>
+								<a href="<?php echo esc_url( $toolkit_hub ); ?>" class="esg-hdr-drop-link">Toolkit thực hành</a>
+								<a href="<?php echo esc_url( $toolkit_url ); ?>" class="esg-hdr-drop-link">Mua Toolkit PDF</a>
+								<a href="<?php echo esc_url( $blog_url ); ?>" class="esg-hdr-drop-link">Blog kiến thức</a>
+								<a href="<?php echo esc_url( $media_url ); ?>" class="esg-hdr-drop-link">Media &amp; Sự kiện</a>
+								<a href="<?php echo esc_url( $guide_url ); ?>" class="esg-hdr-drop-link">Hướng dẫn sử dụng</a>
 							</div>
+						</div>
+						<div class="esg-hdr-item">
+							<a href="<?php echo esc_url( $mentors_url ); ?>" class="esg-hdr-link<?php echo $is_mentors ? ' is-active' : ''; ?>">Cố Vấn</a>
 						</div>
 						<div class="esg-hdr-item">
 							<a href="<?php echo esc_url( $contact_url ); ?>" class="esg-hdr-link<?php echo $is_contact ? ' is-active' : ''; ?>">Liên Hệ</a>
@@ -277,13 +315,7 @@ final class ESG_Community_Core {
 							<?php echo self::get_ui_svg( 'shopping_bag', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<span class="esg-hdr-cart-badge" data-esg-cart-badge><?php echo (int) $cart_count; ?></span>
 						</a>
-						<form role="search" method="get" action="<?php echo esc_url( $home_url ); ?>" class="esg-hdr-search">
-							<label for="esg-hdr-search-input" class="screen-reader-text">Tìm kiếm nội dung ESG</label>
-							<input id="esg-hdr-search-input" type="search" name="s" value="<?php echo esc_attr( $search_val ); ?>" placeholder="Tìm kiếm...">
-							<button type="submit" aria-label="Tìm kiếm">
-								<?php echo self::get_ui_svg( 'search', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							</button>
-						</form>
+						<?php self::render_header_search( 'desktop', $home_url, $search_val ); ?>
 					</div>
 				</nav>
 				<?php echo $wave_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -302,19 +334,13 @@ final class ESG_Community_Core {
 							<span class="esg-hdr-cart-badge" data-esg-cart-badge><?php echo (int) $cart_count; ?></span>
 						</a>
 						<?php self::render_header_account( 'mobile', $login_url, $acct_url, $home_url, $is_acct ); ?>
+						<?php self::render_header_search( 'mobile', $home_url, $search_val ); ?>
 						<button type="button" class="esg-hdr-burger" data-esg-mobile-toggle aria-expanded="false" aria-controls="esg-mobile-drawer" aria-label="Mở menu điều hướng">
 							<?php echo self::get_ui_svg( 'menu', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</button>
 					</div>
 				</div>
 				<div id="esg-mobile-drawer" class="esg-hdr-drawer" data-esg-mobile-drawer hidden>
-					<form role="search" method="get" action="<?php echo esc_url( $home_url ); ?>" class="esg-hdr-search" style="width:100%;margin-bottom:12px">
-						<label for="esg-hdr-mobile-search" class="screen-reader-text">Tìm kiếm nội dung ESG</label>
-						<input id="esg-hdr-mobile-search" type="search" name="s" value="<?php echo esc_attr( $search_val ); ?>" placeholder="Tìm bài viết, gói ESG...">
-						<button type="submit" aria-label="Tìm kiếm">
-							<?php echo self::get_ui_svg( 'search', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						</button>
-					</form>
 					<nav aria-label="Điều hướng di động">
 						<a href="<?php echo esc_url( $home_url ); ?>" class="esg-hdr-drawer-link<?php echo $is_home ? ' is-active' : ''; ?>">Trang Chủ</a>
 						<details class="esg-hdr-drawer-group"<?php echo $is_offer ? ' open' : ''; ?>>
@@ -322,14 +348,19 @@ final class ESG_Community_Core {
 							<div class="esg-hdr-drawer-children">
 								<a href="<?php echo esc_url( $pricing_url . '#bang-gia' ); ?>" class="esg-hdr-drawer-link">Dành cho doanh nghiệp</a>
 								<a href="<?php echo esc_url( add_query_arg( 'tab', 'individual', $pricing_url ) . '#bang-gia' ); ?>" class="esg-hdr-drawer-link">Dành cho cá nhân</a>
+								<a href="<?php echo esc_url( $elearn_url ); ?>" class="esg-hdr-drawer-link">Khóa học E-Learning</a>
 							</div>
 						</details>
 						<a href="<?php echo esc_url( $about_url ); ?>" class="esg-hdr-drawer-link<?php echo $is_about ? ' is-active' : ''; ?>">Về Chúng Tôi</a>
+						<a href="<?php echo esc_url( $mentors_url ); ?>" class="esg-hdr-drawer-link<?php echo $is_mentors ? ' is-active' : ''; ?>">Người Hướng Dẫn</a>
 						<details class="esg-hdr-drawer-group"<?php echo $is_comm ? ' open' : ''; ?>>
 							<summary class="esg-hdr-drawer-link<?php echo $is_comm ? ' is-active' : ''; ?>">Kiến Thức <?php echo self::get_ui_svg( 'chevron_down', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
 							<div class="esg-hdr-drawer-children">
-								<a href="<?php echo esc_url( $toolkit_url ); ?>" class="esg-hdr-drawer-link">Bộ Toolkit PDF</a>
-								<a href="<?php echo esc_url( $blog_url ); ?>" class="esg-hdr-drawer-link">Blog</a>
+								<a href="<?php echo esc_url( $toolkit_hub ); ?>" class="esg-hdr-drawer-link">Toolkit thực hành</a>
+								<a href="<?php echo esc_url( $toolkit_url ); ?>" class="esg-hdr-drawer-link">Mua Toolkit PDF</a>
+								<a href="<?php echo esc_url( $blog_url ); ?>" class="esg-hdr-drawer-link">Blog kiến thức</a>
+								<a href="<?php echo esc_url( $media_url ); ?>" class="esg-hdr-drawer-link">Media &amp; Sự kiện</a>
+								<a href="<?php echo esc_url( $guide_url ); ?>" class="esg-hdr-drawer-link">Hướng dẫn sử dụng</a>
 							</div>
 						</details>
 						<a href="<?php echo esc_url( $contact_url ); ?>" class="esg-hdr-drawer-link<?php echo $is_contact ? ' is-active' : ''; ?>">Liên Hệ</a>
@@ -813,7 +844,8 @@ html{scroll-padding-top:88px}
 .stitch-wp-wrap .from-pine-charcoal\/90.to-pine-charcoal\/45{background-image:linear-gradient(90deg,rgba(20,36,30,.86) 0%,rgba(20,36,30,.56) 52%,rgba(20,36,30,.18) 100%)!important;z-index:1!important}
 .stitch-wp-wrap a{text-decoration:none}
 .stitch-wp-wrap button[role="tab"],.stitch-wp-wrap [role="tab"]{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 24px!important;border:0;border-radius:9999px;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;font-weight:600;line-height:18px;cursor:pointer;white-space:nowrap;transition:background-color 220ms ease,color 220ms ease,box-shadow 220ms ease}
-.stitch-wp-wrap button[role="tab"][aria-selected="true"],.stitch-wp-wrap button[data-esg-cat][aria-pressed="true"]{background-color:#7C3AED!important;color:#FFFFFF!important;box-shadow:0 4px 14px -3px rgba(124,58,237,.42)}
+.stitch-wp-wrap button[role="tab"][aria-selected="true"]{background-color:#7C3AED!important;color:#FFFFFF!important;box-shadow:0 4px 14px -3px rgba(124,58,237,.42)}
+.stitch-wp-wrap button[data-esg-cat][aria-pressed="true"]{background-color:#111111!important;color:#FFFFFF!important}
 .stitch-wp-wrap button[role="tab"][aria-selected="false"]{background-color:transparent!important;color:#252D28!important}
 .stitch-wp-wrap button[role="tab"][aria-selected="false"]:hover{color:#8C50DF!important}
 .stitch-wp-wrap button[data-esg-cat]{min-width:44px;min-height:44px;padding:10px 18px!important;border:0;border-radius:9999px;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;font-weight:600;cursor:pointer}
@@ -1356,13 +1388,14 @@ body.esg-drawer-open .esg-floating-dock{display:none!important}
     }
   });
 
-  // 6. Blog Category Hub Filters & ?cat= Query Sync
+  // 6. Blog Category Hub Filters, ?cat= Sync & DOC-Style Pagination
   document.querySelectorAll('[data-esg-blog]').forEach(function (blogRoot) {
     var filterBtns = blogRoot.querySelectorAll('[data-esg-cat]');
-    var cards = blogRoot.querySelectorAll('.esg-blog-card');
-    var toggleMoreBtn = blogRoot.querySelector('[data-esg-toggle-more]');
-    var expanded = false;
+    var cards = Array.prototype.slice.call(blogRoot.querySelectorAll('.esg-blog-card'));
+    var pager = blogRoot.querySelector('[data-esg-pagination]');
+    var perPage = 6;
     var activeCat = 'all';
+    var currentPage = 1;
 
     var params = new URLSearchParams(window.location.search);
     var initCat = params.get('cat');
@@ -1373,41 +1406,61 @@ body.esg-drawer-open .esg-floating-dock{display:none!important}
           filterBtns.forEach(function (b) {
             var active = b === btn;
             b.setAttribute('aria-pressed', active ? 'true' : 'false');
-            b.classList.toggle('bg-violet-cta', active);
-            b.classList.toggle('text-on-violet-cta', active);
             b.classList.toggle('text-pine-charcoal', !active);
           });
         }
       });
     }
 
-    function applyBlogFilter() {
-      var visibleCount = 0;
-      var totalMatched = 0;
-      cards.forEach(function (card) {
-        var cats = (card.getAttribute('data-cats') || '').split(',');
-        var matched = activeCat === 'all' || cats.indexOf(activeCat) !== -1;
-        if (!matched) {
-          card.setAttribute('hidden', 'hidden');
-          return;
-        }
-        totalMatched++;
-        if (!expanded && totalMatched > 6) {
-          card.setAttribute('hidden', 'hidden');
-        } else {
-          card.removeAttribute('hidden');
-          visibleCount++;
-        }
+    function makePageBtn(label, page, disabled, isActive, ariaLabel) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'esg-page-btn' + (isActive ? ' is-active' : '');
+      btn.textContent = label;
+      btn.disabled = !!disabled;
+      if (isActive) btn.setAttribute('aria-current', 'page');
+      if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+      btn.addEventListener('click', function () {
+        if (disabled || page === currentPage) return;
+        currentPage = page;
+        applyBlogFilter(true);
       });
-      if (toggleMoreBtn) {
-        if (totalMatched <= 6) {
-          toggleMoreBtn.setAttribute('hidden', 'hidden');
-        } else {
-          toggleMoreBtn.removeAttribute('hidden');
-          var label = toggleMoreBtn.querySelector('[data-esg-more-label]');
-          if (label) {
-            label.textContent = expanded ? 'Thu gọn' : 'Xem thêm (' + (totalMatched - visibleCount) + ')';
+      return btn;
+    }
+
+    function applyBlogFilter(scrollTop) {
+      var matched = cards.filter(function (card) {
+        var cats = (card.getAttribute('data-cats') || '').split(',');
+        return activeCat === 'all' || cats.indexOf(activeCat) !== -1;
+      });
+      var totalPages = Math.max(1, Math.ceil(matched.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      var start = (currentPage - 1) * perPage;
+      var end = start + perPage;
+
+      cards.forEach(function (card) { card.setAttribute('hidden', 'hidden'); });
+      matched.slice(start, end).forEach(function (card) { card.removeAttribute('hidden'); });
+
+      if (pager) {
+        pager.innerHTML = '';
+        if (totalPages > 1) {
+          pager.removeAttribute('hidden');
+          pager.appendChild(makePageBtn('«', 1, currentPage === 1, false, 'Trang đầu'));
+          pager.appendChild(makePageBtn('‹', Math.max(1, currentPage - 1), currentPage === 1, false, 'Trang trước'));
+          for (var p = 1; p <= totalPages; p++) {
+            pager.appendChild(makePageBtn(String(p), p, false, p === currentPage, 'Trang ' + p));
           }
+          pager.appendChild(makePageBtn('›', Math.min(totalPages, currentPage + 1), currentPage === totalPages, false, 'Trang sau'));
+          pager.appendChild(makePageBtn('»', totalPages, currentPage === totalPages, false, 'Trang cuối'));
+        } else {
+          pager.setAttribute('hidden', 'hidden');
+        }
+      }
+
+      if (scrollTop && pager) {
+        var grid = blogRoot.querySelector('.esg-blog-grid');
+        if (grid && grid.scrollIntoView) {
+          grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
     }
@@ -1415,25 +1468,17 @@ body.esg-drawer-open .esg-floating-dock{display:none!important}
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         activeCat = btn.getAttribute('data-esg-cat') || 'all';
+        currentPage = 1;
         filterBtns.forEach(function (b) {
           var active = b === btn;
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.classList.toggle('bg-violet-cta', active);
-          b.classList.toggle('text-on-violet-cta', active);
           b.classList.toggle('text-pine-charcoal', !active);
         });
-        applyBlogFilter();
+        applyBlogFilter(false);
       });
     });
 
-    if (toggleMoreBtn) {
-      toggleMoreBtn.addEventListener('click', function () {
-        expanded = !expanded;
-        applyBlogFilter();
-      });
-    }
-
-    applyBlogFilter();
+    applyBlogFilter(false);
   });
 
   // 7. Auth Portal WCAG Error Focus & Password Visibility Toggle
@@ -2126,9 +2171,9 @@ JS;
 				</section>
 
 				<section class="mx-auto max-w-[1280px] px-container-pad py-14">
-					<div class="flex flex-wrap items-center justify-between gap-3 rounded-full border border-border-subtle bg-mint-canvas p-2">
+					<div class="esg-blog-filter-bar flex flex-wrap items-center justify-between gap-3 rounded-full border border-border-subtle p-2">
 						<div class="flex flex-wrap items-center gap-1.5">
-							<button type="button" data-esg-cat="all" aria-pressed="true" data-design-text-token="label-md" class="rounded-full bg-violet-cta px-5 py-2.5 font-label text-label-md text-on-violet-cta transition-colors duration-state-change">
+							<button type="button" data-esg-cat="all" aria-pressed="true" data-design-text-token="label-md" class="rounded-full px-5 py-2.5 font-label text-label-md transition-colors duration-state-change">
 								Tất cả
 							</button>
 							<?php foreach ( $categories as $cat ) : ?>
@@ -2138,13 +2183,9 @@ JS;
 								</button>
 							<?php endforeach; ?>
 						</div>
-						<button type="button" data-esg-toggle-more data-design-text-token="label-md" class="inline-flex items-center gap-1 rounded-full px-4 py-2.5 font-label text-label-md text-pine-charcoal hover:text-violet-story">
-							<span data-esg-more-label>Xem thêm</span>
-							<span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
-						</button>
 					</div>
 
-					<div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 items-stretch">
+					<div class="esg-blog-grid mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 items-stretch">
 						<?php foreach ( $regular as $index => $rpost ) : ?>
 							<?php
 							$thumb_url  = get_the_post_thumbnail_url( $rpost->ID, 'medium_large' ) ?: '';
@@ -2155,9 +2196,9 @@ JS;
 							$permalink  = get_permalink( $rpost->ID );
 							?>
 							<article class="esg-blog-card group flex h-full flex-col" data-cats="<?php echo esc_attr( implode( ',', $cat_slugs ) ); ?>">
-								<a href="<?php echo esc_url( $permalink ); ?>" class="block overflow-hidden rounded-md bg-lavender-tint">
+								<a href="<?php echo esc_url( $permalink ); ?>" class="block overflow-hidden rounded-xl bg-lavender-tint" style="aspect-ratio:5/3">
 									<?php if ( $thumb_url ) : ?>
-										<img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( get_the_title( $rpost->ID ) ); ?>" width="768" height="432" loading="lazy" decoding="async" class="h-56 w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+										<img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( get_the_title( $rpost->ID ) ); ?>" width="768" height="460" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
 									<?php endif; ?>
 								</a>
 								<div class="mt-4 flex items-center gap-3">
@@ -2170,6 +2211,8 @@ JS;
 							</article>
 						<?php endforeach; ?>
 					</div>
+
+					<nav class="esg-blog-pagination" data-esg-pagination aria-label="Phân trang bài viết" hidden></nav>
 				</section>
 			</main>
 		</div>
@@ -2359,7 +2402,8 @@ JS;
 							<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Trang Chủ</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'gioi-thieu' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Về Chúng Tôi</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'bang-gia' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Chúng Tôi Cung Cấp</a></li>
-							<li><a href="<?php echo esc_url( esg_content_url( 'blog-kien-thuc' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Kiến Thức</a></li>
+							<li><a href="<?php echo esc_url( esg_content_url( 'e-learning' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">E-Learning</a></li>
+							<li><a href="<?php echo esc_url( esg_content_url( 'nguoi-huong-dan' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Người Hướng Dẫn</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'lien-he' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Liên Hệ</a></li>
 						</ul>
 					</div>
@@ -2368,9 +2412,10 @@ JS;
 						<h3 class="font-title text-title-md text-on-forest-primary uppercase">Kiến Thức &amp; Tài Khoản</h3>
 						<ul class="list-none m-0 p-0 flex flex-col gap-2 font-body text-body-sm text-forest-muted-text">
 							<li><a href="<?php echo esc_url( esg_content_url( 'blog-kien-thuc' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Blog kiến thức</a></li>
-							<li><a href="<?php echo esc_url( esg_content_url( 'esg-quick-start-toolkit-bo-checklist-bieu-mau-pdf', 'product' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Bộ Toolkit PDF</a></li>
+							<li><a href="<?php echo esc_url( esg_content_url( 'toolkit' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Toolkit thực hành</a></li>
+							<li><a href="<?php echo esc_url( esg_content_url( 'media' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Media &amp; Sự kiện</a></li>
+							<li><a href="<?php echo esc_url( esg_content_url( 'huong-dan-su-dung' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Hướng dẫn sử dụng</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'tai-khoan' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Tài Khoản</a></li>
-							<li><a href="<?php echo esc_url( home_url( '/dang-nhap/' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Đăng nhập / Đăng ký</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'gio-hang' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Giỏ hàng</a></li>
 						</ul>
 					</div>
@@ -2569,6 +2614,7 @@ function esg_content_url( string $slug, string $post_type = 'page', string $fall
 }
 
 require_once __DIR__ . '/esg-modules/class-esg-channels.php';
+require_once __DIR__ . '/esg-modules/class-esg-mentors.php';
 require_once __DIR__ . '/esg-modules/class-esg-packages.php';
 require_once __DIR__ . '/esg-modules/class-esg-vietqr.php';
 require_once __DIR__ . '/esg-modules/class-esg-auth-portal.php';
@@ -2576,6 +2622,7 @@ require_once __DIR__ . '/esg-modules/class-esg-shopee-account.php';
 require_once __DIR__ . '/esg-modules/class-esg-checkout-flow.php';
 
 ESG_Channels::init();
+ESG_Mentors::init();
 ESG_Packages::init();
 ESG_Auth_Portal::init();
 ESG_Shopee_Account::init();

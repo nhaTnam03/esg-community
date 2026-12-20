@@ -257,11 +257,11 @@ final class ESG_Packages {
 							</div>
 							<div class="esg-pkg-foot flex flex-col gap-2">
 								<a href="<?php echo esc_url( add_query_arg( [ 'add-to-cart' => $tid, 'esg_go_checkout' => '1' ], wc_get_checkout_url() ) ); ?>" class="esg-pkg-cta">
-									<span>Đặt mua Online ngay</span>
+									<span>Đăng ký ngay</span>
 									<?php echo self::svg_icon( 'chevron_right', 18, 'esg-arrow-shift' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</a>
 								<a href="<?php echo esc_url( add_query_arg( [ 'add-to-cart' => $tid, 'esg_go_cart' => '1' ], wc_get_cart_url() ) ); ?>" class="text-center font-label text-label-sm py-1.5 underline <?php echo $feat ? 'text-white' : 'text-violet-cta'; ?>">
-									Thêm vào giỏ Online
+									Thêm vào giỏ
 								</a>
 							</div>
 						</div>
@@ -339,8 +339,8 @@ final class ESG_Packages {
 						</div>
 						<div class="flex flex-wrap items-center gap-3 shrink-0">
 							<a href="<?php echo esc_url( get_permalink( $toolkit->ID ) ); ?>" class="esg-btn-outline-sm">Xem chi tiết</a>
-							<a href="<?php echo esc_url( add_query_arg( [ 'add-to-cart' => $toolkit->ID, 'esg_go_cart' => '1' ], wc_get_cart_url() ) ); ?>" class="esg-btn-outline-sm">Thêm vào giỏ Online</a>
-							<a href="<?php echo esc_url( add_query_arg( [ 'add-to-cart' => $toolkit->ID, 'esg_go_checkout' => '1' ], wc_get_checkout_url() ) ); ?>" class="esg-btn-primary-sm">Đặt mua Online ngay</a>
+							<a href="<?php echo esc_url( add_query_arg( [ 'add-to-cart' => $toolkit->ID, 'esg_go_cart' => '1' ], wc_get_cart_url() ) ); ?>" class="esg-btn-outline-sm">Thêm vào giỏ</a>
+							<a href="<?php echo esc_url( add_query_arg( [ 'add-to-cart' => $toolkit->ID, 'esg_go_checkout' => '1' ], wc_get_checkout_url() ) ); ?>" class="esg-btn-primary-sm">Đăng ký ngay &rarr;</a>
 						</div>
 					</div>
 				<?php endif; ?>
@@ -457,12 +457,12 @@ final class ESG_Packages {
 								</a>
 							<?php else : ?>
 								<a href="<?php echo esc_url( $buy_url ); ?>" class="esg-auth-submit w-full justify-center">
-									<span>Đặt mua Online ngay</span>
+									<span>Đăng ký ngay</span>
 									<?php echo self::svg_icon( 'arrow_forward', 18, 'ml-1.5' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</a>
 								<a href="<?php echo esc_url( $add_cart ); ?>" class="esg-btn-outline-sm w-full justify-center">
 									<?php echo self::svg_icon( 'add_shopping_cart', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-									<span>Thêm vào giỏ Online</span>
+									<span>Thêm vào giỏ</span>
 								</a>
 								<p class="mt-1 font-body text-xs text-slate-green">
 									Thanh toán Online qua VietQR 24/7 hoặc Chuyển khoản ngân hàng &bull; Hỗ trợ xuất Hóa đơn VAT &bull; Mở khóa Kho Tài Liệu PDF ngay sau xác nhận.
@@ -628,6 +628,12 @@ final class ESG_Packages {
 						<?php endif; ?>
 					</div>
 				</div>
+
+				<?php
+				if ( class_exists( 'ESG_Mentors' ) ) {
+					echo ESG_Mentors::render_package_mentors_section( $slug ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				}
+				?>
 
 				<?php if ( 'org-c' === $slug ) : ?>
 					<?php echo self::shortcode_cop_showcase(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

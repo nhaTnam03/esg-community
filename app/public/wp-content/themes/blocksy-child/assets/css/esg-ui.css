@@ -74,6 +74,7 @@ html {
 .esg-hdr-link {
 	min-height: var(--esg-touch-min, 44px);
 	padding-inline: 4px;
+	white-space: nowrap;
 }
 
 .esg-hdr-logo-wrap {
@@ -96,17 +97,17 @@ html {
 
 @media (max-width: 1180px) and (min-width: 1000px) {
 	.esg-hdr-inner {
-		padding-inline: 16px;
-		gap: 10px;
-	}
-	.esg-hdr-left {
-		gap: 12px;
-	}
-	.esg-hdr-right {
+		padding-inline: 14px;
 		gap: 8px;
 	}
+	.esg-hdr-left {
+		gap: 10px;
+	}
+	.esg-hdr-right {
+		gap: 6px;
+	}
 	.esg-hdr-link {
-		font-size: 12.5px;
+		font-size: 12px;
 	}
 	.esg-hdr-search {
 		width: 108px;

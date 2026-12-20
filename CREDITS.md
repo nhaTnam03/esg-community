@@ -20,7 +20,7 @@ Kết quả quét toàn bộ cây mã nguồn (`app/public/wp-content/`) xác nh
 | **WindPress** (active) | `3.2.95` | WindPress / Joshua Gugun Siagian (`windpress.jooo.si`) | **GPL-3.0-or-later** | `app/public/wp-content/plugins/windpress/windpress.php`, `readme.txt` |
 | ↳ *Tailwind CSS (bundled)* | `3.4.19` / `4.3.3` | Tailwind Labs | **MIT** | `app/public/wp-content/plugins/windpress/readme.txt` |
 | **ESG Community Core & Security** (`mu-plugins`) | `1.0.0` | ESG Community Engineering (tự phát triển) | **GPL-2.0-or-later** | `app/public/wp-content/mu-plugins/esg-community-core.php` |
-| ↳ *6 mô-đun ESG (`mu-plugins/esg-modules/`)* | `1.0.0` | ESG Community Engineering | **GPL-2.0-or-later** | `class-esg-auth-portal.php`, `class-esg-channels.php`, `class-esg-checkout-flow.php`, `class-esg-packages.php`, `class-esg-shopee-account.php`, `class-esg-vietqr.php` |
+| ↳ *7 mô-đun ESG (`mu-plugins/esg-modules/`)* | `1.0.0` | ESG Community Engineering | **GPL-2.0-or-later** | `class-esg-auth-portal.php`, `class-esg-channels.php`, `class-esg-checkout-flow.php`, `class-esg-mentors.php`, `class-esg-packages.php`, `class-esg-shopee-account.php`, `class-esg-vietqr.php` |
 
 > **Tương thích giấy phép:** WordPress Core, Blocksy và các mô-đun tự phát triển dùng **GPL-2.0-or-later** (cho phép kết hợp hợp lệ với WooCommerce/WindPress phát hành theo **GPL-3.0-or-later** và Tailwind CSS theo **MIT**).
 
@@ -82,7 +82,21 @@ Toàn bộ ảnh chụp/minh họa bài viết, sản phẩm và dấu tròn l�
 | `2026/12/esg-women-stem-renewable.webp` (`#328`) | `65.7 KB` | Ảnh minh họa thứ 2 bài `#183, #185, #189` | Ảnh biên tập AI tạo riêng cho dự án ESG Community (không logo/watermark) — **GPL-2.0-or-later** |
 | `2026/12/esg-circular-epr-sorting.webp` (`#329`) | `66.2 KB` | Ảnh minh họa thứ 2 bài `#186, #192, #194` | Ảnh biên tập AI tạo riêng cho dự án ESG Community (không logo/watermark) — **GPL-2.0-or-later** |
 | `2026/12/esg-eco-tourism-lodge-vn.webp` (`#330`) | `119.1 KB` | Ảnh minh họa thứ 2 bài `#72, #178` | Ảnh biên tập AI tạo riêng cho dự án ESG Community (không logo/watermark) — **GPL-2.0-or-later** |
-| `2026/12/esg-green-corporate-workplace.webp` (`#353`) | `101.2 KB` | Ảnh minh họa thứ 2 bài `#188, #190, #193` | Ảnh biên tập AI tạo riêng cho dự án ESG Community (không logo/watermark) — **GPL-2.0-or-later** |
+| `2026/12/esg-green-corporate-workplace.webp` (`#353`) | `101.2 KB` | Về chúng tôi (`#25`), Media (`#390`), Bài `#190` | Ảnh biên tập AI tạo riêng cho dự án ESG Community (không logo/watermark) — **GPL-2.0-or-later** |
+| `2026/12/esg-mentor-01-minh-thu.webp` (`#371`) | `22.5 KB` | Accordion Trang chủ (`#21`), Mentoring Hub (`#387`), Trang gói | Chân dung AI nhân vật hư cấu/minh họa cho đồ án ESG Community (không người thật) — **GPL-2.0-or-later** |
+| `2026/12/esg-mentor-02-hoang-nam.webp` (`#372`) | `27.5 KB` | Accordion Trang chủ (`#21`), Mentoring Hub (`#387`), Trang gói | Chân dung AI nhân vật hư cấu/minh họa cho đồ án ESG Community (không người thật) — **GPL-2.0-or-later** |
+| `2026/12/esg-mentor-03-khanh-vy.webp` (`#373`) | `35.2 KB` | Accordion Trang chủ (`#21`), Mentoring Hub (`#387`), Trang gói | Chân dung AI nhân vật hư cấu/minh họa cho đồ án ESG Community (không người thật) — **GPL-2.0-or-later** |
+| `2026/12/esg-mentor-04-quoc-bao.webp` (`#374`) | `38.6 KB` | Accordion Trang chủ (`#21`), Mentoring Hub (`#387`), Trang gói | Chân dung AI nhân vật hư cấu/minh họa cho đồ án ESG Community (không người thật) — **GPL-2.0-or-later** |
+| `2026/12/esg-mentor-05-thanh-ha.webp` (`#375`) | `31.0 KB` | Mentoring Hub (`#387`), Trang gói | Chân dung AI nhân vật hư cấu/minh họa cho đồ án ESG Community (không người thật) — **GPL-2.0-or-later** |
+| `2026/12/esg-mentor-06-anh-khoa.webp` (`#376`) | `24.2 KB` | Mentoring Hub (`#387`), Trang gói | Chân dung AI nhân vật hư cấu/minh họa cho đồ án ESG Community (không người thật) — **GPL-2.0-or-later** |
+| `2026/12/esg-team-01-hai-yen.webp` (`#377`) | `21.4 KB` | Về chúng tôi (`#25` — Đội Ngũ) | Chân dung AI nhân vật hư cấu/minh họa cho đồ án ESG Community (không người thật) — **GPL-2.0-or-later** |
+| `2026/12/esg-team-02-gia-huy.webp` (`#378`) | `29.3 KB` | Về chúng tôi (`#25` — Đội Ngũ) | Chân dung AI nhân vật hư cấu/minh họa cho đồ án ESG Community (không người thật) — **GPL-2.0-or-later** |
+| `2026/12/esg-team-03-ngoc-linh.webp` (`#379`) | `15.7 KB` | Về chúng tôi (`#25` — Đội Ngũ) | Chân dung AI nhân vật hư cấu/minh họa cho đồ án ESG Community (không người thật) — **GPL-2.0-or-later** |
+| `2026/12/esg-blog-csi-framework.webp` (`#380`) | `34.6 KB` | Bài `#174`, Media (`#390`) | Đồ họa vector phẳng AI tạo riêng cho đồ án ESG Community (không chữ/logo) — **GPL-2.0-or-later** |
+| `2026/12/esg-blog-csr-esg-sd.webp` (`#381`) | `11.0 KB` | Bài `#184` | Đồ họa vector phẳng AI tạo riêng cho đồ án ESG Community (không chữ/logo) — **GPL-2.0-or-later** |
+| `2026/12/esg-blog-cop31-solar.webp` (`#382`) | `98.0 KB` | Bài `#173`, Media (`#390`) | Ảnh tư liệu AI tạo riêng cho đồ án ESG Community (không logo/watermark) — **GPL-2.0-or-later** |
+| `2026/12/esg-blog-dialogue-stage.webp` (`#383`) | `26.1 KB` | Bài `#175`, Về chúng tôi (`#25`), Media (`#390`) | Ảnh tư liệu AI tạo riêng cho đồ án ESG Community (không logo/watermark) — **GPL-2.0-or-later** |
+| `2026/12/esg-blog-career-roadmap.webp` (`#384`) | `71.7 KB` | Bài `#189` | Ảnh biên tập AI tạo riêng cho đồ án ESG Community (không logo/watermark) — **GPL-2.0-or-later** |
 
 ---
 

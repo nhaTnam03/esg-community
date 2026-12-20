@@ -138,37 +138,42 @@ final class ESG_Checkout_Flow {
 		}
 
 		$css = <<<'CSS'
-.stitch-wp-wrap.esg-wc-flow-shell{width:100%;max-width:1280px;margin-inline:auto}
-.esg-cf-stepper{background:#FFFFFF;border:1px solid #E9E3F5;border-radius:16px;padding:18px 20px;margin-bottom:24px;box-shadow:0 8px 24px -14px rgba(76,29,149,.12)}
-.esg-cf-stepper-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
-.esg-cf-step{position:relative;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid #E9E3F5;background:#FAF8FF;transition:border-color 180ms ease,background-color 180ms ease}
-.esg-cf-step.is-done{background:#ECFDF5;border-color:#A7F3D0}
-.esg-cf-step.is-active{background:linear-gradient(135deg,#F5F0FF 0%,#FFFFFF 100%);border-color:#7C3AED;box-shadow:0 6px 18px -10px rgba(124,58,237,.35)}
-.esg-cf-step-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex-shrink:0;border-radius:9999px;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;font-weight:700;background:#E9E3F5;color:#4C1D95}
-.esg-cf-step.is-done .esg-cf-step-badge{background:#059669;color:#FFFFFF}
-.esg-cf-step.is-active .esg-cf-step-badge{background:#7C3AED;color:#FFFFFF}
-.esg-cf-step-title{display:block;font-family:"Be Vietnam Pro",sans-serif;font-size:13.5px;font-weight:700;line-height:1.3;color:#14241E}
-.esg-cf-step.is-active .esg-cf-step-title{color:#6D28D9}
-.esg-cf-step-sub{display:block;margin-top:2px;font-family:"Be Vietnam Pro",sans-serif;font-size:12px;line-height:1.35;color:#52615B}
-a.esg-cf-step-link{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:44px;padding-block:4px;color:inherit;text-decoration:none}
-a.esg-cf-step-link:hover .esg-cf-step-title{color:#7C3AED;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:900px){.esg-cf-stepper-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media (max-width:520px){.esg-cf-stepper{padding:14px}.esg-cf-stepper-list{grid-template-columns:1fr;gap:8px}}
+.stitch-wp-wrap.esg-wc-flow-shell{width:100%;max-width:1020px;margin-inline:auto}
+.esg-reg-head{text-align:center;margin:46px auto 26px;max-width:640px}
+@media (min-width:1000px){.esg-reg-head{margin-top:58px}}
+.esg-reg-h1{margin:0;font-family:"Plus Jakarta Sans","Be Vietnam Pro",sans-serif;font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.15;color:#14241E;letter-spacing:-.02em}
+.esg-reg-sub{margin:8px 0 0;font-family:"Be Vietnam Pro",sans-serif;font-size:14.5px;color:#52615B}
+.esg-reg-sub strong{color:#7C3AED}
+.esg-cf-stepper{display:flex;justify-content:center;background:transparent;border:0;box-shadow:none;padding:0;margin:20px auto 28px}
+.esg-cf-stepper-list{display:flex;align-items:center;justify-content:center;gap:0;list-style:none;margin:0;padding:0;flex-wrap:nowrap}
+.esg-cf-step{position:relative;display:inline-flex;align-items:center;gap:9px;padding:4px 8px;border:0;background:transparent;font-family:"Be Vietnam Pro",sans-serif}
+.esg-cf-step-line{width:76px;height:2px;background:#E5E7EB;margin:0 8px;border-radius:9999px;flex-shrink:0}
+.esg-cf-step-line.is-done{background:#C4B5FD}
+.esg-cf-step-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex-shrink:0;border-radius:9999px;font-family:"Be Vietnam Pro",sans-serif;font-size:13.5px;font-weight:700;background:#E5E7EB;color:#6B7280}
+.esg-cf-step.is-done .esg-cf-step-badge{background:#EDE9FE;color:#7C3AED}
+.esg-cf-step.is-active .esg-cf-step-badge{background:#8C50DF;color:#FFFFFF;box-shadow:0 6px 14px -6px rgba(124,58,237,.6)}
+.esg-cf-step-title{display:block;font-family:"Be Vietnam Pro",sans-serif;font-size:14px;font-weight:600;line-height:1.2;color:#6B7280;white-space:nowrap}
+.esg-cf-step.is-active .esg-cf-step-title{color:#14241E;font-weight:700}
+.esg-cf-step.is-done .esg-cf-step-title{color:#52615B}
+.esg-cf-step-sub{display:none}
+a.esg-cf-step-link{display:inline-flex;align-items:center;gap:9px;min-height:40px;color:inherit;text-decoration:none}
+a.esg-cf-step-link:hover .esg-cf-step-title{color:#7C3AED}
+@media (max-width:480px){.esg-cf-step-line{width:34px;margin:0 4px}.esg-cf-step-title{font-size:13px}}
 
-.esg-cf-guide-banner{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#FDF6E9;border:1px solid #EFE4CE;border-left:4px solid #7C3AED;border-radius:14px;padding:14px 18px;margin-bottom:22px}
-.esg-cf-trust-strip{margin-top:28px;border-radius:16px;border:1px solid #E9E3F5;background:#FAF8FF;padding:20px}
-.esg-cf-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.esg-cf-trust-item{display:flex;align-items:flex-start;gap:10px;background:#FFFFFF;border:1px solid #E9E3F5;border-radius:12px;padding:14px}
+.esg-cf-guide-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#FAF8FF;border:1px solid #EAE5F5;border-radius:14px;padding:12px 18px;margin-bottom:20px;font-size:13.5px}
+.esg-cf-trust-strip{margin-top:26px;border-radius:16px;border:1px solid #EAE5F5;background:#FAF8FF;padding:18px}
+.esg-cf-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.esg-cf-trust-item{display:flex;align-items:flex-start;gap:10px;background:#FFFFFF;border:1px solid #EAE5F5;border-radius:12px;padding:13px}
 @media (max-width:960px){.esg-cf-trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:540px){.esg-cf-trust-grid{grid-template-columns:1fr}}
 
-.esg-vat-box{margin-top:20px;border-radius:14px;border:1px solid #D4C5F0;background:#FAF8FF;padding:18px 20px}
+.esg-vat-box{margin-top:18px;border-radius:14px;border:1px solid #E5E7EB;background:#F9FAFB;padding:16px 18px}
 .esg-vat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .esg-vat-grid[hidden]{display:none}
 .esg-vat-grid .esg-vat-full{grid-column:1 / -1}
 .esg-vat-box label{display:block;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;font-weight:600;color:#14241E;margin-bottom:5px}
-.esg-vat-box input[type="text"],.esg-vat-box input[type="email"]{width:100%;min-height:42px;border-radius:10px;border:1px solid #D4C5F0;background:#FFFFFF;padding:8px 12px;font-size:14px;color:#14241E}
-.esg-vat-box input:focus{outline:none;border-color:#7C3AED;box-shadow:0 0 0 3px rgba(124,58,237,.15)}
+.esg-vat-box input[type="text"],.esg-vat-box input[type="email"]{width:100%;min-height:42px;border-radius:10px;border:1px solid #D1D5DB;background:#FFFFFF;padding:8px 12px;font-size:14px;color:#14241E}
+.esg-vat-box input:focus{outline:none;border-color:#8C50DF;box-shadow:0 0 0 3px rgba(140,80,223,.15)}
 @media (max-width:640px){.esg-vat-grid{grid-template-columns:1fr}}
 
 .esg-copy-btn{display:inline-flex!important;align-items:center;gap:5px;min-height:30px;padding:4px 11px!important;border-radius:9999px;border:1px solid #D4C5F0!important;background:#FFFFFF!important;color:#6D28D9!important;font-family:"Be Vietnam Pro",sans-serif;font-size:12px;font-weight:600;cursor:pointer;line-height:1.2;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
@@ -179,23 +184,27 @@ a.esg-cf-step-link:hover .esg-cf-step-title{color:#7C3AED;text-decoration:underl
 .esg-qr-step-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:#7C3AED;color:#FFFFFF;font-size:11px;font-weight:700;margin-right:6px}
 @media (max-width:720px){.esg-qr-steps{grid-template-columns:1fr}}
 
-/* WooCommerce Cart & Checkout Polish scoped inside .esg-wc-flow-shell */
-.esg-wc-flow-shell .woocommerce-cart-form,.esg-wc-flow-shell .cart_totals,.esg-wc-flow-shell .woocommerce-billing-fields,.esg-wc-flow-shell #order_review,.esg-wc-flow-shell .woocommerce-order-details,.esg-wc-flow-shell ul.woocommerce-order-overview{background:#FFFFFF;border:1px solid #E9E3F5;border-radius:16px;padding:22px;box-shadow:0 10px 28px -16px rgba(20,36,30,.12)}
-.esg-wc-flow-shell .woocommerce-checkout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+/* Clean 2-Step "Đăng ký" WooCommerce Card Shell */
+.esg-wc-flow-shell .woocommerce-cart-form,.esg-wc-flow-shell .cart_totals,.esg-wc-flow-shell .woocommerce-billing-fields,.esg-wc-flow-shell #order_review,.esg-wc-flow-shell .woocommerce-order-details,.esg-wc-flow-shell ul.woocommerce-order-overview{background:#FFFFFF;border:1px solid #EAE5F5;border-radius:18px;padding:24px;box-shadow:0 12px 32px -20px rgba(20,36,30,.12)}
+.esg-wc-flow-shell .cart_totals{margin-top:18px}
+.esg-wc-flow-shell .woocommerce-checkout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
 .esg-wc-flow-shell .woocommerce-checkout>.woocommerce-NoticeGroup-checkout{grid-column:1 / -1}
 .esg-wc-flow-shell .woocommerce-checkout #customer_details{display:block;width:100%}
 .esg-wc-flow-shell .woocommerce-checkout #customer_details .col-1,.esg-wc-flow-shell .woocommerce-checkout #customer_details .col-2{width:100%;float:none}
 .esg-wc-flow-shell .woocommerce-checkout #order_review_heading{display:none}
 .esg-wc-flow-shell .woocommerce-checkout .col2-set::after{display:none}
-@media (max-width:960px){.esg-wc-flow-shell .woocommerce-checkout{grid-template-columns:1fr}}
-.esg-wc-flow-shell .woocommerce form .form-row input.input-text,.esg-wc-flow-shell .woocommerce form .form-row textarea,.esg-wc-flow-shell .woocommerce form .form-row select{border-radius:10px;border:1px solid #D4C5F0;min-height:42px;padding:8px 12px;background:#FAF8FF}
-.esg-wc-flow-shell .woocommerce form .form-row input.input-text:focus,.esg-wc-flow-shell .woocommerce form .form-row textarea:focus{background:#FFFFFF;border-color:#7C3AED;box-shadow:0 0 0 3px rgba(124,58,237,.15);outline:none}
-.esg-wc-flow-shell .checkout-button,.esg-wc-flow-shell #place_order{display:inline-flex!important;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:9999px!important;border:0!important;background:linear-gradient(90deg,#7C3AED 0%,#9333EA 100%)!important;color:#FFFFFF!important;font-family:"Be Vietnam Pro",sans-serif!important;font-size:15px!important;font-weight:700!important;padding:12px 24px!important;box-shadow:0 10px 24px -8px rgba(124,58,237,.45);cursor:pointer}
-.esg-wc-flow-shell .checkout-button:hover,.esg-wc-flow-shell #place_order:hover{filter:brightness(1.06)}
-.esg-wc-flow-shell ul.wc_payment_methods{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}
-.esg-wc-flow-shell ul.wc_payment_methods>li{border:1px solid #E9E3F5;border-radius:12px;padding:12px 14px;background:#FAF8FF}
-.esg-wc-flow-shell ul.wc_payment_methods>li .payment_box{background:#FFFFFF;border-radius:10px;padding:12px;margin-top:8px;border:1px solid #E9E3F5}
-.esg-wc-flow-shell .woocommerce-info,.esg-wc-flow-shell .woocommerce-message{border-top:0;border-left:4px solid #7C3AED;border-radius:12px;background:#FAF8FF;color:#14241E}
+.esg-wc-flow-shell .woocommerce-checkout #order_review .shop_table td.product-total,.esg-wc-flow-shell .order-total .amount{color:#7C3AED;font-weight:800}
+@media (max-width:920px){.esg-wc-flow-shell .woocommerce-checkout{grid-template-columns:1fr}}
+.esg-wc-flow-shell .woocommerce form .form-row input.input-text,.esg-wc-flow-shell .woocommerce form .form-row textarea,.esg-wc-flow-shell .woocommerce form .form-row select{border-radius:10px;border:1px solid #E5E7EB;min-height:44px;padding:8px 13px;background:#F9FAFB}
+.esg-wc-flow-shell .woocommerce form .form-row input.input-text:focus,.esg-wc-flow-shell .woocommerce form .form-row textarea:focus{background:#FFFFFF;border-color:#8C50DF;box-shadow:0 0 0 3px rgba(140,80,223,.15);outline:none}
+.esg-wc-flow-shell .coupon button[name="apply_coupon"]{background:#111111!important;color:#FFFFFF!important;border-radius:10px!important;min-height:42px;padding:8px 20px!important;font-weight:700!important}
+.esg-wc-flow-shell .checkout-button,.esg-wc-flow-shell #place_order{display:inline-flex!important;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:9999px!important;border:0!important;background:#8C50DF!important;color:#FFFFFF!important;font-family:"Be Vietnam Pro",sans-serif!important;font-size:15px!important;font-weight:700!important;padding:12px 26px!important;box-shadow:0 12px 24px -10px rgba(124,58,237,.55);cursor:pointer;transition:background-color 160ms ease,transform 160ms ease}
+.esg-wc-flow-shell .checkout-button:hover,.esg-wc-flow-shell #place_order:hover{background:#7C3AED!important;transform:translateY(-1px)}
+.esg-wc-flow-shell ul.wc_payment_methods{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:12px}
+.esg-wc-flow-shell ul.wc_payment_methods>li{border:1.5px solid #E5E7EB;border-radius:14px;padding:14px 16px;background:#FFFFFF;transition:border-color 160ms ease,background-color 160ms ease}
+.esg-wc-flow-shell ul.wc_payment_methods>li:has(input[type="radio"]:checked){border-color:#8C50DF;background:#FAF5FF}
+.esg-wc-flow-shell ul.wc_payment_methods>li .payment_box{background:#FFFFFF;border-radius:12px;padding:14px;margin-top:10px;border:1px solid #EAE5F5}
+.esg-wc-flow-shell .woocommerce-info,.esg-wc-flow-shell .woocommerce-message{border-top:0;border-left:4px solid #8C50DF;border-radius:12px;background:#FAF8FF;color:#14241E}
 .esg-wc-flow-shell .woocommerce-error{border-top:0;border-left:4px solid #DC2626;border-radius:12px;background:#FEF2F2;color:#991B1B}
 CSS;
 
@@ -303,76 +312,57 @@ JS;
 	}
 
 	/**
-	 * Render 4-Step Guided Purchase Stepper.
+	 * Render clean 2-step "Đăng ký" indicator (1 Đơn hàng — 2 Thanh toán).
 	 *
 	 * @param string $stage 'catalog'|'cart'|'checkout'|'thankyou'|'account'
 	 */
 	public static function render_stepper_html( string $stage, string $subcontext = '' ): string {
-		$stage_num = match ( $stage ) {
-			'cart'     => 2,
-			'checkout' => 3,
-			'thankyou', 'account' => 4,
-			default    => 1,
+		$step_active = match ( $stage ) {
+			'checkout'            => 2,
+			'thankyou', 'account' => 3,
+			default               => 1,
 		};
 
-		$pricing_url  = esg_content_url( 'bang-gia', 'page', esg_content_url( 'san-pham' ) );
-		$cart_url     = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/gio-hang/' );
-		$checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : home_url( '/thanh-toan/' );
-		$account_url  = function_exists( 'wc_get_page_permalink' ) ? ( wc_get_page_permalink( 'myaccount' ) . '?tab=downloads' ) : home_url( '/tai-khoan/?tab=downloads' );
+		$cart_url   = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/gio-hang/' );
+		$user_label = '';
+		if ( is_user_logged_in() ) {
+			$u          = wp_get_current_user();
+			$user_label = trim( $u->last_name . ' ' . $u->first_name ) ?: $u->display_name;
+		}
 
-		$steps = [
-			1 => [
-				'title' => '1. Chọn Gói ESG',
-				'sub'   => 'Gói Doanh nghiệp, Cá nhân & Toolkit',
-				'url'   => $pricing_url,
-			],
-			2 => [
-				'title' => '2. Giỏ Hàng Online',
-				'sub'   => 'Kiểm tra gói số & mã ưu đãi',
-				'url'   => $cart_url,
-			],
-			3 => [
-				'title' => '3. Đặt Đơn Online & Thanh Toán',
-				'sub'   => 'Thông tin học viên, VAT & Cổng Online',
-				'url'   => ( $stage_num >= 3 ) ? $checkout_url : '',
-			],
-			4 => [
-				'title' => '4. Kích Hoạt & Tải Tài Liệu',
-				'sub'   => ( 'downloads' === $subcontext ) ? 'Kho Tài Liệu PDF đã sẵn sàng' : 'Đơn Online — Giao tài liệu số & Kích hoạt trực tuyến',
-				'url'   => ( 4 === $stage_num ) ? $account_url : '',
-			],
-		];
+		$s1_done   = $step_active > 1;
+		$s1_active = 1 === $step_active;
+		$s2_done   = $step_active > 2;
+		$s2_active = 2 === $step_active;
 
 		ob_start();
 		?>
-		<nav aria-label="Tiến trình đặt mua ESG" class="esg-cf-stepper">
+		<div class="esg-reg-head">
+			<h1 class="esg-reg-h1"><?php echo $s2_done ? 'Hoàn tất đăng ký' : 'Đăng ký'; ?></h1>
+			<?php if ( '' !== $user_label ) : ?>
+				<p class="esg-reg-sub">Đăng ký tài khoản: <strong><?php echo esc_html( $user_label ); ?></strong></p>
+			<?php else : ?>
+				<p class="esg-reg-sub">Khóa học &amp; bộ công cụ số ESG Community — mã ưu đãi hỗ trợ: <strong>ESG10</strong>, <strong>ESG50K</strong></p>
+			<?php endif; ?>
+		</div>
+		<nav aria-label="Tiến trình đăng ký" class="esg-cf-stepper">
 			<ol class="esg-cf-stepper-list">
-				<?php foreach ( $steps as $num => $st ) : ?>
-					<?php
-					$is_done   = $num < $stage_num;
-					$is_active = $num === $stage_num;
-					$li_cls    = 'esg-cf-step' . ( $is_done ? ' is-done' : '' ) . ( $is_active ? ' is-active' : '' );
-					$badge_txt = $is_done ? '✓' : (string) $num;
-					$linkable  = ( $is_done && '' !== $st['url'] );
-					?>
-					<li class="<?php echo esc_attr( $li_cls ); ?>" <?php echo $is_active ? 'aria-current="step"' : ''; ?>>
-						<?php if ( $linkable ) : ?>
-							<a href="<?php echo esc_url( $st['url'] ); ?>" class="esg-cf-step-link">
-								<span class="esg-cf-step-badge" aria-hidden="true"><?php echo esc_html( $badge_txt ); ?></span>
-								<span>
-									<span class="esg-cf-step-title"><?php echo esc_html( $st['title'] ); ?></span>
-									<span class="esg-cf-step-sub"><?php echo esc_html( $st['sub'] ); ?></span>
-								</span>
-							</a>
-						<?php else : ?>
-							<span class="esg-cf-step-badge" aria-hidden="true"><?php echo esc_html( $badge_txt ); ?></span>
-							<span>
-								<span class="esg-cf-step-title"><?php echo esc_html( $st['title'] ); ?></span>
-								<span class="esg-cf-step-sub"><?php echo esc_html( $st['sub'] ); ?></span>
-							</span>
-						<?php endif; ?>
-					</li>
-				<?php endforeach; ?>
+				<li class="esg-cf-step<?php echo $s1_done ? ' is-done' : ''; ?><?php echo $s1_active ? ' is-active' : ''; ?>"<?php echo $s1_active ? ' aria-current="step"' : ''; ?>>
+					<?php if ( $s1_done ) : ?>
+						<a href="<?php echo esc_url( $cart_url ); ?>" class="esg-cf-step-link">
+							<span class="esg-cf-step-badge" aria-hidden="true">&#10003;</span>
+							<span class="esg-cf-step-title">Đơn hàng</span>
+						</a>
+					<?php else : ?>
+						<span class="esg-cf-step-badge" aria-hidden="true">1</span>
+						<span class="esg-cf-step-title">Đơn hàng</span>
+					<?php endif; ?>
+				</li>
+				<li class="esg-cf-step-line<?php echo $s1_done ? ' is-done' : ''; ?>" aria-hidden="true"></li>
+				<li class="esg-cf-step<?php echo $s2_done ? ' is-done' : ''; ?><?php echo $s2_active ? ' is-active' : ''; ?>"<?php echo $s2_active ? ' aria-current="step"' : ''; ?>>
+					<span class="esg-cf-step-badge" aria-hidden="true"><?php echo $s2_done ? '&#10003;' : '2'; ?></span>
+					<span class="esg-cf-step-title">Thanh toán</span>
+				</li>
 			</ol>
 		</nav>
 		<?php
@@ -384,14 +374,10 @@ JS;
 			self::$stepper_rendered = true;
 			echo self::render_stepper_html( 'cart' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
-		$pricing_url = esg_content_url( 'bang-gia' );
 		?>
 		<div class="esg-cf-guide-banner">
-			<div>
-				<strong class="font-title text-title-md text-pine-charcoal block">Bước 2/4 — Đơn hàng Online: Giao tài liệu số &amp; Kích hoạt trực tuyến</strong>
-				<p class="font-body text-body-sm text-slate-green mt-0.5">Kiểm tra các gói giải pháp số trong giỏ hàng, nhập mã ưu đãi (VD: <strong>ESG10</strong>, <strong>ESG50K</strong>) và chuyển sang thanh toán Online qua VietQR 24/7 hoặc Ví điện tử / Thẻ (không giao hàng vật lý).</p>
-			</div>
-			<a href="<?php echo esc_url( $pricing_url ); ?>" class="esg-btn-outline-sm shrink-0">Xem thêm Gói ESG</a>
+			<span class="font-body text-pine-charcoal">Kiểm tra khóa học &amp; nhập mã giảm giá (<strong>ESG10</strong>, <strong>ESG50K</strong>) trước khi sang bước Thanh toán.</span>
+			<a href="<?php echo esc_url( esg_content_url( 'bang-gia' ) ); ?>" class="esg-btn-outline-sm shrink-0">Xem thêm gói</a>
 		</div>
 		<?php
 	}
@@ -456,11 +442,8 @@ JS;
 		}
 		?>
 		<div class="esg-cf-guide-banner">
-			<div>
-				<strong class="font-title text-title-md text-pine-charcoal block">Bước 3/4 — Đơn hàng Online: Giao tài liệu số &amp; Kích hoạt trực tuyến</strong>
-				<p class="font-body text-body-sm text-slate-green mt-0.5">Không cần nhập địa chỉ giao hàng vật lý. Quyền tải Sổ tay PDF &amp; lộ trình học trực tuyến được mở khóa sau khi thanh toán Online được đối soát và xác nhận.</p>
-			</div>
-			<a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="esg-btn-outline-sm shrink-0">&larr; Quay lại Giỏ hàng</a>
+			<span class="font-body text-pine-charcoal">Chọn phương thức thanh toán bên phải — khóa học &amp; tài liệu PDF mở khóa trực tuyến sau khi xác nhận (không cần địa chỉ giao hàng vật lý).</span>
+			<a href="<?php echo esc_url( wc_get_cart_url() ); ?>" class="esg-btn-outline-sm shrink-0">&larr; Quay lại</a>
 		</div>
 		<?php
 	}
@@ -782,7 +765,7 @@ JS;
 	}
 
 	public static function filter_order_button_text(): string {
-		return 'Đặt Đơn Online & Thanh Toán';
+		return 'Xác nhận đăng ký & Thanh toán';
 	}
 
 	/**

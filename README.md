@@ -7,9 +7,9 @@
 ## 1. Tổng quan Dự án & Chức năng
 
 **ESG Community** kết nối người trẻ, chuyên gia và doanh nghiệp SME tiếp cận thực hành ESG qua 4 trụ cột:
-1. **Knowledge Hub & Blog Chuyên đề:** Kho bài viết chuẩn SEO (`>= 20` bài tiếng Việt phân chuyên mục rõ ràng), tìm kiếm nhanh, hình minh họa WebP và bài viết liên quan.
+1. **Knowledge Hub, Cố vấn & Blog Chuyên đề:** Kho bài viết chuẩn SEO (`22` bài tiếng Việt phân chuyên mục, phân trang `« ‹ 1 2 3 4 › »`), tìm kiếm nhanh, hình minh họa WebP, bài viết liên quan; cùng mạng lưới **Người hướng dẫn** (`/nguoi-huong-dan/`), **E-Learning** (`/e-learning/`), **Toolkit** (`/toolkit/`), **Media** (`/media/`) và **Hướng dẫn sử dụng** (`/huong-dan-su-dung/`).
 2. **Giải pháp & Gói Đào tạo / CoP (100% Đơn Online — WooCommerce):**
-   - Khối Doanh nghiệp (`Gói A/B/C/P`), khối Cá nhân (`Gói A/B/C/C+`), CoP & Toolkit PDF.
+   - Khối Doanh nghiệp (`Gói A/B/C/P`), khối Cá nhân (`Gói A/B/C/C+`), CoP & Toolkit PDF; nút CTA chuẩn khóa học (`Đăng ký ngay`) kèm khối giảng viên/cố vấn hướng dẫn và giao diện thanh toán 2 bước `Đăng ký` gọn sạch (`1 Đơn hàng` — `2 Thanh toán`).
    - Hỗ trợ `>= 2` phương thức thanh toán Online (`esg_online_pay` VietQR, `bacs`; thêm `esg_ewallet_sandbox` khi `WP_ENVIRONMENT_TYPE=local`), tắt COD/địa chỉ giao hàng vật lý (bỏ bắt buộc địa chỉ ở cả `woocommerce_default_address_fields` và `woocommerce_get_country_locale`), mã giảm giá (`ESG10`, `ESG50K`), hóa đơn VAT ẩn/hiện theo checkbox và mở khóa tài liệu số tức thì sau khi xác nhận đơn Online.
    - *Lưu ý:* Website đồ án môn Phần mềm Mã nguồn mở — Dự án mô phỏng phục vụ học tập, không hoạt động thương mại.
 3. **WordPress MCP Server & Trợ lý AI Chatbot:**
@@ -61,9 +61,9 @@ Chi tiết đầy đủ 100% thành phần và bảng đối chiếu ảnh xem t
 | **Themes** | `blocksy-child` `1.0.0` (active), `blocksy` `2.1.63` (parent), `twentytwentyfive` `1.5` (mặc định dự phòng) | **GPL-2.0-or-later** | Tự phát triển / CreativeThemes / WordPress.org |
 | **Plugins tùy biến & OSS** | `esg-rubric-suite` `1.0.0`, `blocksy-companion` `2.1.63` | **GPL-2.0-or-later** | Tự phát triển / CreativeThemes (WP.org) |
 | **Plugins GPLv3 & MIT** | `woocommerce` `11.3.2`, `windpress` `3.2.95` (+ Tailwind CSS bundled) | **GPL-3.0-or-later** / **MIT** | Automattic / WindPress / Tailwind Labs |
-| **MU-Plugins** | `esg-community-core.php` + 6 mô-đun (`esg-modules/*`) | **GPL-2.0-or-later** | ESG Community Engineering (tự phát triển) |
+| **MU-Plugins** | `esg-community-core.php` + 7 mô-đun (`esg-modules/*`) | **GPL-2.0-or-later** | ESG Community Engineering (tự phát triển) |
 | **Fonts & Icons** | Be Vietnam Pro, Plus Jakarta Sans, Material Symbols, Inline SVG | **OFL-1.1** / **Apache-2.0** / **GPL-2.0-or-later** | Google Fonts / Nội bộ |
-| **Ảnh & Đồ họa** | 26 ảnh WebP/PNG trong `uploads/2026/12/` (`<= 144 KB`) + 1 placeholder WooCommerce | **GPL-2.0-or-later** / **GPL-3.0-or-later** / Minh họa dự án | Nội bộ ESG Community & minh họa ESG |
+| **Ảnh & Đồ họa** | 47 tệp WebP/PNG trong `uploads/2026/12/` (`<= 144 KB`) + 1 placeholder WooCommerce | **GPL-2.0-or-later** / **GPL-3.0-or-later** / Minh họa dự án | Nội bộ ESG Community & minh họa ESG |
 
 ---
 
