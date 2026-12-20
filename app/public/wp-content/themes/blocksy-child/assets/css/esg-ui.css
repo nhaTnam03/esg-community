@@ -130,7 +130,6 @@ html {
 }
 
 .stitch-wp-wrap button[data-esg-cat],
-.stitch-wp-wrap button[data-esg-toggle-more],
 .stitch-wp-wrap .esg-topic-pill,
 .stitch-wp-wrap .esg-testimonials-toggle {
 	min-width: var(--esg-touch-min, 44px);

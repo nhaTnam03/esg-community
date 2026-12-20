@@ -234,10 +234,7 @@ final class ESG_Community_Core {
 		$blog_url     = esg_content_url( 'blog-kien-thuc' );
 		$toolkit_hub  = esg_content_url( 'toolkit' );
 		$mentors_url  = esg_content_url( 'nguoi-huong-dan' );
-		$media_url    = esg_content_url( 'media' );
-		$guide_url    = esg_content_url( 'huong-dan-su-dung' );
 		$contact_url  = esg_content_url( 'lien-he' );
-		$toolkit_url  = esg_content_url( 'esg-quick-start-toolkit-bo-checklist-bieu-mau-pdf', 'product' );
 		$cart_url     = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/gio-hang/' );
 		$acct_url     = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/tai-khoan/' );
 		$login_url    = class_exists( 'ESG_Auth_Portal' ) ? ESG_Auth_Portal::get_auth_url( 'login' ) : $acct_url;
@@ -845,7 +842,6 @@ html{scroll-padding-top:88px}
 .stitch-wp-wrap button[data-esg-cat]{min-width:44px;min-height:44px;padding:10px 18px!important;border:0;border-radius:9999px;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;font-weight:600;cursor:pointer}
 .stitch-wp-wrap button[data-esg-cat][aria-pressed="false"]{background-color:transparent!important;color:#14241E!important}
 .stitch-wp-wrap button[data-esg-cat][aria-pressed="false"]:hover{background-color:#FFFFFF!important;color:#8C50DF!important}
-.stitch-wp-wrap button[data-esg-toggle-more]{padding:10px 16px!important;border:0;background:transparent!important;color:#14241E!important;cursor:pointer}
 .stitch-wp-wrap .bg-violet-cta{background-color:#7C3AED!important}
 .stitch-wp-wrap .bg-violet-cta:hover,.stitch-wp-wrap .hover\:bg-violet-end:hover{background-color:#6D28D9!important}
 .stitch-wp-wrap .text-on-violet-cta{color:#FFFFFF!important}
@@ -1041,6 +1037,7 @@ footer.ct-footer [data-id="copyright"]{color:#E9D5FF!important}
 .esg-input-box input{width:100%;border:0!important;background:transparent!important;padding:10px 0!important;font-family:"Be Vietnam Pro",sans-serif;font-size:14px;color:#14241E!important;box-shadow:none!important;outline:none!important}
 .esg-input-box input::-ms-reveal,.esg-input-box input::-ms-clear{display:none!important}
 .stitch-wp-wrap button.esg-pw-btn{display:inline-flex!important;align-items:center;justify-content:center;width:32px;height:32px;padding:0!important;border:0!important;border-radius:8px;background:transparent!important;color:#52615B!important;cursor:pointer;flex-shrink:0;transition:color 180ms ease,background-color 180ms ease}
+.stitch-wp-wrap button.esg-pw-btn svg[hidden]{display:none!important}
 .stitch-wp-wrap button.esg-pw-btn:hover,.stitch-wp-wrap button.esg-pw-btn:focus-visible{color:#7C3AED!important;background-color:rgba(124,58,237,.10)!important}
 .stitch-wp-wrap .esg-auth-submit{display:inline-flex!important;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 24px!important;border:0!important;border-radius:12px;background:linear-gradient(90deg,#7C3AED 0%,#9333EA 100%)!important;color:#FFFFFF!important;font-family:"Be Vietnam Pro",sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px -8px rgba(124,58,237,.48);transition:transform 180ms ease,box-shadow 180ms ease,filter 180ms ease}
 .stitch-wp-wrap .esg-auth-submit:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 14px 28px -8px rgba(124,58,237,.55)}
@@ -2425,12 +2422,8 @@ JS;
 						<h3 class="font-title text-title-md text-on-forest-primary uppercase">Chính Sách</h3>
 						<ul class="list-none m-0 p-0 flex flex-col gap-2 font-body text-body-sm text-forest-muted-text">
 							<?php foreach ( $policy_items as $p_slug => $p_label ) : ?>
-								<?php
-								$p_obj = get_page_by_path( $p_slug, OBJECT, 'page' );
-								$p_url = $p_obj instanceof WP_Post ? get_permalink( $p_obj->ID ) : home_url( '/' . $p_slug . '/' );
-								?>
 								<li>
-									<a href="<?php echo esc_url( $p_url ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">
+									<a href="<?php echo esc_url( esg_content_url( $p_slug ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">
 										<?php echo esc_html( $p_label ); ?>
 									</a>
 								</li>
@@ -2601,17 +2594,16 @@ ESG_Community_Core::init();
  * Resolve a page or product URL by slug so links survive database imports.
  */
 function esg_content_url( string $slug, string $post_type = 'page', string $fallback = '' ): string {
-	$post = get_page_by_path( $slug, OBJECT, $post_type );
-	if ( $post instanceof WP_Post && $post_type === $post->post_type ) {
-		$url = get_permalink( $post );
-		if ( $url ) {
-			return $url;
-		}
+	static $cache = [];
+	$key          = $post_type . ':' . $slug;
+	if ( ! array_key_exists( $key, $cache ) ) {
+		$post          = get_page_by_path( $slug, OBJECT, $post_type );
+		$cache[ $key ] = ( $post instanceof WP_Post && $post_type === $post->post_type ) ? (string) get_permalink( $post ) : '';
 	}
-	if ( $fallback ) {
-		return $fallback;
+	if ( '' !== $cache[ $key ] ) {
+		return $cache[ $key ];
 	}
-	return 'product' === $post_type ? home_url( '/san-pham/' ) : home_url( '/' . $slug . '/' );
+	return $fallback ?: ( 'product' === $post_type ? home_url( '/san-pham/' ) : home_url( '/' . $slug . '/' ) );
 }
 
 require_once __DIR__ . '/esg-modules/class-esg-channels.php';
