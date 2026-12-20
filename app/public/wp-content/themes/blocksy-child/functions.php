@@ -173,31 +173,43 @@ add_filter( 'script_loader_tag', static function ( string $tag, string $handle, 
 	return $tag;
 }, 20, 3 );
 
-/* Keep the three ESG pillars on one line in the homepage heading. */
+/* Keep the three ESG pillars inline and highlight key homepage phrases in purple. */
 add_filter( 'the_content', static function ( string $content ): string {
-	if ( ! is_front_page() || ! in_the_loop() || ! is_main_query() || ! str_contains( $content, 'mo-hinh-esg' ) ) {
+	if ( ! is_front_page() || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
 
-	$updated = preg_replace_callback(
-		'~(<section\b[^>]*\bid=["\']mo-hinh-esg["\'][^>]*>)(.*?)(</section>)~is',
-		static function ( array $section ): string {
-			$body = preg_replace_callback(
-				'~(<h2\b[^>]*>)(.*?)(</h2>)~is',
-				static function ( array $heading ): string {
-					if ( ! str_contains( $heading[2], 'Ba Trụ Cột' ) ) {
-						return $heading[0];
-					}
-					return $heading[1] . '<span class="esg-pillars-title-intro">Ba trụ cột</span>'
-						. '<span class="esg-pillars-title-line">Môi Trường · Xã Hội · Quản Trị</span>' . $heading[3];
-				},
-				$section[2],
-				1
-			);
-			return $section[1] . ( $body ?? $section[2] ) . $section[3];
-		},
-		$content,
-		1
-	);
-	return $updated ?? $content;
+	if ( str_contains( $content, 'mo-hinh-esg' ) ) {
+		$updated = preg_replace_callback(
+			'~(<section\b[^>]*\bid=["\']mo-hinh-esg["\'][^>]*>)(.*?)(</section>)~is',
+			static function ( array $section ): string {
+				$body = preg_replace_callback(
+					'~(<h2\b[^>]*>)(.*?)(</h2>)~is',
+					static function ( array $heading ): string {
+						if ( ! str_contains( $heading[2], 'Ba Trụ Cột' ) ) {
+							return $heading[0];
+						}
+						return $heading[1] . '<span class="esg-pillars-title-intro">Ba trụ cột </span>'
+							. '<span class="esg-pillars-title-line esg-accent-purple">Môi Trường · Xã Hội · Quản Trị</span>' . $heading[3];
+					},
+					$section[2],
+					1
+				);
+				return $section[1] . ( $body ?? $section[2] ) . $section[3];
+			},
+			$content,
+			1
+		);
+		$content = $updated ?? $content;
+	}
+
+	if ( str_contains( $content, 'Phát triển bền vững và ESG từ bây giờ?' ) ) {
+		$content = str_replace(
+			'Phát triển bền vững và ESG từ bây giờ?',
+			'<span class="esg-accent-purple">Phát triển bền vững và ESG từ bây giờ?</span>',
+			$content
+		);
+	}
+
+	return $content;
 }, 40 );

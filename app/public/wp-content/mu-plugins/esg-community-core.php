@@ -297,11 +297,8 @@ final class ESG_Community_Core {
 								<?php echo self::get_ui_svg( 'chevron_down', 16, 'esg-hdr-chev' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</button>
 							<div id="esg-nav-knowledge" class="esg-hdr-dropdown" hidden>
-								<a href="<?php echo esc_url( $toolkit_hub ); ?>" class="esg-hdr-drop-link">Toolkit thực hành</a>
-								<a href="<?php echo esc_url( $toolkit_url ); ?>" class="esg-hdr-drop-link">Mua Toolkit PDF</a>
-								<a href="<?php echo esc_url( $blog_url ); ?>" class="esg-hdr-drop-link">Blog kiến thức</a>
-								<a href="<?php echo esc_url( $media_url ); ?>" class="esg-hdr-drop-link">Media &amp; Sự kiện</a>
-								<a href="<?php echo esc_url( $guide_url ); ?>" class="esg-hdr-drop-link">Hướng dẫn sử dụng</a>
+								<a href="<?php echo esc_url( $blog_url ); ?>" class="esg-hdr-drop-link">Blog</a>
+								<a href="<?php echo esc_url( $toolkit_hub ); ?>" class="esg-hdr-drop-link">Bộ Toolkit</a>
 							</div>
 						</div>
 						<div class="esg-hdr-item">
@@ -356,11 +353,8 @@ final class ESG_Community_Core {
 						<details class="esg-hdr-drawer-group"<?php echo $is_comm ? ' open' : ''; ?>>
 							<summary class="esg-hdr-drawer-link<?php echo $is_comm ? ' is-active' : ''; ?>">Kiến Thức <?php echo self::get_ui_svg( 'chevron_down', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
 							<div class="esg-hdr-drawer-children">
-								<a href="<?php echo esc_url( $toolkit_hub ); ?>" class="esg-hdr-drawer-link">Toolkit thực hành</a>
-								<a href="<?php echo esc_url( $toolkit_url ); ?>" class="esg-hdr-drawer-link">Mua Toolkit PDF</a>
-								<a href="<?php echo esc_url( $blog_url ); ?>" class="esg-hdr-drawer-link">Blog kiến thức</a>
-								<a href="<?php echo esc_url( $media_url ); ?>" class="esg-hdr-drawer-link">Media &amp; Sự kiện</a>
-								<a href="<?php echo esc_url( $guide_url ); ?>" class="esg-hdr-drawer-link">Hướng dẫn sử dụng</a>
+								<a href="<?php echo esc_url( $blog_url ); ?>" class="esg-hdr-drawer-link">Blog</a>
+								<a href="<?php echo esc_url( $toolkit_hub ); ?>" class="esg-hdr-drawer-link">Bộ Toolkit</a>
 							</div>
 						</details>
 						<a href="<?php echo esc_url( $contact_url ); ?>" class="esg-hdr-drawer-link<?php echo $is_contact ? ' is-active' : ''; ?>">Liên Hệ</a>
@@ -618,7 +612,7 @@ final class ESG_Community_Core {
 				</label>
 				<input type="hidden" name="esg_math_token" value="<?php echo esc_attr( $challenge['token'] ); ?>">
 				<div class="esg-input-box">
-					<span class="material-symbols-outlined text-[18px] text-slate-green/60" aria-hidden="true">calculate</span>
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;color:#64748B"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
 					<input id="<?php echo esc_attr( $input_id ); ?>" name="esg_math_answer" type="number" inputmode="numeric" required autocomplete="off" placeholder="Nhập kết quả phép tính">
 				</div>
 			</div>
@@ -872,12 +866,12 @@ header#header a:hover,header#header a:focus-visible,header#header button:hover,.
 .esg-hdr-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:24px;height:32px;padding:0!important;border:0!important;background:transparent!important;color:#14241E!important;cursor:pointer}
 .esg-hdr-menu-toggle:hover,.esg-hdr-menu-toggle[aria-expanded="true"]{color:#7C3AED!important}
 .esg-hdr-item.is-open .esg-hdr-chev{transform:rotate(180deg)}
-.esg-hdr-dropdown{position:absolute;top:100%;left:0;min-width:238px;padding:8px;margin-top:0;background:#FFFFFF;border:1px solid #E9E3F5;border-radius:14px;box-shadow:0 18px 40px -14px rgba(76,29,149,.22);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity 180ms ease,transform 180ms ease,visibility 180ms ease;z-index:60}
+.esg-hdr-dropdown{position:absolute;top:100%;left:0;min-width:238px;padding:8px;margin-top:0;background:linear-gradient(145deg,#7C3AED 0%,#6D28D9 100%);border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 18px 40px -14px rgba(76,29,149,.45);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity 180ms ease,transform 180ms ease,visibility 180ms ease;z-index:60}
 .esg-hdr-dropdown--right{left:auto;right:0}
 .esg-hdr-dropdown[hidden]{display:none!important}
 .esg-hdr-item.is-open>.esg-hdr-dropdown{opacity:1;visibility:visible;transform:translateY(0)}
-.esg-hdr-drop-link{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;font-weight:500;color:#14241E!important;text-decoration:none!important;transition:background-color 160ms ease,color 160ms ease}
-.esg-hdr-drop-link:hover,.esg-hdr-drop-link:focus-visible{background:#FAF8FF!important;color:#7C3AED!important}
+.esg-hdr-drop-link{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;font-family:"Be Vietnam Pro",sans-serif;font-size:13.5px;font-weight:600;color:#FFFFFF!important;text-decoration:none!important;transition:background-color 160ms ease,color 160ms ease}
+.esg-hdr-drop-link:hover,.esg-hdr-drop-link:focus-visible{background:rgba(255,255,255,.18)!important;color:#FFFFFF!important}
 .esg-hdr-logo-wrap{position:relative;z-index:55;display:inline-flex;align-items:center;justify-content:center;width:78px;height:78px;margin-bottom:-20px;border-radius:9999px;background:#FFFFFF;padding:4px;box-shadow:0 8px 20px -8px rgba(76,29,149,.22);border:1px solid #F3E8FF;transition:transform 220ms var(--esg-ease-spring)}
 .esg-hdr-logo-wrap:hover{transform:translateY(-2px) scale(1.03)}
 .esg-hdr-logo-img{height:64px!important;width:auto!important;object-fit:contain;display:block}
@@ -1019,12 +1013,12 @@ details.esg-faq-item[open] summary .esg-faq-icon{transform:rotate(45deg)}
 .esg-footer-link:hover{text-decoration:underline;text-underline-offset:4px;transform:translateX(2px)}
 footer.ct-footer{background-color:#3B157A!important;color:#E9D5FF!important}
 footer.ct-footer [data-id="copyright"]{color:#E9D5FF!important}
-.esg-auth-shell{width:100%;margin-inline:auto;display:grid;grid-template-columns:1fr;min-height:680px}
-@media (min-width:1024px){.esg-auth-shell{grid-template-columns:1fr 1fr;min-height:calc(100vh - 88px)}}
-.esg-auth-brand{background:linear-gradient(145deg,#3B157A 0%,#5B21B6 48%,#4C1D95 100%);padding:44px 24px}
-@media (min-width:768px){.esg-auth-brand{padding:56px clamp(32px,4.5vw,68px)}}
-.esg-auth-form-col{background:#FFFFFF;padding:36px 20px 64px;display:flex;flex-direction:column;justify-content:center}
-@media (min-width:640px){.esg-auth-form-col{padding:48px clamp(28px,4.5vw,64px) 76px}}
+.esg-auth-shell{width:100%;max-width:100%;margin-inline:auto;display:grid;grid-template-columns:1fr;overflow-x:clip}
+@media (min-width:1024px){.esg-auth-shell{grid-template-columns:1fr 1fr;min-height:660px}}
+.esg-auth-brand{background:linear-gradient(145deg,#3B157A 0%,#5B21B6 48%,#4C1D95 100%);padding:48px 24px 40px}
+@media (min-width:768px){.esg-auth-brand{padding:52px clamp(32px,4.5vw,68px)}}
+.esg-auth-form-col{background:#FFFFFF;padding:36px 20px 52px;display:flex;flex-direction:column;justify-content:center}
+@media (min-width:640px){.esg-auth-form-col{padding:40px clamp(28px,4.5vw,64px) 52px}}
 .esg-auth-form-inner{width:100%;max-width:440px;margin-inline:auto}
 .esg-auth-tabs{margin-top:24px!important}
 .esg-auth-title{margin:24px 0 6px!important;line-height:1.25!important}
@@ -1045,6 +1039,7 @@ footer.ct-footer [data-id="copyright"]{color:#E9D5FF!important}
 .esg-input-box{display:flex;align-items:center;gap:10px;border-radius:12px;border:1px solid #D4C5F0;background-color:#F2F6FF;padding:0 14px;min-height:46px;transition:border-color 180ms ease,box-shadow 180ms ease,background-color 180ms ease}
 .esg-input-box:focus-within{border-color:#7C3AED;background-color:#FFFFFF;box-shadow:0 0 0 3px rgba(124,58,237,.16)}
 .esg-input-box input{width:100%;border:0!important;background:transparent!important;padding:10px 0!important;font-family:"Be Vietnam Pro",sans-serif;font-size:14px;color:#14241E!important;box-shadow:none!important;outline:none!important}
+.esg-input-box input::-ms-reveal,.esg-input-box input::-ms-clear{display:none!important}
 .stitch-wp-wrap button.esg-pw-btn{display:inline-flex!important;align-items:center;justify-content:center;width:32px;height:32px;padding:0!important;border:0!important;border-radius:8px;background:transparent!important;color:#52615B!important;cursor:pointer;flex-shrink:0;transition:color 180ms ease,background-color 180ms ease}
 .stitch-wp-wrap button.esg-pw-btn:hover,.stitch-wp-wrap button.esg-pw-btn:focus-visible{color:#7C3AED!important;background-color:rgba(124,58,237,.10)!important}
 .stitch-wp-wrap .esg-auth-submit{display:inline-flex!important;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 24px!important;border:0!important;border-radius:12px;background:linear-gradient(90deg,#7C3AED 0%,#9333EA 100%)!important;color:#FFFFFF!important;font-family:"Be Vietnam Pro",sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px -8px rgba(124,58,237,.48);transition:transform 180ms ease,box-shadow 180ms ease,filter 180ms ease}
@@ -1498,6 +1493,12 @@ body.esg-drawer-open .esg-floating-dock{display:none!important}
       btn.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
       var icon = btn.querySelector('.material-symbols-outlined');
       if (icon) icon.textContent = show ? 'visibility_off' : 'visibility';
+      var eyeOpen = btn.querySelector('.esg-eye-open');
+      var eyeOff = btn.querySelector('.esg-eye-off');
+      if (eyeOpen && eyeOff) {
+        if (show) { eyeOpen.setAttribute('hidden', ''); eyeOff.removeAttribute('hidden'); }
+        else { eyeOff.setAttribute('hidden', ''); eyeOpen.removeAttribute('hidden'); }
+      }
     });
   });
 
@@ -2365,12 +2366,12 @@ JS;
 		$policy_items = [
 			'chinh-sach-bao-mat'                            => 'Chính sách bảo mật',
 			'chinh-sach-gia'                                => 'Chính sách giá',
-			'quyen-va-nghia-vu-cua-cac-ben'                 => 'Quyền và nghĩa vụ của các bên',
+			'quyen-va-nghia-vu-cua-cac-ben'                 => 'Quyền & nghĩa vụ các bên',
 			'chinh-sach-thanh-toan'                         => 'Chính sách thanh toán',
-			'chinh-sach-cham-dut-dich-vu-va-hoan-tien'      => 'Chính sách chấm dứt dịch vụ và hoàn tiền',
-			'phuong-thuc-tiep-nhan-va-giai-quyet-khieu-nai' => 'Phương thức tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại',
-			'chinh-sach-phuong-thuc-cung-cap-dich-vu'       => 'Chính sách về phương thức cung cấp dịch vụ',
-			'dieu-kien-han-che-khi-cung-cap-dich-vu'        => 'Điều kiện hạn chế khi cung cấp dịch vụ',
+			'chinh-sach-cham-dut-dich-vu-va-hoan-tien'      => 'Chấm dứt & hoàn tiền',
+			'phuong-thuc-tiep-nhan-va-giai-quyet-khieu-nai' => 'Giải quyết khiếu nại',
+			'chinh-sach-phuong-thuc-cung-cap-dich-vu'       => 'Phương thức cung cấp',
+			'dieu-kien-han-che-khi-cung-cap-dich-vu'        => 'Điều kiện & hạn chế',
 		];
 		?>
 		<section class="stitch-wp-wrap relative esg-site-footer" aria-label="Thông tin chân trang">

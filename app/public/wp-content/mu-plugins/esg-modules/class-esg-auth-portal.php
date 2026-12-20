@@ -696,8 +696,8 @@ final class ESG_Auth_Portal {
 							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-flex items-center gap-2.5">
 								<img src="<?php echo esc_url( $logo_url ); ?>" alt="ESG Community" class="h-12 w-auto rounded-sm">
 							</a>
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-flex items-center gap-1 font-label text-label-sm text-slate-green hover:text-violet-cta">
-								<span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-flex items-center gap-1.5 font-label text-label-sm text-slate-green hover:text-violet-cta">
+								<?php echo self::icon_svg( 'arrow_back', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								<span>Trang chủ</span>
 							</a>
 						</div>
@@ -760,14 +760,14 @@ final class ESG_Auth_Portal {
 									<div>
 										<label for="esg-reg-last" class="block font-label text-label-sm text-pine-charcoal mb-1.5">Họ</label>
 										<div class="esg-input-box">
-											<span class="material-symbols-outlined text-[18px] text-slate-green/60" aria-hidden="true">person</span>
+											<?php echo self::icon_svg( 'person' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 											<input id="esg-reg-last" name="last_name" type="text" required autocomplete="family-name" placeholder="Nguyễn" value="<?php echo esc_attr( $old['last_name'] ?? '' ); ?>">
 										</div>
 									</div>
 									<div>
 										<label for="esg-reg-first" class="block font-label text-label-sm text-pine-charcoal mb-1.5">Tên</label>
 										<div class="esg-input-box">
-											<span class="material-symbols-outlined text-[18px] text-slate-green/60" aria-hidden="true">person</span>
+											<?php echo self::icon_svg( 'person' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 											<input id="esg-reg-first" name="first_name" type="text" required autocomplete="given-name" placeholder="Văn A" value="<?php echo esc_attr( $old['first_name'] ?? '' ); ?>">
 										</div>
 									</div>
@@ -776,7 +776,7 @@ final class ESG_Auth_Portal {
 								<div>
 									<label for="esg-reg-email" class="block font-label text-label-sm text-pine-charcoal mb-1.5">Email</label>
 									<div class="esg-input-box">
-										<span class="material-symbols-outlined text-[18px] text-slate-green/60" aria-hidden="true">mail</span>
+										<?php echo self::icon_svg( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<input id="esg-reg-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" value="<?php echo esc_attr( $old['email'] ?? '' ); ?>">
 									</div>
 								</div>
@@ -784,7 +784,7 @@ final class ESG_Auth_Portal {
 								<div>
 									<label for="esg-reg-phone" class="block font-label text-label-sm text-pine-charcoal mb-1.5">Số điện thoại</label>
 									<div class="esg-input-box">
-										<span class="material-symbols-outlined text-[18px] text-slate-green/60" aria-hidden="true">call</span>
+										<?php echo self::icon_svg( 'call' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<input id="esg-reg-phone" name="phone" type="tel" required autocomplete="tel" placeholder="0912 345 678" value="<?php echo esc_attr( $old['phone'] ?? '' ); ?>">
 									</div>
 								</div>
@@ -792,10 +792,10 @@ final class ESG_Auth_Portal {
 								<div>
 									<label for="esg-reg-pass" class="block font-label text-label-sm text-pine-charcoal mb-1.5">Mật khẩu</label>
 									<div class="esg-input-box">
-										<span class="material-symbols-outlined text-[18px] text-slate-green/60" aria-hidden="true">lock</span>
+										<?php echo self::icon_svg( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<input id="esg-reg-pass" name="password" type="password" required minlength="8" autocomplete="new-password" aria-describedby="esg-reg-pass-hint" placeholder="Tối thiểu 8 ký tự">
 										<button type="button" data-esg-pw-toggle="esg-reg-pass" aria-label="Hiện mật khẩu" aria-pressed="false" class="esg-pw-btn">
-											<span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+											<?php echo self::eye_toggle_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										</button>
 									</div>
 									<p id="esg-reg-pass-hint" class="mt-1.5 font-body text-[12px] leading-snug text-slate-green">Mật khẩu mạnh: tối thiểu 8 ký tự, gồm chữ hoa (A–Z), chữ thường (a–z), chữ số (0–9) và ký tự đặc biệt (VD: !@#$%).</p>
@@ -804,10 +804,10 @@ final class ESG_Auth_Portal {
 								<div>
 									<label for="esg-reg-confirm" class="block font-label text-label-sm text-pine-charcoal mb-1.5">Nhập lại mật khẩu</label>
 									<div class="esg-input-box">
-										<span class="material-symbols-outlined text-[18px] text-slate-green/60" aria-hidden="true">lock</span>
+										<?php echo self::icon_svg( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<input id="esg-reg-confirm" name="password_confirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
 										<button type="button" data-esg-pw-toggle="esg-reg-confirm" aria-label="Hiện mật khẩu xác nhận" aria-pressed="false" class="esg-pw-btn">
-											<span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+											<?php echo self::eye_toggle_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										</button>
 									</div>
 								</div>
@@ -846,7 +846,7 @@ final class ESG_Auth_Portal {
 								<div>
 									<label for="esg-forgot-email" class="block font-label text-label-sm text-pine-charcoal mb-1.5">Email đăng ký</label>
 									<div class="esg-input-box">
-										<span class="material-symbols-outlined text-[18px] text-slate-green/60" aria-hidden="true">mail</span>
+										<?php echo self::icon_svg( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<input id="esg-forgot-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" value="<?php echo esc_attr( $old['email'] ?? '' ); ?>">
 									</div>
 								</div>
@@ -867,7 +867,7 @@ final class ESG_Auth_Portal {
 								<div>
 									<label for="esg-login-email" class="block font-label text-label-sm text-pine-charcoal mb-1.5">Email</label>
 									<div class="esg-input-box">
-										<span class="material-symbols-outlined text-[18px] text-slate-green/60" aria-hidden="true">mail</span>
+										<?php echo self::icon_svg( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<input id="esg-login-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" value="<?php echo esc_attr( $old['email'] ?? '' ); ?>">
 									</div>
 								</div>
@@ -878,10 +878,10 @@ final class ESG_Auth_Portal {
 										<a href="<?php echo esc_url( $forgot_url ); ?>" class="font-label text-label-sm text-violet-cta hover:underline">Quên mật khẩu?</a>
 									</div>
 									<div class="esg-input-box">
-										<span class="material-symbols-outlined text-[18px] text-slate-green/60" aria-hidden="true">lock</span>
+										<?php echo self::icon_svg( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<input id="esg-login-pass" name="password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu">
 										<button type="button" data-esg-pw-toggle="esg-login-pass" aria-label="Hiện mật khẩu" aria-pressed="false" class="esg-pw-btn">
-											<span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+											<?php echo self::eye_toggle_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										</button>
 									</div>
 								</div>
@@ -915,6 +915,33 @@ final class ESG_Auth_Portal {
 		</div>
 		<?php
 		return (string) ob_get_clean();
+	}
+
+	private static function icon_svg( string $name, int $size = 18, string $class = '' ): string {
+		$paths = [
+			'arrow_back' => '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+			'person'     => '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+			'mail'       => '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+			'call'       => '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+			'lock'       => '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+			'eye'        => '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+			'eye_off'    => '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>',
+		];
+		if ( ! isset( $paths[ $name ] ) ) {
+			return '';
+		}
+		$cls = '' !== $class ? ' class="' . esc_attr( $class ) . '"' : '';
+		return sprintf(
+			'<svg%s width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0">%s</svg>',
+			$cls,
+			$size,
+			$size,
+			$paths[ $name ]
+		);
+	}
+
+	private static function eye_toggle_html(): string {
+		return self::icon_svg( 'eye', 18, 'esg-eye-open' ) . str_replace( '<svg', '<svg hidden', self::icon_svg( 'eye_off', 18, 'esg-eye-off' ) );
 	}
 
 	private static function render_social_buttons( string $google_url, string $fb_url ): string {

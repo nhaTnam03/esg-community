@@ -636,18 +636,26 @@ body.home .stitch-wp-wrap #mo-hinh-esg .max-w-3xl > h2 + p {
 body.home .stitch-wp-wrap #mo-hinh-esg h2:has(.esg-pillars-title-line) {
 	container-type: inline-size;
 	text-wrap: initial;
+	max-width: none;
+	font-size: clamp(18px, 3.85cqw, 40px);
+	line-height: 1.25;
 }
 
 .esg-pillars-title-intro,
 .esg-pillars-title-line {
-	display: block;
+	display: inline;
+	font-size: inherit;
+	line-height: inherit;
 }
 
-.esg-pillars-title-line {
-	margin-top: .12em;
-	font-size: clamp(12px, 5.5cqw, 56px);
-	line-height: 1.24;
-	white-space: nowrap;
+.esg-accent-purple {
+	color: #7C3AED !important;
+}
+
+@media (min-width: 768px) {
+	body.home .stitch-wp-wrap #mo-hinh-esg h2:has(.esg-pillars-title-line) {
+		white-space: nowrap;
+	}
 }
 
 /* Consistent spacing and alignment inside each ESG card. */
