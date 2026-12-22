@@ -12,11 +12,11 @@ Kết quả quét toàn bộ cây mã nguồn (`app/public/wp-content/`) xác nh
 |---|---|---|---|---|
 | **WordPress Core** | `7.2` (`vi`) | WordPress Contributors (`wordpress.org`) | **GPL-2.0-or-later** | `app/public/wp-includes/version.php`, `app/public/license.txt` |
 | **ESG Community Child** (`blocksy-child`, active) | `1.0.0` | ESG Community Team | **GPL-2.0-or-later** | `app/public/wp-content/themes/blocksy-child/style.css`, `LICENSE` |
-| **Blocksy** (Parent Theme, active parent) | `2.1.63` | CreativeThemes (`creativethemes.com/blocksy/`) | **GPL-2.0-or-later** | `app/public/wp-content/themes/blocksy/style.css` |
+| **Blocksy** (Parent Theme, active parent) | `2.1.66` | CreativeThemes (`creativethemes.com/blocksy/`) | **GPL-2.0-or-later** | `app/public/wp-content/themes/blocksy/style.css` |
 | **Twenty Twenty-Five** (inactive) | `1.5` | WordPress.org | **GPL-2.0-or-later** | `app/public/wp-content/themes/twentytwentyfive/style.css` |
 | **ESG Rubric Suite** (`esg-rubric-suite`, active) | `1.0.0` | ESG Community Team (tự phát triển) | **GPL-2.0-or-later** | `app/public/wp-content/plugins/esg-rubric-suite/esg-rubric-suite.php`, `includes/class-esg-backup-restore.php` |
-| **Blocksy Companion** (active) | `2.1.63` | CreativeThemes (WordPress.org) | **GPL-2.0-or-later** | `app/public/wp-content/plugins/blocksy-companion/blocksy-companion.php` |
-| **WooCommerce** (active) | `11.3.2` | Automattic (`woocommerce.com`) | **GPL-3.0-or-later** (`GPLv3`) | `app/public/wp-content/plugins/woocommerce/woocommerce.php`, `readme.txt` |
+| **Blocksy Companion** (active) | `2.1.66` | CreativeThemes (WordPress.org) | **GPL-2.0-or-later** | `app/public/wp-content/plugins/blocksy-companion/blocksy-companion.php` |
+| **WooCommerce** (active) | `11.4.1` | Automattic (`woocommerce.com`) | **GPL-3.0-or-later** (`GPLv3`) | `app/public/wp-content/plugins/woocommerce/woocommerce.php`, `readme.txt` |
 | **WindPress** (active) | `3.2.95` | WindPress / Joshua Gugun Siagian (`windpress.jooo.si`) | **GPL-3.0-or-later** | `app/public/wp-content/plugins/windpress/windpress.php`, `readme.txt` |
 | ↳ *Tailwind CSS (bundled)* | `3.4.19` / `4.3.3` | Tailwind Labs | **MIT** | `app/public/wp-content/plugins/windpress/readme.txt` |
 | **ESG Community Core & Security** (`mu-plugins`) | `1.0.0` | ESG Community Engineering (tự phát triển) | **GPL-2.0-or-later** | `app/public/wp-content/mu-plugins/esg-community-core.php` |

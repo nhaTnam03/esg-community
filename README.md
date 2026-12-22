@@ -1,6 +1,6 @@
 # ESG Community Platform — WordPress + WooCommerce + Blocksy Child + WindPress
 
-> Nền tảng tri thức, đào tạo và thương mại điện tử Phát triển Bền vững (ESG) tại Việt Nam — xây dựng trên **WordPress 7.2**, **Blocksy Child Theme**, **WooCommerce 11.3.2**, **WindPress (Tailwind CSS)** và mã nguồn tùy biến phát hành theo giấy phép **GPL-2.0-or-later**.
+> Nền tảng tri thức, đào tạo và thương mại điện tử Phát triển Bền vững (ESG) tại Việt Nam — xây dựng trên **WordPress 7.2**, **Blocksy Child Theme**, **WooCommerce 11.4.1**, **WindPress (Tailwind CSS)** và mã nguồn tùy biến phát hành theo giấy phép **GPL-2.0-or-later**.
 
 ---
 
@@ -58,9 +58,9 @@ Chi tiết đầy đủ 100% thành phần và bảng đối chiếu ảnh xem t
 | Nhóm thành phần | Thành phần / Số lượng | Giấy phép | Nguồn gốc |
 |---|---|---|---|
 | **Nền tảng Core** | WordPress `7.2` (`vi`) | **GPL-2.0-or-later** | WordPress.org |
-| **Themes** | `blocksy-child` `1.0.0` (active), `blocksy` `2.1.63` (parent), `twentytwentyfive` `1.5` (mặc định dự phòng) | **GPL-2.0-or-later** | Tự phát triển / CreativeThemes / WordPress.org |
-| **Plugins tùy biến & OSS** | `esg-rubric-suite` `1.0.0`, `blocksy-companion` `2.1.63` | **GPL-2.0-or-later** | Tự phát triển / CreativeThemes (WP.org) |
-| **Plugins GPLv3 & MIT** | `woocommerce` `11.3.2`, `windpress` `3.2.95` (+ Tailwind CSS bundled) | **GPL-3.0-or-later** / **MIT** | Automattic / WindPress / Tailwind Labs |
+| **Themes** | `blocksy-child` `1.0.0` (active), `blocksy` `2.1.66` (parent), `twentytwentyfive` `1.5` (mặc định dự phòng) | **GPL-2.0-or-later** | Tự phát triển / CreativeThemes / WordPress.org |
+| **Plugins tùy biến & OSS** | `esg-rubric-suite` `1.0.0`, `blocksy-companion` `2.1.66` | **GPL-2.0-or-later** | Tự phát triển / CreativeThemes (WP.org) |
+| **Plugins GPLv3 & MIT** | `woocommerce` `11.4.1`, `windpress` `3.2.95` (+ Tailwind CSS bundled) | **GPL-3.0-or-later** / **MIT** | Automattic / WindPress / Tailwind Labs |
 | **MU-Plugins** | `esg-community-core.php` + 7 mô-đun (`esg-modules/*`) | **GPL-2.0-or-later** | ESG Community Engineering (tự phát triển) |
 | **Fonts & Icons** | Be Vietnam Pro, Plus Jakarta Sans, Material Symbols, Inline SVG | **OFL-1.1** / **Apache-2.0** / **GPL-2.0-or-later** | Google Fonts / Nội bộ |
 | **Ảnh & Đồ họa** | 47 tệp WebP/PNG trong `uploads/2026/12/` (`<= 144 KB`) + 1 placeholder WooCommerce | **GPL-2.0-or-later** / **GPL-3.0-or-later** / Minh họa dự án | Nội bộ ESG Community & minh họa ESG |
@@ -71,3 +71,14 @@ Chi tiết đầy đủ 100% thành phần và bảng đối chiếu ảnh xem t
 
 - **Giấy phép mã nguồn tùy biến:** **GNU General Public License v2.0 or later (`GPL-2.0-or-later`)** — xem [LICENSE](LICENSE).
 - **Nhật ký dùng AI có trách nhiệm:** [docs/AI_LOG.md](docs/AI_LOG.md).
+
+---
+
+## 6. Trạng thái kiểm chứng Live (22/12/2026)
+
+- **A4 — GA4 & Search Console:** GA4 Measurement ID `G-K8CCKPQQZ7` đã gắn trên live (`googletagmanager.com/gtag/js?id=G-K8CCKPQQZ7`). Thuộc tính Search Console `https://esgcommunity.id.vn/` đã xác minh thành công bằng Google Analytics và thẻ HTML (`google-site-verification=Z47-su_kCiYU_fLP_q4BGPkZMPkQ0lDlEMzAQyP58DA`). Sitemap `https://esgcommunity.id.vn/wp-sitemap.xml` đã gửi thành công; Google đã tìm nạp **64 URL** (22 bài viết, 19 trang, 14 sản phẩm, taxonomy).
+- **A3 — Lập chỉ mục Google:** Đã gửi yêu cầu lập chỉ mục ưu tiên cho trang chủ, `/blog-kien-thuc/` và 9 bài viết mới nhất (đến hạn ngạch Google trong ngày). 13 bài còn lại đã nằm trong sitemap Google đã tìm nạp và sẽ được thu thập theo lịch; cần theo dõi mục `Trang` trong Search Console sau 1–3 ngày để xác nhận toàn bộ 22 bài đã được index.
+- **B8 — Cập nhật:** WordPress 7.2 (mới nhất), Blocksy 2.1.66, Blocksy Companion 2.1.66, WooCommerce 11.4.1 — **0** bản cập nhật chờ.
+- **B8 — Sao lưu & Khôi phục:** Đã tạo trên live `esg-db-20261222-074400-live-verified-20261222.sql.gz` (53 bảng, 3.576 dòng, 5 MB SQL, SHA-256 `4475d5cd9783...`) kèm ZIP mã nguồn tùy biến; kiểm tra toàn vẹn đạt; đã khôi phục thử thành công **157 câu lệnh SQL** trực tiếp trên live (hệ thống tự tạo bản chụp an toàn `esg-db-20261222-074446-pre-restore.sql.gz` trước khi ghi đè). Trang live và cấu hình GA4/GSC hoạt động bình thường sau khôi phục.
+- **B9 — PageSpeed Mobile:** **80/100** Performance (FCP 3,1s; LCP 4,2s; TBT 0ms; CLS 0; Speed Index 3,3s), Accessibility 97, Best Practices 100, SEO 92 (PageSpeed Insights, Lighthouse 13.9.0, 22/12/2026 14:45 GMT+7).
+- **Bảo mật & Chatbot:** CAPTCHA toán học chặn đăng nhập sai đã kiểm thử live (`Bảo mật: Kết quả phép tính xác minh chưa đúng hoặc đã hết hạn.`); khóa IP sau 5 lần sai/15 phút hoạt động theo mã nguồn và self-audit. Chatbot live trả lời bằng MCP/FAQ nội bộ (`provider: faq`); endpoint `/wp-json/esg-ai/v1/mcp` trả `503` nếu `ESG_MCP_TOKEN` chưa được khai báo trong `wp-config.php` live — cần bổ sung token (và API key Gemini/Claude/Ollama nếu muốn đáp ứng chặt tiêu chí điểm cộng LLM).

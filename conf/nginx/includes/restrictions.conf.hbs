@@ -1,0 +1,46 @@
+# Global restrictions configuration file.
+# Designed to be included in any server {} block.
+location = /favicon.ico {
+	log_not_found off;
+	access_log off;
+}
+
+location = /robots.txt {
+	allow all;
+	log_not_found off;
+	access_log off;
+}
+
+# Deny all attempts to access hidden files such as .htaccess, .htpasswd, .DS_Store (Mac).
+# Keep logging the requests to parse later (or to pass to firewall utilities such as fail2ban)
+location ~ /\. {
+	deny all;
+	return 404;
+}
+
+# Deny access to any files with a .php extension in the uploads directory
+# Works in sub-directory installs and also in multisite network
+# Keep logging the requests to parse later (or to pass to firewall utilities such as fail2ban)
+location ~* /(?:uploads|files)/.*\.php$ {
+	deny all;
+	return 403;
+}
+
+# Deny debug logs and backup/database artifacts inside the public content tree.
+location ~* ^/wp-content/.*\.(?:log|sql|bak|old|orig|save|swp)$ {
+	deny all;
+	return 404;
+}
+
+# Deny direct public access to WooCommerce downloadable files, ESG downloads, and logs
+# (Nginx ignores Apache .htaccess files inside these directories)
+location ~* ^/wp-content/uploads/(?:woocommerce_uploads|wc-logs|esg-downloads)/ {
+	deny all;
+	return 403;
+}
+
+# Block sensitive WordPress/LocalWP files and XML-RPC
+location ~* ^/(?:readme\.html|license\.txt|local-xdebuginfo\.php|xmlrpc\.php|wp-config(?:-sample)?\.php)$ {
+	deny all;
+	return 403;
+}
