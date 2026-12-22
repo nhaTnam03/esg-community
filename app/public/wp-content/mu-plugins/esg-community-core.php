@@ -229,7 +229,6 @@ final class ESG_Community_Core {
 
 		$home_url     = trailingslashit( home_url( '/' ) );
 		$pricing_url  = esg_content_url( 'bang-gia' );
-		$elearn_url   = esg_content_url( 'e-learning' );
 		$about_url    = esg_content_url( 'gioi-thieu' );
 		$blog_url     = esg_content_url( 'blog-kien-thuc' );
 		$toolkit_hub  = esg_content_url( 'toolkit' );
@@ -273,7 +272,6 @@ final class ESG_Community_Core {
 							<div id="esg-nav-offers" class="esg-hdr-dropdown" hidden>
 								<a href="<?php echo esc_url( $pricing_url . '#bang-gia' ); ?>" class="esg-hdr-drop-link">Dành cho doanh nghiệp</a>
 								<a href="<?php echo esc_url( add_query_arg( 'tab', 'individual', $pricing_url ) . '#bang-gia' ); ?>" class="esg-hdr-drop-link">Dành cho cá nhân</a>
-								<a href="<?php echo esc_url( $elearn_url ); ?>" class="esg-hdr-drop-link">Khóa học E-Learning</a>
 							</div>
 						</div>
 						<div class="esg-hdr-item">
@@ -342,7 +340,6 @@ final class ESG_Community_Core {
 							<div class="esg-hdr-drawer-children">
 								<a href="<?php echo esc_url( $pricing_url . '#bang-gia' ); ?>" class="esg-hdr-drawer-link">Dành cho doanh nghiệp</a>
 								<a href="<?php echo esc_url( add_query_arg( 'tab', 'individual', $pricing_url ) . '#bang-gia' ); ?>" class="esg-hdr-drawer-link">Dành cho cá nhân</a>
-								<a href="<?php echo esc_url( $elearn_url ); ?>" class="esg-hdr-drawer-link">Khóa học E-Learning</a>
 							</div>
 						</details>
 						<a href="<?php echo esc_url( $about_url ); ?>" class="esg-hdr-drawer-link<?php echo $is_about ? ' is-active' : ''; ?>">Về Chúng Tôi</a>
@@ -1966,7 +1963,9 @@ JS;
 	/**
 	 * Render secure B2B consultation form matching the Stitch card layout.
 	 */
-	public static function render_contact_form_shortcode(): string {
+	public static function render_contact_form_shortcode( $atts = [] ): string {
+		$atts    = shortcode_atts( [ 'compact' => 'no' ], (array) $atts, 'esg_contact_form' );
+		$compact = 'yes' === $atts['compact'];
 		$status = isset( $_GET['inquiry'] ) ? sanitize_key( wp_unslash( $_GET['inquiry'] ) ) : '';
 		$reason = isset( $_GET['reason'] ) ? sanitize_key( wp_unslash( $_GET['reason'] ) ) : '';
 
@@ -1996,7 +1995,7 @@ JS;
 			<?php endif; ?>
 		</div>
 
-		<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" class="flex flex-col gap-5">
+		<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" class="flex flex-col gap-5 esg-contact-form<?php echo $compact ? ' esg-contact-form--compact' : ''; ?>">
 			<input type="hidden" name="action" value="<?php echo esc_attr( self::INQUIRY_ACTION ); ?>">
 			<?php wp_nonce_field( self::INQUIRY_NONCE_ACT, self::INQUIRY_NONCE_NAME ); ?>
 			<div class="esg-sr-trap" aria-hidden="true">
@@ -2004,24 +2003,27 @@ JS;
 				<input id="esg-company-website" name="company_website" type="text" value="" tabindex="-1" autocomplete="off">
 			</div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-5 esg-contact-fields">
 				<div class="flex flex-col gap-1.5">
-					<label for="full-name" data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal">Họ và tên (*)</label>
-					<input id="full-name" name="full_name" type="text" required maxlength="120" placeholder="Nguyễn Minh Anh" class="h-11 w-full rounded-sm border border-border-strong bg-surface-card px-4 font-body text-body-md text-pine-charcoal placeholder:text-slate-green/60 focus:border-violet-cta focus:outline-none focus:ring-2 focus:ring-violet-cta/20">
+					<label for="full-name" data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal"><?php echo $compact ? 'Tên' : 'Họ và tên (*)'; ?></label>
+					<input id="full-name" name="full_name" type="text" required maxlength="120" placeholder="<?php echo $compact ? 'Nhập tên của bạn' : 'Nguyễn Minh Anh'; ?>" class="h-11 w-full rounded-sm border border-border-strong bg-surface-card px-4 font-body text-body-md text-pine-charcoal placeholder:text-slate-green/60 focus:border-violet-cta focus:outline-none focus:ring-2 focus:ring-violet-cta/20">
 				</div>
 
 				<div class="flex flex-col gap-1.5">
-					<label for="work-email" data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal">Email doanh nghiệp (*)</label>
-					<input id="work-email" name="work_email" type="email" required maxlength="160" placeholder="minhanh@congty.vn" class="h-11 w-full rounded-sm border border-border-strong bg-surface-card px-4 font-body text-body-md text-pine-charcoal placeholder:text-slate-green/60 focus:border-violet-cta focus:outline-none focus:ring-2 focus:ring-violet-cta/20">
+					<label for="work-email" data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal"><?php echo $compact ? 'Email' : 'Email doanh nghiệp (*)'; ?></label>
+					<input id="work-email" name="work_email" type="email" required maxlength="160" placeholder="<?php echo $compact ? 'Nhập email của bạn' : 'minhanh@congty.vn'; ?>" class="h-11 w-full rounded-sm border border-border-strong bg-surface-card px-4 font-body text-body-md text-pine-charcoal placeholder:text-slate-green/60 focus:border-violet-cta focus:outline-none focus:ring-2 focus:ring-violet-cta/20">
 				</div>
+				<?php if ( ! $compact ) : ?>
 			</div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-5 esg-contact-fields">
+				<?php endif; ?>
 				<div class="flex flex-col gap-1.5">
-					<label for="phone" data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal">Số điện thoại (*)</label>
-					<input id="phone" name="phone" type="tel" required maxlength="20" pattern="[0-9+\-\.\s\(\)]{8,20}" placeholder="0901 234 567" class="h-11 w-full rounded-sm border border-border-strong bg-surface-card px-4 font-body text-body-md text-pine-charcoal placeholder:text-slate-green/60 focus:border-violet-cta focus:outline-none focus:ring-2 focus:ring-violet-cta/20">
+					<label for="phone" data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal"><?php echo $compact ? 'Điện thoại' : 'Số điện thoại (*)'; ?></label>
+					<input id="phone" name="phone" type="tel" required maxlength="20" pattern="[0-9+\-\.\s\(\)]{8,20}" placeholder="<?php echo $compact ? 'Nhập số điện thoại' : '0901 234 567'; ?>" class="h-11 w-full rounded-sm border border-border-strong bg-surface-card px-4 font-body text-body-md text-pine-charcoal placeholder:text-slate-green/60 focus:border-violet-cta focus:outline-none focus:ring-2 focus:ring-violet-cta/20">
 				</div>
 
+				<?php if ( ! $compact ) : ?>
 				<div class="flex flex-col gap-1.5">
 					<label for="company-size" data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal">Quy mô nhân sự</label>
 					<select id="company-size" name="company_size" class="h-11 w-full rounded-sm border border-border-strong bg-surface-card px-4 font-body text-body-md text-pine-charcoal focus:border-violet-cta focus:outline-none focus:ring-2 focus:ring-violet-cta/20">
@@ -2031,8 +2033,10 @@ JS;
 						<option value="over-200">Trên 200 nhân sự (Doanh nghiệp lớn)</option>
 					</select>
 				</div>
+				<?php endif; ?>
 			</div>
 
+			<?php if ( ! $compact ) : ?>
 			<div class="flex flex-col gap-1.5">
 				<label for="company-name" data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal">Tên công ty / Tổ chức</label>
 				<input id="company-name" name="company_name" type="text" maxlength="160" placeholder="Công ty TNHH Sản xuất Xanh Việt Nam" class="h-11 w-full rounded-sm border border-border-strong bg-surface-card px-4 font-body text-body-md text-pine-charcoal placeholder:text-slate-green/60 focus:border-violet-cta focus:outline-none focus:ring-2 focus:ring-violet-cta/20">
@@ -2059,15 +2063,20 @@ JS;
 					</label>
 				</div>
 			</fieldset>
+			<?php endif; ?>
 
 			<div class="flex flex-col gap-1.5">
-				<label for="notes" data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal">Ghi chú thêm</label>
-				<textarea id="notes" name="notes" rows="3" maxlength="2000" placeholder="Chia sẻ ngắn gọn mục tiêu hoặc thời điểm dự kiến triển khai..." class="w-full rounded-sm border border-border-strong bg-surface-card px-4 py-3 font-body text-body-md text-pine-charcoal placeholder:text-slate-green/60 focus:border-violet-cta focus:outline-none focus:ring-2 focus:ring-violet-cta/20"></textarea>
+				<label for="notes" data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal"><?php echo $compact ? 'Tin nhắn của bạn' : 'Ghi chú thêm'; ?></label>
+				<textarea id="notes" name="notes" rows="<?php echo $compact ? '5' : '3'; ?>" maxlength="2000" placeholder="<?php echo $compact ? 'Nhập tin nhắn của bạn' : 'Chia sẻ ngắn gọn mục tiêu hoặc thời điểm dự kiến triển khai...'; ?>" class="w-full rounded-sm border border-border-strong bg-surface-card px-4 py-3 font-body text-body-md text-pine-charcoal placeholder:text-slate-green/60 focus:border-violet-cta focus:outline-none focus:ring-2 focus:ring-violet-cta/20"></textarea>
 			</div>
 
 			<button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-start to-violet-end px-7 py-3.5 text-on-violet-cta shadow-md transition-transform duration-state-change hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-cta focus-visible:ring-offset-2">
-				<span data-design-text-token="label-lg" class="font-label text-label-lg text-on-violet-cta">Gửi yêu cầu tư vấn</span>
-				<span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+				<span data-design-text-token="label-lg" class="font-label text-label-lg text-on-violet-cta"><?php echo $compact ? 'Gửi tin nhắn' : 'Gửi yêu cầu tư vấn'; ?></span>
+				<?php if ( $compact ) : ?>
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+				<?php else : ?>
+					<span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+				<?php endif; ?>
 			</button>
 		</form>
 		<?php
@@ -2400,7 +2409,6 @@ JS;
 							<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Trang Chủ</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'gioi-thieu' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Về Chúng Tôi</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'bang-gia' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Chúng Tôi Cung Cấp</a></li>
-							<li><a href="<?php echo esc_url( esg_content_url( 'e-learning' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">E-Learning</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'nguoi-huong-dan' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Người Hướng Dẫn</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'lien-he' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Liên Hệ</a></li>
 						</ul>
@@ -2411,10 +2419,8 @@ JS;
 						<ul class="list-none m-0 p-0 flex flex-col gap-2 font-body text-body-sm text-forest-muted-text">
 							<li><a href="<?php echo esc_url( esg_content_url( 'blog-kien-thuc' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Blog kiến thức</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'toolkit' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Toolkit thực hành</a></li>
-							<li><a href="<?php echo esc_url( esg_content_url( 'media' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Media &amp; Sự kiện</a></li>
 							<li><a href="<?php echo esc_url( esg_content_url( 'huong-dan-su-dung' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Hướng dẫn sử dụng</a></li>
-							<li><a href="<?php echo esc_url( esg_content_url( 'tai-khoan' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Tài Khoản</a></li>
-							<li><a href="<?php echo esc_url( esg_content_url( 'gio-hang' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Giỏ hàng</a></li>
+							<li><a href="<?php echo esc_url( esg_content_url( 'tai-khoan' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Tài khoản</a>/<a href="<?php echo esc_url( esg_content_url( 'gio-hang' ) ); ?>" class="esg-footer-link text-forest-muted-text hover:text-on-forest-primary">Giỏ hàng</a></li>
 						</ul>
 					</div>
 

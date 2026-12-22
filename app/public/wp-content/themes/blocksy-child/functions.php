@@ -110,6 +110,16 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 		);
 	}
 
+	$home_sections_path = $child_dir . '/assets/css/esg-home-sections.css';
+	if ( is_front_page() && file_exists( $home_sections_path ) ) {
+		wp_enqueue_style(
+			'esg-home-sections',
+			$child_uri . '/assets/css/esg-home-sections.css',
+			file_exists( $footer_layout_path ) ? [ 'esg-footer-layout' ] : [ 'esg-desktop-layout' ],
+			(string) filemtime( $home_sections_path )
+		);
+	}
+
 	// JS tuong tac A11y (modal Escape/focus-trap/return, keyboard tabs) nap voi strategy defer.
 	$ui_js_path = $child_dir . '/assets/js/esg-ui.js';
 	if ( file_exists( $ui_js_path ) ) {
@@ -213,3 +223,55 @@ add_filter( 'the_content', static function ( string $content ): string {
 
 	return $content;
 }, 40 );
+
+/* Update the events and contact sections on the homepage. */
+add_filter( 'the_content', static function ( string $content ): string {
+	if ( ! is_front_page() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+
+	$events = preg_replace(
+		'~(<div\b[^>]*\bdata-esg-panel="qa-enterprise"[^>]*>).*?(</div>\s*)(?=(?:<!--.*?-->\s*)?<div\b[^>]*\bdata-esg-panel="qa-individual")~is',
+		'$1<p class="esg-events-coming-soon">Sắp ra mắt</p>$2',
+		$content,
+		1
+	);
+	$content = $events ?? $content;
+	$events = preg_replace_callback(
+		'~(<section\b[^>]*\bid="monthly-qa"[^>]*>)(.*?)(</section>)~is',
+		static function ( array $section ): string {
+			$host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+			$body = preg_replace_callback(
+				'~\bsrc="(https?://[^"]+)"~i',
+				static function ( array $image ) use ( $host ): string {
+					if ( $host !== wp_parse_url( $image[1], PHP_URL_HOST ) ) {
+						return $image[0];
+					}
+					return 'src="' . esc_url( wp_make_link_relative( $image[1] ) ) . '"';
+				},
+				$section[2]
+			);
+			return $section[1] . ( $body ?? $section[2] ) . $section[3];
+		},
+		$content,
+		1
+	);
+	$content = $events ?? $content;
+
+	$template = locate_template( 'template-parts/home-contact.php' );
+	if ( $template ) {
+		$contact = preg_replace_callback(
+			'~<section\b[^>]*\bid=["\']contact["\'][^>]*>.*?</section>~is',
+			static function () use ( $template ): string {
+				ob_start();
+				include $template;
+				return (string) ob_get_clean();
+			},
+			$content,
+			1
+		);
+		$content = $contact ?? $content;
+	}
+
+	return $content;
+}, 50 );

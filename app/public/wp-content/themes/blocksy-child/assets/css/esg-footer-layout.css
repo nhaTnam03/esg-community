@@ -1,4 +1,36 @@
 /* Responsive site footer with readable type and wide desktop spacing. */
+.esg-site-footer.stitch-wp-wrap {
+	width: 100% !important;
+	max-width: none !important;
+}
+
+.esg-site-footer > div:first-child {
+	overflow: hidden;
+	line-height: 0;
+}
+
+.esg-site-footer > div:first-child svg {
+	display: block;
+	width: 100%;
+	height: clamp(24px, 3vw, 48px);
+}
+
+.esg-site-footer > .bg-forest-primary {
+	background: #4c1d95;
+	color: #fff;
+}
+
+/* Match the two backgrounds at the bottom of the sign-in layout. */
+body:has(.esg-auth-shell) .esg-site-footer > div:first-child {
+	background: #fff;
+}
+
+@media (min-width: 1024px) {
+	body:has(.esg-auth-shell) .esg-site-footer > div:first-child {
+		background: linear-gradient(to right, #4c1d95 0 50%, #fff 50% 100%);
+	}
+}
+
 .esg-site-footer .esg-footer-wrap {
 	width: 100%;
 	max-width: 2200px;
@@ -19,6 +51,18 @@
 	gap: 16px;
 }
 
+.esg-site-footer .esg-footer-grid > div:not(.esg-footer-brand),
+.esg-site-footer .esg-footer-grid ul {
+	display: flex;
+	flex-direction: column;
+}
+
+.esg-site-footer .esg-footer-grid ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
 .esg-site-footer .esg-footer-brand-logo {
 	width: fit-content;
 	align-self: start;
@@ -32,6 +76,7 @@
 }
 
 .esg-site-footer .esg-footer-grid h3 {
+	margin: 0;
 	font-size: clamp(18px, 1.15vw, 22px);
 	line-height: 1.35;
 	text-transform: uppercase;
@@ -78,6 +123,9 @@
 }
 
 .esg-site-footer .esg-footer-socials > div {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 	margin-top: 0;
 	gap: clamp(10px, 0.8vw, 16px);
 }
@@ -99,6 +147,14 @@
 .esg-site-footer .esg-footer-legal {
 	margin-top: clamp(40px, 4.2vw, 80px);
 	padding-top: clamp(24px, 2.5vw, 48px);
+	border-top: 1px solid rgba(255, 255, 255, .24);
+	color: #fff;
+}
+
+.esg-site-footer .esg-footer-legal > div {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
 }
 
 .esg-site-footer .esg-footer-legal-title {
@@ -169,6 +225,11 @@
 }
 
 @media (min-width: 1200px) {
+	.esg-site-footer .esg-footer-legal > div {
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+	}
+
 	.esg-site-footer .esg-footer-grid {
 		grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.975fr) minmax(0, 0.975fr) minmax(0, 1.35fr);
 		column-gap: clamp(30px, 2.5vw, 48px);
