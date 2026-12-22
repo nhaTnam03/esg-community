@@ -79,6 +79,12 @@ final class ESG_Community_Core {
 		add_filter( 'blocksy:footer:copyright:default-value', [ self::class, 'filter_footer_copyright' ] );
 		add_action( 'blocksy:footer:before', [ self::class, 'render_doc_footer_showcase' ] );
 		add_action( 'wp_footer', [ self::class, 'render_floating_contact_dock' ], 25 );
+
+		// Disable public comment forms across posts/pages.
+		add_filter( 'comments_open', '__return_false', 20 );
+		add_filter( 'pings_open', '__return_false', 20 );
+		add_filter( 'comments_array', '__return_empty_array', 20 );
+		add_filter( 'theme_mod_single_blog_post_has_comments', static fn(): string => 'no', 20 );
 	}
 
 	/**
@@ -1109,6 +1115,7 @@ footer.ct-footer [data-id="copyright"]{color:#E9D5FF!important}
 .esg-dock-btn--fb{background-color:#1877F2!important}
 @media print{.esg-floating-dock{display:none!important}}
 body.esg-drawer-open .esg-floating-dock{display:none!important}
+.esg-article-after{width:100%;max-width:1200px;margin:0 auto;padding:0 24px 56px;box-sizing:border-box}
 .esg-related-posts{margin-top:40px;padding-top:28px;border-top:1px solid #E9E3F5}
 .esg-related-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px}
 .esg-related-kicker{margin:0;font-family:"Be Vietnam Pro",sans-serif;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6D28D9}
@@ -2045,21 +2052,21 @@ JS;
 			<fieldset class="flex flex-col gap-2.5">
 				<legend data-design-text-token="label-md" class="font-label text-label-md text-pine-charcoal mb-1">Nhu cầu quan tâm</legend>
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-					<label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-sm border border-border-subtle bg-mint-canvas px-3.5 py-2.5 transition-colors hover:border-forest-primary">
-						<input type="checkbox" name="needs[]" value="training" class="h-4 w-4 rounded border-border-strong text-violet-cta focus:ring-violet-cta">
-						<span data-design-text-token="body-sm" class="font-body text-body-sm text-pine-charcoal">Đào tạo nội bộ ESG</span>
+					<label class="flex min-h-[44px] min-w-0 cursor-pointer items-center gap-3 rounded-sm border border-border-subtle bg-mint-canvas px-4 py-2.5 transition-colors hover:border-forest-primary">
+						<input type="checkbox" name="needs[]" value="training" class="h-4 w-4 shrink-0 rounded border-border-strong text-violet-cta focus:ring-violet-cta">
+						<span data-design-text-token="body-sm" class="min-w-0 font-body text-body-sm leading-snug text-pine-charcoal">Đào tạo nội bộ ESG</span>
 					</label>
-					<label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-sm border border-border-subtle bg-mint-canvas px-3.5 py-2.5 transition-colors hover:border-forest-primary">
-						<input type="checkbox" name="needs[]" value="sustainability-report" class="h-4 w-4 rounded border-border-strong text-violet-cta focus:ring-violet-cta">
-						<span data-design-text-token="body-sm" class="font-body text-body-sm text-pine-charcoal">Lập báo cáo phát triển bền vững</span>
+					<label class="flex min-h-[44px] min-w-0 cursor-pointer items-center gap-3 rounded-sm border border-border-subtle bg-mint-canvas px-4 py-2.5 transition-colors hover:border-forest-primary">
+						<input type="checkbox" name="needs[]" value="sustainability-report" class="h-4 w-4 shrink-0 rounded border-border-strong text-violet-cta focus:ring-violet-cta">
+						<span data-design-text-token="body-sm" class="min-w-0 font-body text-body-sm leading-snug text-pine-charcoal">Lập báo cáo phát triển bền vững</span>
 					</label>
-					<label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-sm border border-border-subtle bg-mint-canvas px-3.5 py-2.5 transition-colors hover:border-forest-primary">
-						<input type="checkbox" name="needs[]" value="emissions-reduction" class="h-4 w-4 rounded border-border-strong text-violet-cta focus:ring-violet-cta">
-						<span data-design-text-token="body-sm" class="font-body text-body-sm text-pine-charcoal">Đo lường &amp; giảm phát thải doanh nghiệp</span>
+					<label class="flex min-h-[44px] min-w-0 cursor-pointer items-center gap-3 rounded-sm border border-border-subtle bg-mint-canvas px-4 py-2.5 transition-colors hover:border-forest-primary">
+						<input type="checkbox" name="needs[]" value="emissions-reduction" class="h-4 w-4 shrink-0 rounded border-border-strong text-violet-cta focus:ring-violet-cta">
+						<span data-design-text-token="body-sm" class="min-w-0 font-body text-body-sm leading-snug text-pine-charcoal">Đo lường &amp; giảm phát thải doanh nghiệp</span>
 					</label>
-					<label class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-sm border border-border-subtle bg-mint-canvas px-3.5 py-2.5 transition-colors hover:border-forest-primary">
-						<input type="checkbox" name="needs[]" value="bulk-pack-b" class="h-4 w-4 rounded border-border-strong text-violet-cta focus:ring-violet-cta">
-						<span data-design-text-token="body-sm" class="font-body text-body-sm text-pine-charcoal">Mua Gói B cho nhiều tài khoản</span>
+					<label class="flex min-h-[44px] min-w-0 cursor-pointer items-center gap-3 rounded-sm border border-border-subtle bg-mint-canvas px-4 py-2.5 transition-colors hover:border-forest-primary">
+						<input type="checkbox" name="needs[]" value="bulk-pack-b" class="h-4 w-4 shrink-0 rounded border-border-strong text-violet-cta focus:ring-violet-cta">
+						<span data-design-text-token="body-sm" class="min-w-0 font-body text-body-sm leading-snug text-pine-charcoal">Mua Gói B cho nhiều tài khoản</span>
 					</label>
 				</div>
 			</fieldset>
@@ -2309,6 +2316,20 @@ JS;
 			$related_args['category__in'] = $cat_ids;
 		}
 		$related_posts = get_posts( $related_args );
+		if ( count( $related_posts ) < 3 && ! empty( $cat_ids ) ) {
+			$exclude   = array_merge( $current_id ? [ $current_id ] : [], wp_list_pluck( $related_posts, 'ID' ) );
+			$backfill  = get_posts( [
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => 3 - count( $related_posts ),
+				'post__not_in'        => $exclude,
+				'orderby'             => 'date',
+				'order'               => 'DESC',
+				'no_found_rows'       => true,
+				'ignore_sticky_posts' => true,
+			] );
+			$related_posts = array_merge( $related_posts, $backfill );
+		}
 
 		$related_html = '';
 		if ( ! empty( $related_posts ) ) {
@@ -2358,7 +2379,7 @@ JS;
 			. '</div>'
 			. '</aside>';
 
-		return $hero_fig . '<div class="esg-article-prose">' . $content . '</div><div class="stitch-wp-wrap">' . $related_html . $cta . '</div>';
+		return $hero_fig . '<div class="esg-article-prose">' . $content . '</div><div class="stitch-wp-wrap esg-article-after">' . $related_html . $cta . '</div>';
 	}
 
 	/**
