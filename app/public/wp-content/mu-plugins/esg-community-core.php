@@ -10,6 +10,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Block XML-RPC completely (including system.listMethods / system.multicall) on LiteSpeed/Apache/Nginx.
+if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
+	status_header( 403 );
+	header( 'Content-Type: text/plain; charset=UTF-8' );
+	exit( 'XML-RPC disabled.' );
+}
+
 final class ESG_Community_Core {
 	private const INQUIRY_CPT        = 'esg_inquiry';
 	private const INQUIRY_NONCE_ACT  = 'esg_inquiry_submit';
@@ -303,7 +310,7 @@ final class ESG_Community_Core {
 							</div>
 						</div>
 						<div class="esg-hdr-item">
-							<a href="<?php echo esc_url( $mentors_url ); ?>" class="esg-hdr-link<?php echo $is_mentors ? ' is-active' : ''; ?>">Cố Vấn</a>
+							<a href="<?php echo esc_url( $mentors_url ); ?>" class="esg-hdr-link<?php echo $is_mentors ? ' is-active' : ''; ?>">Người Hướng Dẫn</a>
 						</div>
 						<div class="esg-hdr-item">
 							<a href="<?php echo esc_url( $contact_url ); ?>" class="esg-hdr-link<?php echo $is_contact ? ' is-active' : ''; ?>">Liên Hệ</a>
@@ -599,7 +606,7 @@ final class ESG_Community_Core {
 	}
 
 	/**
-	 * Render math CAPTCHA field HTML for native WP/WooCommerce forms or DOC violet portal forms.
+	 * Render math CAPTCHA field HTML for native WP/WooCommerce forms or violet portal forms.
 	 */
 	public static function render_math_captcha_field( string $context = 'login', string $variant = 'wp' ): void {
 		$challenge = self::create_math_captcha( $context );

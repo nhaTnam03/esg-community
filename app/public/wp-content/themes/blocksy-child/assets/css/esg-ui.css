@@ -559,6 +559,26 @@ body.woocommerce-account .esg-floating-dock {
 	display: none !important;
 }
 
+/* Compact floating dock on medium screens; hide on mobile to avoid covering controls (Zalo/FB stay in footer). */
+@media (max-width: 1120px) {
+	.esg-floating-dock {
+		left: 8px;
+		bottom: 12px;
+		gap: 6px;
+		opacity: 0.92;
+	}
+	.esg-dock-btn {
+		width: 44px;
+		height: 44px;
+	}
+}
+
+@media (max-width: 640px) {
+	.esg-floating-dock {
+		display: none !important;
+	}
+}
+
 @media print {
 	.esg-floating-dock {
 		display: none !important;

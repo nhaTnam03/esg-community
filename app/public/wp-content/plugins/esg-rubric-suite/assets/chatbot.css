@@ -33,5 +33,8 @@
 .esg-ai-form input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid #d4c5f0; border-radius: 10px; font-size: 14px; color: #14241e; }
 .esg-ai-send { min-width: 58px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #059669; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
 .esg-ai-send[disabled] { opacity: .6; cursor: wait; }
-@media (max-width: 480px) { .esg-ai-root { right: 12px; bottom: 14px; } .esg-ai-panel { left: 12px; right: 12px; bottom: 70px; width: auto; max-width: none; } .esg-ai-toggle-label { display: none; } .esg-ai-toggle { padding: 10px; } .esg-ai-chip, .esg-ai-link { min-height: 40px; } }
+/* Avoid overlapping "Cập nhật giỏ hàng" on WooCommerce cart page */
+body.woocommerce-cart .esg-ai-root { bottom: 84px; }
+body.woocommerce-cart .esg-ai-panel { bottom: 140px; }
+@media (max-width: 480px) { .esg-ai-root { right: 12px; bottom: 14px; } .esg-ai-panel { left: 12px; right: 12px; bottom: 70px; width: auto; max-width: none; } body.woocommerce-cart .esg-ai-root { bottom: 78px; } body.woocommerce-cart .esg-ai-panel { bottom: 134px; } .esg-ai-toggle-label { display: none; } .esg-ai-toggle { padding: 10px; } .esg-ai-chip, .esg-ai-link { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .esg-ai-root * { transition: none !important; animation: none !important; } }

@@ -447,7 +447,7 @@ JS;
 			<div class="esg-mhub">
 				<div class="esg-mhub-hero">
 					<span class="esg-mentor-eyebrow">Đội ngũ Cố vấn</span>
-					<h1 class="esg-mhub-h1">Gặp những người có thể đồng hành cùng bạn</h1>
+					<h2 class="esg-mhub-h1">Gặp những người có thể đồng hành cùng bạn</h2>
 					<p class="esg-mentor-sub">Mỗi cố vấn đảm nhận một mảng thực hành chuyên sâu từ Chiến lược ESG, Net Zero, Tài chính xanh đến Định hướng nghề nghiệp. Chọn nhóm phù hợp để đặt lịch trao đổi.</p>
 					<div class="esg-mhub-toggle" role="group" aria-label="Chọn nhóm cố vấn">
 						<button type="button" class="esg-mhub-tab" data-mhub-tab="individual" aria-pressed="true">Cá nhân</button>

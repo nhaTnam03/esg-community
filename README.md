@@ -118,7 +118,7 @@ Nói ngắn gọn:
 
 - ✅ Website live hoạt động bình thường, tự chuyển từ HTTP sang HTTPS.
 - ✅ Có 22 bài viết, 14 sản phẩm, 2 mã giảm giá và 2 phương thức thanh toán mô phỏng.
-- ✅ Đã kết nối Google Analytics 4 (`G-K8CCKPQQZ7`) và xác minh Google Search Console thành công; Google đã đọc sitemap gồm **64 URL**.
+- ✅ Đã kết nối Google Analytics 4 (`G-K8CCKPQQZ7`) và xác minh Google Search Console thành công; Google đã đọc sitemap gồm **62 URL**.
 - ⏳ Một số URL đã được gửi yêu cầu lập chỉ mục; Google cần thêm 1–3 ngày để hiển thị đầy đủ trên kết quả tìm kiếm.
 - ✅ PageSpeed mobile: **80/100** (Accessibility 97, Best Practices 100, SEO 92).
 - ✅ WordPress, giao diện và plugin đã cập nhật mới nhất, không còn bản chờ cập nhật.

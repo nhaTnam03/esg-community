@@ -93,6 +93,13 @@ final class ESG_SEO_Analytics {
 			$desc    = wp_trim_words( $raw, 28, '...' ) ?: $fallback;
 			$img     = (string) get_the_post_thumbnail_url( $post, 'large' );
 			$og_type = is_singular( 'post' ) ? 'article' : 'website';
+		} elseif ( function_exists( 'is_shop' ) && is_shop() && ( $shop_id = (int) wc_get_page_id( 'shop' ) ) > 0 ) {
+			$url = (string) ( get_permalink( $shop_id ) ?: $url );
+		} elseif ( is_home() && ! is_front_page() && ( $posts_id = (int) get_option( 'page_for_posts' ) ) > 0 ) {
+			$url = (string) ( get_permalink( $posts_id ) ?: $url );
+		} elseif ( is_post_type_archive() ) {
+			$link = get_post_type_archive_link( (string) get_query_var( 'post_type' ) );
+			$url  = is_string( $link ) ? $link : $url;
 		} elseif ( ( is_category() || is_tag() || is_tax() ) && ( $term = get_queried_object() ) instanceof WP_Term ) {
 			$link = get_term_link( $term );
 			$url  = is_string( $link ) ? $link : $url;

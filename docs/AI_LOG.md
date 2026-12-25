@@ -76,7 +76,7 @@
 - **Giao cho AI:** rà soát Rubric, tự đăng nhập website live và làm nốt các mục còn thiếu.
 - **AI làm sai:** bảng tự kiểm tra chỉ nhìn cấu hình nội bộ nên báo đạt, trong khi website thật chưa có Google Analytics/Search Console, còn 3 bản cập nhật, thư mục backup trống và MCP chưa có token.
 - **Cách kiểm tra:** xem mã HTML thật, đăng nhập quản trị, đo PageSpeed, tạo backup và khôi phục thử.
-- **Cách sửa:** gắn GA4 `G-K8CCKPQQZ7`, xác minh Search Console, gửi sitemap 64 URL, cập nhật plugin/giao diện, tạo backup đầy đủ và khôi phục thử 157 câu lệnh SQL trên live; đo PageSpeed mobile được 80/100. Ghi nhận trung thực: Google cần thêm thời gian index, MCP/API key AI chưa cấu hình và lịch sử Git hiện chỉ có 1 tác giả.
+- **Cách sửa:** gắn GA4 `G-K8CCKPQQZ7`, xác minh Search Console, gửi sitemap 62 URL, cập nhật plugin/giao diện, tạo backup đầy đủ và khôi phục thử 157 câu lệnh SQL trên live; đo PageSpeed mobile được 80/100. Ghi nhận trung thực: Google cần thêm thời gian index, MCP/API key AI chưa cấu hình và lịch sử Git hiện chỉ có 1 tác giả.
 
 ---
 

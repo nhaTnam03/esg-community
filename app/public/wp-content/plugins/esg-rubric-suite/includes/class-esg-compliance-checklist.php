@@ -138,8 +138,9 @@ final class ESG_Compliance_Checklist {
 		$checks[]  = [ 'B7 / DB', 'Vệ sinh bảng rác wp_esg_coin_*', $orphans ? 'warn' : 'pass', $orphans ? 'Còn bảng rác esg_coin_wallets / esg_coin_ledger' : 'Không còn bảng rác' ];
 		$mcp_ready = class_exists( 'ESG_MCP_Server' );
 		$mcp_tools = $mcp_ready ? count( ESG_MCP_Server::get_tools_schema() ) : 0;
-		$backend   = strtoupper( (string) ( ESG_Rubric_Suite::get_settings()['ai_backend'] ?? 'faq' ) );
-		$checks[]  = [ 'Bonus', 'WordPress MCP Server & Trợ lý AI Chatbot', $mcp_ready ? 'pass' : 'fail', sprintf( 'MCP /wp-json/esg-ai/v1/mcp (%d tools) | AI: %s', $mcp_tools, $backend ) ];
+		$backend   = strtolower( (string) ( ESG_Rubric_Suite::get_settings()['ai_backend'] ?? 'faq' ) );
+		$ai_ready  = $mcp_ready && 'faq' !== $backend;
+		$checks[]  = [ 'Bonus', 'WordPress MCP Server & Trợ lý AI Chatbot', $ai_ready ? 'pass' : ( $mcp_ready ? 'warn' : 'fail' ), sprintf( 'MCP /wp-json/esg-ai/v1/mcp (%d tools) | AI: %s%s', $mcp_tools, strtoupper( $backend ), 'faq' === $backend ? ' (chưa bật LLM API)' : '' ) ];
 
 		return $checks;
 	}

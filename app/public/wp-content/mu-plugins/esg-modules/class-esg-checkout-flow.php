@@ -338,7 +338,7 @@ JS;
 		ob_start();
 		?>
 		<div class="esg-reg-head">
-			<h1 class="esg-reg-h1"><?php echo $s2_done ? 'Hoàn tất đăng ký' : 'Đăng ký'; ?></h1>
+			<h2 class="esg-reg-h1"><?php echo $s2_done ? 'Hoàn tất đăng ký' : 'Đăng ký'; ?></h2>
 			<?php if ( '' !== $user_label ) : ?>
 				<p class="esg-reg-sub">Đăng ký tài khoản: <strong><?php echo esc_html( $user_label ); ?></strong></p>
 			<?php else : ?>
