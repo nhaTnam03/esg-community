@@ -17,12 +17,19 @@ final class ESG_AI_Chatbot {
 	private const RATE_LIMIT_MAX = 15;
 	private const RATE_WINDOW    = 5 * MINUTE_IN_SECONDS;
 	private const MAX_PROMPT_LEN = 500;
+	private const GEMINI_MODEL    = 'gemini-3.5-flash-lite';
+	private const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/';
+	private const GEMINI_TIMEOUT = 20;
+
+	/** Lỗi gần nhất khi gọi LLM (lưu tạm để hiển thị trong trang quản trị). */
+	private static ?string $last_error = null;
 
 	/** Đăng ký REST API, nạp CSS/JS (defer + filemtime) và chèn widget ở wp_footer. */
 	public static function init(): void {
 		add_action( 'rest_api_init', [ self::class, 'register_rest_routes' ] );
 		add_action( 'wp_enqueue_scripts', [ self::class, 'enqueue_assets' ] );
 		add_action( 'wp_footer', [ self::class, 'render_widget' ], 30 );
+		add_action( 'admin_post_esg_test_gemini', [ self::class, 'handle_test_gemini' ] );
 	}
 
 	/** Ẩn widget trên trang quản trị, Thanh toán và Đăng nhập/Đăng ký/Tài khoản để không che nút thao tác. */
@@ -88,13 +95,28 @@ final class ESG_AI_Chatbot {
 
 	/** Gọi Gemini / Claude / Ollama ở phía PHP server với dữ liệu MCP; trả null nếu thiếu key hoặc lỗi API. */
 	private static function call_llm_backend( string $backend, array $opts, string $system, string $user_content ): ?string {
-		if ( 'gemini' === $backend && '' !== ( $key = self::resolve_secret( 'ESG_GEMINI_API_KEY', 'gemini_api_key' ) ) ) {
-			$data = self::post_json( 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', [ 'x-goog-api-key' => $key ], [
+		if ( 'gemini' === $backend ) {
+			$key = self::resolve_secret( 'ESG_GEMINI_API_KEY', 'gemini_api_key' );
+			if ( '' === $key ) {
+				self::remember_gemini_error( 'Chưa cấu hình Google Gemini API Key.' );
+				return null;
+			}
+			$data = self::post_json( self::GEMINI_ENDPOINT . self::GEMINI_MODEL . ':generateContent', [ 'x-goog-api-key' => $key ], [
 				'system_instruction' => [ 'parts' => [ [ 'text' => $system ] ] ],
 				'contents'           => [ [ 'role' => 'user', 'parts' => [ [ 'text' => $user_content ] ] ] ],
-				'generationConfig'   => [ 'temperature' => 0.3, 'maxOutputTokens' => 512 ],
-			] );
-			return $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
+				'generationConfig'   => [ 'temperature' => 0.3, 'maxOutputTokens' => 1024 ],
+			], self::GEMINI_TIMEOUT );
+			if ( ! is_array( $data ) ) {
+				self::remember_gemini_error( self::$last_error ?: 'Không gọi được Gemini API.' );
+				return null;
+			}
+			$text = self::extract_gemini_text( $data );
+			if ( null === $text ) {
+				self::remember_gemini_error( self::$last_error ?: 'Gemini không trả lời.' );
+				return null;
+			}
+			delete_transient( 'esg_gemini_last_error' );
+			return $text;
 		}
 		if ( 'claude' === $backend && '' !== ( $key = self::resolve_secret( 'ESG_CLAUDE_API_KEY', 'claude_api_key' ) ) ) {
 			$data = self::post_json( 'https://api.anthropic.com/v1/messages', [ 'x-api-key' => $key, 'anthropic-version' => '2023-06-01' ], [
@@ -125,14 +147,104 @@ final class ESG_AI_Chatbot {
 		return null;
 	}
 
-	/** Helper gửi HTTP POST JSON và giải mã kết quả từ WordPress HTTP API. */
-	private static function post_json( string $url, array $headers, array $payload, int $timeout = 15 ): ?array {
-		$res = wp_remote_post( $url, [ 'timeout' => $timeout, 'headers' => array_merge( [ 'Content-Type' => 'application/json' ], $headers ), 'body' => wp_json_encode( $payload ) ] );
-		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
+	/** Tách phần trả lời văn bản từ response generateContent (bỏ qua thought part); ghi lỗi nếu không có. */
+	private static function extract_gemini_text( array $data ): ?string {
+		if ( isset( $data['error']['message'] ) ) {
+			self::$last_error = 'Gemini báo lỗi: ' . (string) $data['error']['message'];
 			return null;
 		}
-		$decoded = json_decode( (string) wp_remote_retrieve_body( $res ), true );
-		return is_array( $decoded ) ? $decoded : null;
+		$cand = $data['candidates'][0] ?? null;
+		if ( ! is_array( $cand ) ) {
+			$block = (string) ( $data['promptFeedback']['blockReason'] ?? '' );
+			self::$last_error = 'Gemini không trả về ứng viên' . ( '' !== $block ? ' (blockReason: ' . $block . ')' : '' ) . '.';
+			return null;
+		}
+		$texts = [];
+		$parts = $cand['content']['parts'] ?? null;
+		if ( is_array( $parts ) ) {
+			foreach ( $parts as $part ) {
+				if ( ! is_array( $part ) || ! isset( $part['text'] ) || ! empty( $part['thought'] ) ) {
+					continue;
+				}
+				$piece = trim( (string) $part['text'] );
+				if ( '' !== $piece ) {
+					$texts[] = $piece;
+				}
+			}
+		}
+		if ( empty( $texts ) ) {
+			$finish = (string) ( $cand['finishReason'] ?? '' );
+			self::$last_error = 'Gemini không có nội dung trả lời' . ( '' !== $finish ? ' (finishReason: ' . $finish . ')' : '' ) . '.';
+			return null;
+		}
+		return implode( "\n", $texts );
+	}
+
+	/** Lưu lỗi Gemini gần nhất vào transient để admin xem trong trang cài đặt. */
+	private static function remember_gemini_error( string $message ): void {
+		set_transient( 'esg_gemini_last_error', [ 'time' => time(), 'message' => $message ], HOUR_IN_SECONDS );
+	}
+
+	/** Gửi 1 yêu cầu thử tới Gemini bằng key đã lưu để kiểm tra kết nối từ máy chủ. */
+	public static function test_gemini_key(): array {
+		$key = self::resolve_secret( 'ESG_GEMINI_API_KEY', 'gemini_api_key' );
+		if ( '' === $key ) {
+			return [ 'ok' => false, 'message' => 'Chưa có Google Gemini API Key. Hãy dán key và lưu cấu hình trước.' ];
+		}
+		self::$last_error = null;
+		$data = self::post_json( self::GEMINI_ENDPOINT . self::GEMINI_MODEL . ':generateContent', [ 'x-goog-api-key' => $key ], [
+			'contents'         => [ [ 'role' => 'user', 'parts' => [ [ 'text' => 'Trả lời đúng một từ: OK' ] ] ] ],
+			'generationConfig' => [ 'temperature' => 0, 'maxOutputTokens' => 64 ],
+		], self::GEMINI_TIMEOUT );
+		if ( ! is_array( $data ) ) {
+			return [ 'ok' => false, 'message' => 'Gọi Gemini thất bại — ' . ( self::$last_error ?: 'không rõ lỗi.' ) ];
+		}
+		$text = self::extract_gemini_text( $data );
+		if ( null === $text ) {
+			return [ 'ok' => false, 'message' => 'Gemini phản hồi nhưng không có nội dung — ' . ( self::$last_error ?: 'không rõ lỗi.' ) ];
+		}
+		return [ 'ok' => true, 'message' => sprintf( 'Kết nối Gemini thành công (model %s). Phản hồi thử: %s', self::GEMINI_MODEL, mb_substr( (string) preg_replace( '/\s+/u', ' ', $text ), 0, 100 ) ) ];
+	}
+
+	/** Xử lý nút "Kiểm tra kết nối Gemini ngay" (admin-post, yêu cầu quyền + nonce). */
+	public static function handle_test_gemini(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'Không đủ quyền thực hiện thao tác.', 403 );
+		}
+		check_admin_referer( 'esg_test_gemini' );
+		$result = self::test_gemini_key();
+		if ( ! empty( $result['ok'] ) ) {
+			delete_transient( 'esg_gemini_last_error' );
+		}
+		set_transient( 'esg_gemini_test_result', $result, 5 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'options-general.php?page=esg-rubric-suite&esg_gemini_tested=1#ai-chatbot' ) );
+		exit;
+	}
+
+	/** Helper gửi HTTP POST JSON, lưu lại lỗi gần nhất để chẩn đoán trong admin. */
+	private static function post_json( string $url, array $headers, array $payload, int $timeout = 15 ): ?array {
+		self::$last_error = null;
+		$res = wp_remote_post( $url, [ 'timeout' => $timeout, 'headers' => array_merge( [ 'Content-Type' => 'application/json' ], $headers ), 'body' => wp_json_encode( $payload ) ] );
+		if ( is_wp_error( $res ) ) {
+			self::$last_error = 'Lỗi kết nối máy chủ: ' . $res->get_error_message();
+			return null;
+		}
+		$code    = (int) wp_remote_retrieve_response_code( $res );
+		$body    = (string) wp_remote_retrieve_body( $res );
+		$decoded = json_decode( $body, true );
+		if ( 200 !== $code ) {
+			$msg = is_array( $decoded ) ? (string) ( $decoded['error']['message'] ?? '' ) : '';
+			if ( '' === $msg ) {
+				$msg = trim( wp_strip_all_tags( $body ) );
+			}
+			self::$last_error = sprintf( 'HTTP %d%s', $code, '' !== $msg ? ': ' . mb_substr( $msg, 0, 300 ) : '' );
+			return null;
+		}
+		if ( ! is_array( $decoded ) ) {
+			self::$last_error = 'API trả về dữ liệu không phải JSON hợp lệ.';
+			return null;
+		}
+		return $decoded;
 	}
 
 	/** Giới hạn 15 yêu cầu / 5 phút theo IP bằng Transient. */
@@ -274,14 +386,28 @@ final class ESG_AI_Chatbot {
 		$mcp_url     = esc_url_raw( rest_url( self::REST_NS . '/mcp' ) );
 		$mcp_entry   = [ 'url' => $mcp_url ] + ( $has_mcp_tok ? [ 'headers' => [ 'Authorization' => 'Bearer <ESG_MCP_TOKEN>' ] ] : [] );
 		$mcp_json    = wp_json_encode( [ 'mcpServers' => [ 'esg-community' => $mcp_entry ] ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
+		$test_url    = add_query_arg( [ 'action' => 'esg_test_gemini', '_wpnonce' => wp_create_nonce( 'esg_test_gemini' ) ], admin_url( 'admin-post.php' ) );
 		?>
 		<h2 id="ai-chatbot">2. Cấu hình Trợ lý AI Chatbot &amp; WordPress MCP Server (Bonus +1đ)</h2>
 		<p class="description">API key xử lý phía PHP server (ưu tiên <code>wp-config.php</code>) và không xuất ra HTML/JS. Mọi chế độ đều lấy dữ liệu sống từ MCP Server.</p>
+		<p style="margin:8px 0 0;"><a class="button" href="<?php echo esc_url( $test_url ); ?>">Kiểm tra kết nối Gemini ngay</a> <span class="description">Gửi thử 1 câu tới Google bằng key đã lưu để xem lỗi cụ thể (nếu có).</span></p>
+		<?php
+		$test_res = get_transient( 'esg_gemini_test_result' );
+		if ( isset( $_GET['esg_gemini_tested'] ) && is_array( $test_res ) ) {
+			$test_ok = ! empty( $test_res['ok'] );
+			echo '<div class="notice ' . ( $test_ok ? 'notice-success' : 'notice-error' ) . '" style="margin:10px 0;padding:8px 12px;"><p style="margin:4px 0;"><strong>Kiểm tra Gemini:</strong> ' . esc_html( (string) ( $test_res['message'] ?? '' ) ) . '</p></div>';
+			delete_transient( 'esg_gemini_test_result' );
+		}
+		$last_err = get_transient( 'esg_gemini_last_error' );
+		if ( is_array( $last_err ) && ! empty( $last_err['message'] ) ) {
+			echo '<div class="notice notice-warning" style="margin:10px 0;padding:8px 12px;"><p style="margin:4px 0;"><strong>Lỗi Gemini gần nhất khi chatbot trả lời</strong> (' . esc_html( wp_date( 'H:i d/m/Y', (int) ( $last_err['time'] ?? time() ) ) ) . '): ' . esc_html( (string) $last_err['message'] ) . '</p></div>';
+		}
+		?>
 		<table class="form-table" role="presentation">
 			<tr><th scope="row"><label for="esg_ai_backend">Backend AI đang dùng</label></th>
 				<td><select id="esg_ai_backend" name="<?php echo esc_attr( ESG_RS_OPT_KEY ); ?>[ai_backend]">
 					<option value="faq" <?php selected( $opts['ai_backend'], 'faq' ); ?>>MCP + FAQ ESG nội bộ (Không cần API key)</option>
-					<option value="gemini" <?php selected( $opts['ai_backend'], 'gemini' ); ?>>Google Gemini (gemini-2.5-flash + MCP)</option>
+					<option value="gemini" <?php selected( $opts['ai_backend'], 'gemini' ); ?>>Google Gemini (<?php echo esc_html( self::GEMINI_MODEL ); ?> + MCP)</option>
 					<option value="claude" <?php selected( $opts['ai_backend'], 'claude' ); ?>>Anthropic Claude (claude-haiku-5-5 + MCP)</option>
 					<option value="ollama" <?php selected( $opts['ai_backend'], 'ollama' ); ?>>Local Ollama (Self-hosted + MCP)</option>
 				</select></td></tr>
