@@ -1,5 +1,5 @@
 /* Homepage statistics */
-body.home .stitch-wp-wrap :is(#stats, #monthly-qa) > div[class] {
+body.home .stitch-wp-wrap #stats > div[class] {
 	width: 100%;
 	max-width: 1920px;
 	margin-inline: auto;
@@ -67,102 +67,6 @@ body.home .stitch-wp-wrap :is(#stats, #monthly-qa) > div[class] {
 
 	#stats > div > div > :nth-child(odd) {
 		transform: translateY(clamp(18px, 2.5vw, 40px));
-	}
-}
-
-/* Enterprise events */
-#monthly-qa > div > div:first-child {
-	max-width: 1000px;
-	margin-inline: auto;
-	text-align: center;
-}
-
-#monthly-qa > div > div:first-child h2 {
-	margin: 0;
-}
-
-#monthly-qa > div > div:first-child > p {
-	margin: 14px 0 0;
-}
-
-#monthly-qa [role="tablist"] {
-	display: inline-flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 4px;
-	width: auto;
-	margin-top: clamp(22px, 3vw, 56px);
-	padding: 6px;
-	border: 1px solid #d9ccef;
-	border-radius: 28px;
-	background: #fff;
-}
-
-#monthly-qa [data-esg-tab] {
-	min-height: 44px;
-	padding: 9px clamp(12px, 1.5vw, 28px);
-	border: 0;
-	border-radius: 22px;
-	background: transparent;
-	color: #252d28;
-	font-weight: 600;
-	cursor: pointer;
-}
-
-#monthly-qa [data-esg-tab][aria-selected="true"] {
-	background: #7c3aed;
-	color: #fff;
-}
-
-#monthly-qa [data-esg-panel="qa-enterprise"] {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: clamp(140px, 12vw, 220px);
-	text-align: center;
-}
-
-#monthly-qa .esg-events-coming-soon {
-	margin: 0;
-	color: #6d28d9;
-	font-size: clamp(20px, 1.6vw, 30px);
-	font-weight: 700;
-}
-
-#monthly-qa [data-esg-panel="qa-individual"] {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: clamp(16px, 2vw, 36px);
-	margin-top: clamp(24px, 3vw, 56px);
-}
-
-#monthly-qa [data-esg-panel="qa-individual"] > article {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	gap: 16px;
-	overflow: hidden;
-	min-width: 0;
-	border: 1px solid #e6ddf4;
-	border-radius: 22px;
-	background: #fff;
-}
-
-#monthly-qa [data-esg-panel="qa-individual"] > article:not(.esg-card-lift),
-#monthly-qa [data-esg-panel="qa-individual"] > article > div:not(:has(> img)) {
-	padding: clamp(20px, 2vw, 38px);
-}
-
-#monthly-qa [data-esg-panel="qa-individual"] img {
-	display: block;
-	width: 100%;
-	height: clamp(140px, 12vw, 240px);
-	object-fit: cover;
-}
-
-@media (min-width: 768px) {
-	#monthly-qa [data-esg-panel="qa-individual"] {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 

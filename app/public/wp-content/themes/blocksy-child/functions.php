@@ -224,35 +224,15 @@ add_filter( 'the_content', static function ( string $content ): string {
 	return $content;
 }, 40 );
 
-/* Update the events and contact sections on the homepage. */
+/* Remove the upcoming events section and update the contact section on the homepage. */
 add_filter( 'the_content', static function ( string $content ): string {
 	if ( ! is_front_page() || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
 
 	$events = preg_replace(
-		'~(<div\b[^>]*\bdata-esg-panel="qa-enterprise"[^>]*>).*?(</div>\s*)(?=(?:<!--.*?-->\s*)?<div\b[^>]*\bdata-esg-panel="qa-individual")~is',
-		'$1<p class="esg-events-coming-soon">Sắp ra mắt</p>$2',
-		$content,
-		1
-	);
-	$content = $events ?? $content;
-	$events = preg_replace_callback(
-		'~(<section\b[^>]*\bid="monthly-qa"[^>]*>)(.*?)(</section>)~is',
-		static function ( array $section ): string {
-			$host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
-			$body = preg_replace_callback(
-				'~\bsrc="(https?://[^"]+)"~i',
-				static function ( array $image ) use ( $host ): string {
-					if ( $host !== wp_parse_url( $image[1], PHP_URL_HOST ) ) {
-						return $image[0];
-					}
-					return 'src="' . esc_url( wp_make_link_relative( $image[1] ) ) . '"';
-				},
-				$section[2]
-			);
-			return $section[1] . ( $body ?? $section[2] ) . $section[3];
-		},
+		'~(?:<!--[^>]*#monthly-qa[^>]*-->\s*)?<section\b[^>]*\bid=["\']monthly-qa["\'][^>]*>.*?</section>\s*~is',
+		'',
 		$content,
 		1
 	);

@@ -229,7 +229,6 @@ html {
 #why-sustainability,
 #stats,
 #testimonials,
-#monthly-qa,
 #contact {
 	padding-block: var(--esg-section-pad-mobile, 3.5rem);
 }
@@ -242,7 +241,6 @@ html {
 	#why-sustainability,
 	#stats,
 	#testimonials,
-	#monthly-qa,
 	#contact {
 		padding-block: var(--esg-section-pad-tablet, 5rem);
 	}
@@ -259,8 +257,7 @@ html {
 		padding-block: var(--esg-section-pad-desktop, 6rem);
 	}
 
-	#stats,
-	#monthly-qa {
+	#stats {
 		padding-block: 5rem; /* 80px chuan section kem DOC */
 	}
 
@@ -294,9 +291,8 @@ html {
 	color: var(--color-on-primary, #FFFFFF);
 }
 
-/* DOC Warm Cream #F9F2DE + Dark Ink #1C1C1C cho #stats va #monthly-qa */
-#stats,
-#monthly-qa {
+/* DOC Warm Cream #F9F2DE + Dark Ink #1C1C1C cho #stats */
+#stats {
 	background-color: var(--esg-qa-bg, #F9F2DE) !important;
 }
 
@@ -304,15 +300,9 @@ html {
 #why-choose-us h2,
 #mo-hinh-esg h2,
 #why-sustainability h2,
-#monthly-qa h2,
 #contact h2,
-#stats h3,
-#monthly-qa h3 {
+#stats h3 {
 	color: var(--palette-ink-doc, #1C1C1C);
-}
-
-#monthly-qa [role="tablist"] {
-	background-color: var(--color-surface, #FFFFFF);
 }
 
 /* DOC Primary Purple #8F50E2 -> #7C3AED cho khoi #testimonials */

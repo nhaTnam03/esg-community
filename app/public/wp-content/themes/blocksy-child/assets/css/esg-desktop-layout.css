@@ -263,28 +263,28 @@
 	}
 
 	/* Use more of the desktop canvas for grids and the ESG sections. */
-	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #stats, #testimonials, #monthly-qa, #contact) > [class~="max-w-[1280px]"] {
+	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #stats, #testimonials, #contact) > [class~="max-w-[1280px]"] {
 		width: 100%;
 		max-width: 1680px;
 		padding-inline: clamp(32px, 4vw, 72px);
 	}
 
-	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #testimonials, #monthly-qa, #contact) h2 {
+	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #testimonials, #contact) h2 {
 		font-size: clamp(40px, 3.65vw, 64px);
 		font-weight: 600;
 		line-height: 1.18;
 	}
 
-	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #monthly-qa, #contact) .max-w-3xl:has(> h2) {
+	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #contact) .max-w-3xl:has(> h2) {
 		max-width: 1040px;
 	}
 
-	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #stats, #testimonials, #monthly-qa, #contact) p.text-body-md {
+	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #stats, #testimonials, #contact) p.text-body-md {
 		font-size: clamp(16px, 1.05vw, 20px);
 		line-height: 1.6;
 	}
 
-	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #stats, #testimonials, #monthly-qa, #contact) p.text-body-lg {
+	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #stats, #testimonials, #contact) p.text-body-lg {
 		font-size: clamp(18px, 1.2vw, 23px);
 		line-height: 1.55;
 	}
@@ -368,7 +368,6 @@
 	}
 
 	body.home .stitch-wp-wrap #mo-hinh-esg h3,
-	body.home .stitch-wp-wrap #monthly-qa h3,
 	body.home .stitch-wp-wrap #stats h3,
 	body.home .stitch-wp-wrap #contact h3 {
 		font-size: clamp(23px, 1.75vw, 32px);
@@ -377,7 +376,6 @@
 
 	body.home .stitch-wp-wrap #mo-hinh-esg p.text-body-md,
 	body.home .stitch-wp-wrap #mo-hinh-esg p.text-body-sm,
-	body.home .stitch-wp-wrap #monthly-qa p.text-body-sm,
 	body.home .stitch-wp-wrap #stats p.text-body-md,
 	body.home .stitch-wp-wrap #contact p.text-body-md,
 	body.home .stitch-wp-wrap #contact p.text-body-sm {
@@ -385,14 +383,12 @@
 		line-height: 1.55;
 	}
 
-	body.home .stitch-wp-wrap #mo-hinh-esg [class~="lg:grid-cols-2"],
-	body.home .stitch-wp-wrap #monthly-qa .esg-tab-panel {
+	body.home .stitch-wp-wrap #mo-hinh-esg [class~="lg:grid-cols-2"] {
 		gap: clamp(28px, 2.1vw, 40px);
 	}
 
 	body.home .stitch-wp-wrap #mo-hinh-esg a.text-label-sm,
 	body.home .stitch-wp-wrap #why-sustainability .esg-topic-pill,
-	body.home .stitch-wp-wrap #monthly-qa .text-label-sm,
 	body.home .stitch-wp-wrap #contact .text-label-md {
 		font-size: clamp(15px, 1vw, 18px);
 		line-height: 1.4;
@@ -400,7 +396,6 @@
 
 	body.home .stitch-wp-wrap #mo-hinh-esg .esg-btn-primary-sm,
 	body.home .stitch-wp-wrap #why-sustainability a:not(.esg-topic-pill),
-	body.home .stitch-wp-wrap #monthly-qa button[role="tab"],
 	body.home .stitch-wp-wrap #contact button[type="submit"] {
 		font-size: clamp(16px, 1.1vw, 20px);
 	}
@@ -419,8 +414,7 @@
 		padding-inline: 18px;
 	}
 
-	body.home .stitch-wp-wrap #why-sustainability .esg-stat-violet-card a,
-	body.home .stitch-wp-wrap #monthly-qa .text-label-sm {
+	body.home .stitch-wp-wrap #why-sustainability .esg-stat-violet-card a {
 		font-size: clamp(14px, 0.95vw, 17px);
 	}
 
@@ -490,7 +484,7 @@
 
 /* Keep small-screen copy comfortably legible without widening the page. */
 @media (max-width: 1023px) {
-	body.home .stitch-wp-wrap :is(#mo-hinh-esg, #monthly-qa, #stats, #contact) :is(p.text-body-sm, p.text-body-md),
+	body.home .stitch-wp-wrap :is(#mo-hinh-esg, #stats, #contact) :is(p.text-body-sm, p.text-body-md),
 	body.home .stitch-wp-wrap #what-we-offer :is(.esg-pkg-sub, .esg-pkg-li) {
 		font-size: clamp(16px, 1.8vw, 18px);
 		line-height: 1.55;
@@ -501,7 +495,7 @@
 		line-height: 1.55;
 	}
 
-	body.home .stitch-wp-wrap :is(#mo-hinh-esg, #monthly-qa, #stats, #contact) h3,
+	body.home .stitch-wp-wrap :is(#mo-hinh-esg, #stats, #contact) h3,
 	body.home .stitch-wp-wrap #what-we-offer .esg-pkg-title {
 		font-size: clamp(21px, 2.7vw, 24px);
 		line-height: 1.3;
@@ -512,7 +506,7 @@
 		font-size: 16px;
 	}
 
-	body.home .stitch-wp-wrap :is(#mo-hinh-esg, #why-sustainability, #monthly-qa, #contact) .text-label-sm,
+	body.home .stitch-wp-wrap :is(#mo-hinh-esg, #why-sustainability, #contact) .text-label-sm,
 	body.home .stitch-wp-wrap #contact label,
 	body.home .stitch-wp-wrap #why-sustainability .esg-topic-pill {
 		font-size: 16px;
@@ -585,18 +579,18 @@ body.home .stitch-wp-wrap .esg-pkg-popular-badge {
 	font-size: 14px;
 }
 
-body.home .stitch-wp-wrap :is(#what-we-offer, #monthly-qa) a.text-label-lg {
+body.home .stitch-wp-wrap #what-we-offer a.text-label-lg {
 	font-size: 16px;
 }
 
 @media (min-width: 1024px) {
-	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #stats, #monthly-qa) :is(.text-label-sm, .text-label-md),
+	body.home .stitch-wp-wrap :is(#what-we-offer, #why-choose-us, #mo-hinh-esg, #why-sustainability, #stats) :is(.text-label-sm, .text-label-md),
 	body.home .stitch-wp-wrap .esg-pkg-popular-badge {
 		font-size: clamp(15px, 1vw, 19px);
 		line-height: 1.4;
 	}
 
-	body.home .stitch-wp-wrap :is(#what-we-offer, #monthly-qa) a.text-label-lg {
+	body.home .stitch-wp-wrap #what-we-offer a.text-label-lg {
 		font-size: clamp(17px, 1.1vw, 20px);
 	}
 }

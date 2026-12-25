@@ -28,7 +28,7 @@
 
 	--palette-trust-700: #0369A1;
 	--palette-cream-50: #FDF6E9;
-	--palette-cream-doc: #F9F2DE; /* Nen kem am DOC (#monthly-qa & #stats) */
+	--palette-cream-doc: #F9F2DE; /* Nen kem am DOC (#stats) */
 	--palette-ink-doc: #1C1C1C;   /* Chu dam DOC tren nen sang/kem */
 	--palette-ink-950: #14241E;
 	--palette-ink-800: #252D28;
@@ -110,7 +110,7 @@
 	--esg-section-pad-mobile: 3.5rem;              /* 56px tren mobile */
 	--esg-section-pad-tablet: 5rem;                /* 80px tren tablet */
 	--esg-section-pad-desktop: clamp(5rem, 6vw, 6.5rem); /* 80px-104px thoang chuan DOC */
-	--esg-qa-bg: var(--palette-cream-doc);         /* #F9F2DE cho #monthly-qa */
+	--esg-qa-bg: var(--palette-cream-doc);         /* #F9F2DE cho #stats */
 	--esg-violet-motif: var(--palette-violet-doc); /* #8F50E2 cho khoi #testimonials */
 
 	--esg-touch-min: 2.75rem; /* 44px toi thieu tren mobile */
