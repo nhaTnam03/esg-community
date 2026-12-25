@@ -76,7 +76,8 @@ final class ESG_Community_Core {
 		add_action( 'manage_' . self::INQUIRY_CPT . '_posts_custom_column', [ self::class, 'inquiry_admin_column_content' ], 10, 2 );
 		add_action( 'add_meta_boxes', [ self::class, 'register_inquiry_metabox' ] );
 
-		// 4. Shortcodes & Theme Footer Filter
+		// 4. Shortcodes, Search Optimization & Theme Footer Filter
+		add_action( 'pre_get_posts', [ self::class, 'optimize_site_search' ] );
 		add_shortcode( 'esg_contact_form', [ self::class, 'render_contact_form_shortcode' ] );
 		add_shortcode( 'esg_blog_hub', [ self::class, 'render_blog_hub_shortcode' ] );
 		add_shortcode( 'esg_home_blog_preview', [ self::class, 'render_home_blog_preview_shortcode' ] );
@@ -149,14 +150,34 @@ final class ESG_Community_Core {
 			. '</svg></div>';
 	}
 
+	/** Trim whitespace and scope front-end site search to public content types. */
+	public static function optimize_site_search( \WP_Query $query ): void {
+		if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+			return;
+		}
+		$term = trim( (string) $query->get( 's' ) );
+		$query->set( 's', $term );
+		if ( ! $query->get( 'post_type' ) ) {
+			$types = [ 'post', 'page' ];
+			if ( post_type_exists( 'product' ) ) {
+				$types[] = 'product';
+			}
+			$query->set( 'post_type', $types );
+		}
+		if ( ! $query->get( 'posts_per_page' ) ) {
+			$query->set( 'posts_per_page', 12 );
+		}
+	}
+
 	/** Render the header search button and its expandable form. */
 	private static function render_header_search( string $device, string $home_url, string $search_val ): void {
-		$panel_id = 'esg-header-search-panel-' . $device;
-		$input_id = 'esg-header-search-input-' . $device;
+		$panel_id    = 'esg-header-search-panel-' . $device;
+		$input_id    = 'esg-header-search-input-' . $device;
+		$suggestions = [ 'ESG', 'Khóa học', 'Toolkit', 'Báo cáo bền vững' ];
 		?>
 		<div class="esg-header-search" data-esg-header-search>
 			<button type="button" class="esg-header-search-trigger" data-esg-search-toggle aria-label="Mở tìm kiếm" aria-expanded="false" aria-controls="<?php echo esc_attr( $panel_id ); ?>">
-				<?php echo self::get_ui_svg( 'search', 26 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo self::get_ui_svg( 'search', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</button>
 			<div id="<?php echo esc_attr( $panel_id ); ?>" class="esg-header-search-panel" hidden>
 				<form role="search" method="get" action="<?php echo esc_url( $home_url ); ?>" class="esg-header-search-form">
@@ -165,8 +186,18 @@ final class ESG_Community_Core {
 						<button type="button" class="esg-header-search-close" data-esg-search-close aria-label="Đóng tìm kiếm">&times;</button>
 					</div>
 					<div class="esg-header-search-fields">
-						<input id="<?php echo esc_attr( $input_id ); ?>" type="search" name="s" value="<?php echo esc_attr( $search_val ); ?>" placeholder="Tìm bài viết, gói ESG...">
+						<div class="esg-header-search-input-wrap">
+							<?php echo self::get_ui_svg( 'search', 18, 'esg-header-search-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<input id="<?php echo esc_attr( $input_id ); ?>" type="search" name="s" value="<?php echo esc_attr( $search_val ); ?>" placeholder="Tìm bài viết, gói ESG..." enterkeyhint="search" autocomplete="off">
+							<button type="button" class="esg-header-search-clear" data-esg-search-clear aria-label="Xóa từ khóa"<?php echo '' === $search_val ? ' hidden' : ''; ?>>&times;</button>
+						</div>
 						<button type="submit" class="esg-header-search-submit">Tìm</button>
+					</div>
+					<div class="esg-header-search-hints" aria-label="Gợi ý tìm kiếm">
+						<span>Gợi ý:</span>
+						<?php foreach ( $suggestions as $keyword ) : ?>
+							<a href="<?php echo esc_url( add_query_arg( 's', $keyword, $home_url ) ); ?>" class="esg-header-search-chip"><?php echo esc_html( $keyword ); ?></a>
+						<?php endforeach; ?>
 					</div>
 				</form>
 			</div>
@@ -402,6 +433,10 @@ final class ESG_Community_Core {
 		header( 'X-Content-Type-Options: nosniff', false );
 		header( 'Referrer-Policy: strict-origin-when-cross-origin', false );
 		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()', false );
+		$is_local_env = function_exists( 'wp_get_environment_type' ) && in_array( wp_get_environment_type(), [ 'local', 'development' ], true );
+		if ( is_ssl() && ! $is_local_env ) {
+			header( 'Strict-Transport-Security: max-age=31536000; includeSubDomains', false );
+		}
 
 		if ( ! is_admin() ) {
 			$ga_domains   = 'https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com';
@@ -899,10 +934,6 @@ header#header a:hover,header#header a:focus-visible,header#header button:hover,.
 .esg-doc-header-mobile .esg-hdr-account-trigger{width:44px;height:44px;padding:3px!important}
 .esg-doc-header-mobile .esg-hdr-account-chevron{display:none}
 .esg-hdr-cart-badge{position:absolute;top:-5px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:9999px;background:#7C3AED;color:#FFFFFF;font-family:"Be Vietnam Pro",sans-serif;font-size:11px;font-weight:700;line-height:19px;text-align:center}
-.esg-hdr-search{display:flex;align-items:center;gap:6px;width:136px;height:36px;padding:0 10px;border-radius:9999px;border:1px solid #D4C5F0;background:#FAF8FF;transition:border-color 180ms ease,background-color 180ms ease,width 200ms ease}
-.esg-hdr-search:focus-within{border-color:#7C3AED;background:#FFFFFF;width:168px}
-.esg-hdr-search input{width:100%;border:0!important;background:transparent!important;padding:0!important;font-family:"Be Vietnam Pro",sans-serif;font-size:12.5px;color:#14241E!important;box-shadow:none!important;outline:none!important;min-height:0!important;height:auto!important}
-.esg-hdr-search button{display:inline-flex;align-items:center;justify-content:center;border:0!important;background:transparent!important;padding:0!important;color:#7C3AED!important;cursor:pointer;flex-shrink:0}
 .esg-header-wave{position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;overflow:hidden;z-index:40;filter:drop-shadow(0 4px 6px rgba(76,29,149,.07))}
 .esg-header-wave svg{display:block;width:100%;height:100%}
 .esg-doc-header-mobile{position:relative;background:#FFFFFF;width:100%}
@@ -919,7 +950,7 @@ header#header a:hover,header#header a:focus-visible,header#header button:hover,.
 .esg-hdr-drawer-children{margin:2px 0 5px 12px;padding-left:8px;border-left:2px solid #E9E3F5}
 @media (max-width:999.98px){.esg-doc-header{display:none!important}}
 @media (min-width:1000px){.esg-doc-header-mobile{display:none!important}}
-@media (max-width:1260px) and (min-width:1000px){.esg-hdr-inner{padding:0 16px;gap:10px}.esg-hdr-left{gap:12px}.esg-hdr-right{gap:9px}.esg-hdr-link{font-size:12.5px}.esg-hdr-search{width:116px}}
+@media (max-width:1260px) and (min-width:1000px){.esg-hdr-inner{padding:0 16px;gap:10px}.esg-hdr-left{gap:12px}.esg-hdr-right{gap:9px}.esg-hdr-link{font-size:12.5px}}
 .esg-sr-trap{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .esg-tab-panel[hidden],[data-esg-panel][hidden]{display:none!important}
 .esg-blog-card[hidden]{display:none!important}
